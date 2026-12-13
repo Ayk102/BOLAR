@@ -4,7 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#03111c">
-<title>BOLAR</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BOLAR">
+<meta name="description" content="BOLAR — Orbital Torq: 3D geodesic sphere arcade action. Sling your tethered core, ignite the chain, and release to unleash planetary shockwaves.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BOLAR — Orbital Torq">
+<meta property="og:description" content="Sling across a 3D geodesic sphere, ignite the tethered core, and release to detonate planetary shockwaves.">
+<meta property="og:url" content="https://ayk102.github.io/BOLAR/">
+<meta property="og:image" content="https://ayk102.github.io/BOLAR/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BOLAR — Orbital Torq">
+<meta name="twitter:description" content="Sling across a 3D geodesic sphere, ignite the tethered core, and release to detonate planetary shockwaves.">
+<meta name="twitter:image" content="https://ayk102.github.io/BOLAR/og-cover.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23041624'/%3E%3Cpolygon points='32,8 53,20 53,44 32,56 11,44 11,20' fill='%23092b3f' stroke='%2386e8ff' stroke-width='3'/%3E%3Cline x1='22' y1='32' x2='42' y2='32' stroke='%23cceff7' stroke-width='2.6' stroke-dasharray='4 3'/%3E%3Ccircle cx='21' cy='32' r='6.5' fill='%23e8fcff'/%3E%3Ccircle cx='44' cy='32' r='8.5' fill='%23ffae5c' stroke='%23fff2c8' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>BOLAR — Orbital Torq</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -116,7 +136,9 @@
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--page-bg);font-family:var(--font-display);font-weight:500;-webkit-font-smoothing:antialiased;transition:background .35s ease}
 body{display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
 #shell{position:relative;height:min(100dvh,177.7778vw);width:min(100vw,56.25dvh);aspect-ratio:9/16;background:var(--shell-bg);overflow:hidden;box-shadow:var(--shell-shadow);transition:background .35s ease,box-shadow .35s ease}
+@media(max-aspect-ratio:9/16){#shell{width:100vw;height:100dvh;aspect-ratio:auto;box-shadow:none}}
 canvas{display:block;width:100%;height:100%;touch-action:none}
+#uiLayer{position:absolute;top:0;left:0;width:450px;height:800px;transform:scale(var(--ui-scale,1));transform-origin:0 0;pointer-events:none;z-index:2}
 #hud{position:absolute;inset:0;pointer-events:none;color:var(--hud-fg);font-variant-numeric:tabular-nums}
 .top{position:absolute;top:max(14px,env(safe-area-inset-top));left:15px;right:15px;display:flex;justify-content:space-between;align-items:flex-start}
 .brand{font-family:var(--font-display);font-size:10px;letter-spacing:.26em;color:var(--brand-fg);font-weight:700;display:flex;align-items:center;gap:6px}
@@ -170,14 +192,14 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .buff-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;font-family:var(--font-mono);font-size:8px;font-weight:700;letter-spacing:.06em;background:var(--buff-bg);border:1px solid var(--buff-border);backdrop-filter:blur(4px)}
 .buff-pill svg{width:11px;height:11px;flex:0 0 11px;display:block}
 #topCtrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:auto;z-index:5}
-.icon-btn{width:29px;height:29px;border-radius:999px;border:1px solid rgba(145,232,255,0.22);background:rgba(3,14,24,0.52);color:var(--ctrl-fg);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);transition:transform .1s,border-color .15s,background .15s,color .15s;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
-.icon-btn svg{width:13px;height:13px;display:block}
+.icon-btn{width:32px;height:32px;border-radius:999px;border:1px solid rgba(145,232,255,0.22);background:rgba(3,14,24,0.52);color:var(--ctrl-fg);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);transition:transform .1s,border-color .15s,background .15s,color .15s;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
+.icon-btn svg{width:14px;height:14px;display:block}
 .icon-btn:active{transform:scale(.92)}
 .icon-btn:hover{border-color:var(--ctrl-hover-border);color:var(--ctrl-hover-fg);background:var(--ctrl-hover-bg)}
 .icon-btn.muted{color:var(--ctrl-muted-fg);border-color:var(--stat-border)}
 .icon-btn.hidden{display:none}
-#btnLang{width:auto;min-width:34px;padding:0 9px;font-size:9px;letter-spacing:.12em}
-#padBadge{height:29px;padding:0 9px;border-radius:999px;border:1px solid rgba(145,232,255,0.22);background:rgba(3,14,24,0.52);color:var(--phase-accent);display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;backdrop-filter:blur(6px)}
+#btnLang{width:auto;min-width:36px;padding:0 10px;font-size:9.5px;letter-spacing:.12em}
+#padBadge{height:32px;padding:0 9px;border-radius:999px;border:1px solid rgba(145,232,255,0.22);background:rgba(3,14,24,0.52);color:var(--phase-accent);display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;backdrop-filter:blur(6px)}
 #padBadge svg{width:14px;height:14px;display:block}
 #padBadge.hidden{display:none}
 #toast{position:absolute;top:max(82px,calc(env(safe-area-inset-top) + 68px));left:50%;transform:translate(-50%,-6px);padding:6px 16px;border-radius:999px;background:var(--toast-bg);border:1px solid var(--border);font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.20em;text-transform:uppercase;color:var(--hud-fg);opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap;box-shadow:var(--toast-shadow)}
@@ -328,6 +350,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <body>
 <div id="shell">
 <canvas id="game"></canvas>
+<div id="uiLayer">
 <div id="hud">
   <div class="top">
     <div>
@@ -518,7 +541,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <div class="orb-rule"></div>
     <div class="btn-stack" style="margin-top:12px">
       <button id="btnPlayAgain" class="btn-primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><polyline points="19,3.5 19.6,7.6 15.5,7.4"/></svg><span data-i18n="btnPlayAgain">TEKRAR OYNA</span></button>
-      <button id="btnCareerGo" class="btn-sec" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 14.9,8.8 21.6,9.6 16.5,14.2 18,21 12,17.4 6,21 7.5,14.2 2.4,9.6 9.1,8.8" fill="currentColor" fill-opacity=".18"/></svg><span data-i18n="careerBtnGo">KİŞİSEL REKORLAR</span></button>
+      <div class="btn-row">
+        <button id="btnShareScore" class="btn-sec" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.7" x2="15.7" y2="6.3"/><line x1="8.3" y1="13.3" x2="15.7" y2="17.7"/></svg><span id="shareScoreLbl" data-i18n="btnShare">PAYLAŞ</span></button>
+        <button id="btnCareerGo" class="btn-sec" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 14.9,8.8 21.6,9.6 16.5,14.2 18,21 12,17.4 6,21 7.5,14.2 2.4,9.6 9.1,8.8" fill="currentColor" fill-opacity=".18"/></svg><span data-i18n="careerBtnGo">REKORLAR</span></button>
+      </div>
     </div>
   </div>
 </div>
@@ -549,6 +575,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   </div>
 </div>
 </div>
+</div>
 <script>
 (()=>{
 'use strict';
@@ -558,9 +585,10 @@ const $=id=>document.getElementById(id);
 const rand=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-// 3B Küre (S^2) parametreleri: Yüksek kamera açısıyla geniş görüş alanı sağlayan jeodezik gezegen
+// 3B Küre (S^2) parametreleri: Tüm telefon, tablet ve masaüstü ekranlarda sabit 450px referans ölçek
 const VIEW_SCALE=0.78;
-let W=450,H=800,dpr=1;
+const REF_W=450;
+let W=450,H=800,uiScale=1,dpr=1;
 let SPHERE_R=770,CAM_H=4004,HORIZON_Z=0.161;
 const PLAYER_U={x:0,y:0,z:1};
 
@@ -573,10 +601,21 @@ function updateSphereMetrics(){
 
 function resize(){
   const r=canvas.getBoundingClientRect();
-  dpr=Math.min(devicePixelRatio||1,2);
-  W=r.width||450;H=r.height||800;
-  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cssW=r.width||450,cssH=r.height||800;
+  const rawDpr=Math.min(devicePixelRatio||1,2);
+  const maxDim=Math.max(cssW,cssH);
+  dpr=maxDim*rawDpr>1920?(1920/maxDim):rawDpr;
+  uiScale=cssW/REF_W;
+  W=REF_W;
+  H=REF_W*(cssH/cssW);
+  canvas.width=Math.round(cssW*dpr);canvas.height=Math.round(cssH*dpr);
+  ctx.setTransform(dpr*uiScale,0,0,dpr*uiScale,0,0);
+  const ui=$('uiLayer');
+  if(ui){
+    if(ui.style&&typeof ui.style.setProperty==='function')ui.style.setProperty('--ui-scale',uiScale.toFixed(4));
+    ui.style.width=REF_W+'px';
+    ui.style.height=H.toFixed(2)+'px';
+  }
   updateSphereMetrics();
 }
 
@@ -600,7 +639,8 @@ const I18N={
     bestLbl:'REKOR',massLbl:'KÜTLE',
     heroTitle:'BOLAR',
     heroSub:'Küre üzerinde savur, çekirdeği alevlendir.<br><strong>Bırakınca şok dalgasıyla patlat.</strong>',
-    guideBtnTitle:'İKON REHBERİ',careerBtnTitle:'REKORLAR',careerBtnGo:'KİŞİSEL REKORLAR',
+    guideBtnTitle:'İKON REHBERİ',careerBtnTitle:'REKORLAR',careerBtnGo:'REKORLAR',
+    btnShare:'PAYLAŞ',shareCopied:'KOPYALANDI!',shareLblScore:'Skor',shareLblTime:'Süre',shareLblCombo:'Kombo',shareLblWardens:'Muhafız',
     careerKicker:'YÖRÜNGE KAYDI',careerTitle:'KİŞİSEL REKORLAR',btnCloseCareer:'KAPAT',
     crBestScore:'EN YÜKSEK SKOR',crBestPhase:'EN YÜKSEK FAZ',crBestTime:'EN UZUN SÜRE',
     crBestCombo:'EN İYİ KOMBO',crWardens:'TOPLAM MUHAFIZ',crRuns:'KOŞU · EZİLEN',
@@ -663,7 +703,8 @@ const I18N={
     bestLbl:'BEST',massLbl:'MASS',
     heroTitle:'BOLAR',
     heroSub:'Sling across the globe, ignite the core.<br><strong>Release to unleash the shockwave.</strong>',
-    guideBtnTitle:'ICON GUIDE',careerBtnTitle:'RECORDS',careerBtnGo:'CAREER RECORDS',
+    guideBtnTitle:'ICON GUIDE',careerBtnTitle:'RECORDS',careerBtnGo:'RECORDS',
+    btnShare:'SHARE',shareCopied:'COPIED!',shareLblScore:'Score',shareLblTime:'Time',shareLblCombo:'Combo',shareLblWardens:'Wardens',
     careerKicker:'ORBITAL LOG',careerTitle:'CAREER RECORDS',btnCloseCareer:'CLOSE',
     crBestScore:'BEST SCORE',crBestPhase:'HIGHEST PHASE',crBestTime:'BEST TIME',
     crBestCombo:'BEST COMBO',crWardens:'TOTAL WARDENS',crRuns:'RUNS · KILLS',
@@ -951,7 +992,7 @@ function getPhaseScale(){
     bossHp:t>=3?5:t>=1?4:3,
     bossFireScale:Math.max(0.76,1-t*0.06),
     bossBulletSpd:185+Math.min(45,t*10),
-    bossInterval:Math.max(46,58-t*3),
+    bossInterval:Math.max(42,54-t*3),
     dashWindup:Math.max(0.48,0.68-t*0.045),
     dashSpeed:410+Math.min(90,t*20),
     spitterCd:Math.max(2.15,3.1-t*0.22),
@@ -1115,6 +1156,9 @@ const COMBO_DURATION=3.5;
 const BUFF_DUR={shield:12,electric:10,blaze:8,satellite:12};
 
 new ResizeObserver(resize).observe(canvas);resize();
+window.addEventListener('resize',resize);
+window.addEventListener('orientationchange',()=>setTimeout(resize,120));
+if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);
 
 best=+(localStorage.getItem('chainedCoreBest')||0);
 $('best').textContent=best;
@@ -2400,6 +2444,66 @@ function closeCareer(){
   }
 }
 
+let shareResetTimer=null;
+function buildShareText(){
+  const names=I18N[lang].phaseNames||I18N.tr.phaseNames;
+  const pName=names[atmosTier%names.length];
+  const comboStr=runStats.maxCombo>0?`×${runStats.maxMult} (${runStats.maxCombo})`:'×1';
+  const lines=[
+    'BOLAR — Orbital Torq',
+    `${T('shareLblScore')}: ${score} · ${T('phaseWord')} ${romanTier(atmosTier+1)} (${pName})`,
+    `${T('shareLblTime')}: ${formatTime(elapsed)} · ${T('shareLblCombo')}: ${comboStr} · ${T('shareLblWardens')}: ${runStats.bosses||0}`
+  ];
+  try{
+    if(typeof location!=='undefined'&&location.protocol&&location.protocol.startsWith('http')){
+      lines.push(location.href);
+    }
+  }catch(_){}
+  return lines.join('\n');
+}
+
+function flashShareCopied(){
+  const lbl=$('shareScoreLbl');
+  if(!lbl)return;
+  lbl.textContent=T('shareCopied');
+  if(shareResetTimer)clearTimeout(shareResetTimer);
+  shareResetTimer=setTimeout(()=>{
+    const el=$('shareScoreLbl');
+    if(el)el.textContent=T('btnShare');
+  },1800);
+}
+
+async function shareRunScore(){
+  audio.init();audio.uiClick();
+  const text=buildShareText();
+  try{
+    if(navigator.share){
+      await navigator.share({title:'BOLAR — Orbital Torq',text});
+      return;
+    }
+  }catch(err){
+    if(err&&err.name==='AbortError')return;
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(text);
+      flashShareCopied();
+      return;
+    }
+  }catch(_){}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=text;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    flashShareCopied();
+  }catch(_){}
+}
+
 function reset(){
   updateSphereMetrics();
   score=0;isNewBest=false;elapsed=0;idleT=0;tension=0;wasReady=false;wasCritical=false;toastTimer=0;
@@ -2412,7 +2516,7 @@ function reset(){
   atmosTier=0;odBlend=0;bossPresence=0;atmosShiftPulse=0;
   snapAtmosphere(0);
   gameOver=false;started=false;paused=false;guideOpen=false;careerOpen=false;holding=false;pointer=null;gameOverUnlockAt=0;
-  spawnT=1.6;mineT=11.0;pickupT=9.5;bossNextT=70.0;
+  spawnT=1.6;mineT=11.0;pickupT=9.5;bossNextT=50.0;
   shake=0;slow=0;hitstop=0;flash=0;chromaFlash=0;hurtFlash=0;camZoom=1;
   joy={active:false,ox:0,oy:0,cx:0,cy:0,dx:0,dy:0};
   worldBasis={x:{x:1,y:0,z:0},y:{x:0,y:1,z:0},z:{x:0,y:0,z:1}};
@@ -2506,9 +2610,9 @@ function spawnEnemy(initial=false,forcedType=null){
   const ph=getPhaseScale();
   if(!initial&&!forcedType){
     const r=Math.random();
-    const canPhalanx=(atmosTier>=2||elapsed>=135)&&countType('phalanx')<ph.phalanxMax;
-    const canVortex=(atmosTier>=1||elapsed>=85)&&countType('vortex')<ph.vortexMax;
-    const canSiphon=(atmosTier>=1||elapsed>=75)&&countType('siphon')<ph.siphonMax;
+    const canPhalanx=(atmosTier>=2||elapsed>=115)&&countType('phalanx')<ph.phalanxMax;
+    const canVortex=(atmosTier>=1||elapsed>=70)&&countType('vortex')<ph.vortexMax;
+    const canSiphon=(atmosTier>=1||elapsed>=62)&&countType('siphon')<ph.siphonMax;
     const canSpitter=(elapsed>=48||atmosTier>=1)&&countType('spitter')<(2+ph.eliteBonus);
     const canSplitter=(elapsed>=35||atmosTier>=1)&&countType('splitter')<(2+ph.eliteBonus);
     const canTether=(elapsed>=30||atmosTier>=1)&&countType('tether')<(ph.tetherMaxPairs*2);
@@ -3135,7 +3239,8 @@ function explode(){
 
 function getLocalPos(e){
   const r=canvas.getBoundingClientRect();
-  return{x:e.clientX-r.left,y:e.clientY-r.top};
+  const inv=1/(uiScale||1);
+  return{x:(e.clientX-r.left)*inv,y:(e.clientY-r.top)*inv};
 }
 
 function startJoystick(pos){
@@ -3208,6 +3313,7 @@ $('btnCareerTitle').addEventListener('click',e=>{e.stopPropagation();openCareer(
 $('titleBestBadge').addEventListener('pointerdown',e=>e.stopPropagation());
 $('titleBestBadge').addEventListener('click',e=>{e.stopPropagation();openCareer();});
 $('btnCareerGo').addEventListener('click',()=>openCareer());
+$('btnShareScore').addEventListener('click',()=>shareRunScore());
 $('btnCloseCareer').addEventListener('click',()=>closeCareer());
 $('btnGuidePause').addEventListener('click',()=>openGuide());
 $('btnCloseGuide').addEventListener('click',()=>closeGuide());
