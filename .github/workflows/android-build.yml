@@ -22,11 +22,20 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Setup Android SDK & accept licenses
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK licenses
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+      - name: Prepare Android SDK & accept licenses
+        run: |
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=${SDK_DIR}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${SDK_DIR}" >> "$GITHUB_ENV"
+          SDKM="$(command -v sdkmanager || find "${SDK_DIR}/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          echo "Using sdkmanager: ${SDKM}"
+          (yes || true) | "$SDKM" --licenses >/dev/null
+          AVAIL="$("$SDKM" --list 2>/dev/null || true)"
+          if echo "$AVAIL" | grep -q "platforms;android-37\.0"; then
+            (yes || true) | "$SDKM" "platforms;android-37.0" "platform-tools"
+          elif echo "$AVAIL" | grep -q "platforms;android-37 "; then
+            (yes || true) | "$SDKM" "platforms;android-37" "platform-tools"
+          fi
 
       - name: Install npm dependencies
         run: npm ci
@@ -40,7 +49,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload BOLAR Debug APK
         uses: actions/upload-artifact@v4
