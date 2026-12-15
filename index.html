@@ -191,17 +191,17 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #readyTag.critical{background:var(--crit-bg);border-color:var(--crit-border);color:var(--crit-fg);box-shadow:var(--crit-shadow)}
 #readyTag.critical::before{box-shadow:0 0 8px currentColor}
 #buffBar{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-top:6px}
-.buff-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;font-family:var(--font-mono);font-size:8px;font-weight:700;letter-spacing:.06em;background:var(--buff-bg);border:1px solid var(--buff-border);backdrop-filter:blur(4px)}
+.buff-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;font-family:var(--font-mono);font-size:8px;font-weight:700;letter-spacing:.06em;background:var(--buff-bg);border:1px solid var(--buff-border)}
 .buff-pill svg{width:11px;height:11px;flex:0 0 11px;display:block}
 #topCtrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:auto;z-index:5}
-.icon-btn{width:32px;height:32px;border-radius:999px;border:1px solid rgba(145,232,255,0.22);background:rgba(3,14,24,0.52);color:var(--ctrl-fg);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);transition:transform .1s,border-color .15s,background .15s,color .15s;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
+.icon-btn{width:32px;height:32px;border-radius:999px;border:1px solid rgba(145,232,255,0.24);background:rgba(3,14,24,0.74);color:var(--ctrl-fg);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;transition:transform .1s,border-color .15s,background .15s,color .15s;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
 .icon-btn svg{width:14px;height:14px;display:block}
 .icon-btn:active{transform:scale(.92)}
 .icon-btn:hover{border-color:var(--ctrl-hover-border);color:var(--ctrl-hover-fg);background:var(--ctrl-hover-bg)}
 .icon-btn.muted{color:var(--ctrl-muted-fg);border-color:var(--stat-border)}
 .icon-btn.hidden{display:none}
 #btnLang{width:auto;min-width:36px;padding:0 10px;font-size:9.5px;letter-spacing:.12em}
-#padBadge{height:32px;padding:0 9px;border-radius:999px;border:1px solid rgba(145,232,255,0.22);background:rgba(3,14,24,0.52);color:var(--phase-accent);display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;backdrop-filter:blur(6px)}
+#padBadge{height:32px;padding:0 9px;border-radius:999px;border:1px solid rgba(145,232,255,0.24);background:rgba(3,14,24,0.74);color:var(--phase-accent);display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700}
 #padBadge svg{width:14px;height:14px;display:block}
 #padBadge.hidden{display:none}
 #toast{position:absolute;top:max(82px,calc(env(safe-area-inset-top) + 68px));left:50%;transform:translate(-50%,-6px);padding:6px 16px;border-radius:999px;background:var(--toast-bg);border:1px solid var(--border);font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.20em;text-transform:uppercase;color:var(--hud-fg);opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap;box-shadow:var(--toast-shadow)}
@@ -214,7 +214,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #titleOverlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(78px,calc(env(safe-area-inset-top) + 64px)) 24px max(50px,calc(env(safe-area-inset-bottom) + 34px));pointer-events:none;transition:opacity .25s,transform .25s;z-index:4}
 #titleOverlay.hide{opacity:0;transform:scale(1.03)}
 .title-top{text-align:center}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;border:1px solid var(--eyebrow-border);background:var(--eyebrow-bg);color:var(--eyebrow-fg);font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:.32em;margin-bottom:12px;backdrop-filter:blur(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;border:1px solid var(--eyebrow-border);background:var(--eyebrow-bg);color:var(--eyebrow-fg);font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:.32em;margin-bottom:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
 .eyebrow svg{width:11px;height:11px;flex:0 0 11px}
 .hero-title{margin:0;font-family:var(--font-display);font-size:clamp(46px,12.5vw,62px);font-weight:600;letter-spacing:.28em;padding-left:.28em;line-height:1.0;background:var(--title-grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:var(--title-shadow)}
 .hero-sub{margin:12px 0 0;font-family:var(--font-display);font-size:13px;font-weight:500;line-height:1.65;letter-spacing:.03em;color:var(--sub-fg);text-shadow:var(--sub-shadow)}
@@ -229,7 +229,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .title-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .tap-cta{font-family:var(--font-display);font-size:11.5px;font-weight:700;letter-spacing:.24em;color:var(--cta-fg);text-shadow:var(--cta-shadow);animation:ctaPulse 1.8s ease-in-out infinite}
 @keyframes ctaPulse{0%,100%{opacity:.58;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
-.ghost-pill{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:999px;border:1px solid var(--ctrl-border);background:var(--ctrl-bg);color:var(--ctrl-fg);font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.18em;cursor:pointer;backdrop-filter:blur(6px);transition:border-color .15s,color .15s,background .15s,transform .1s;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
+.ghost-pill{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:999px;border:1px solid var(--ctrl-border);background:rgba(4,18,28,0.78);color:var(--ctrl-fg);font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.18em;cursor:pointer;transition:border-color .15s,color .15s,background .15s,transform .1s;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
 .ghost-pill svg{width:13px;height:13px;flex:0 0 13px;color:var(--phase-accent)}
 .ghost-pill:hover{border-color:var(--ctrl-hover-border);color:var(--ctrl-hover-fg);background:var(--ctrl-hover-bg)}
 .ghost-pill:active{transform:scale(.95)}
@@ -239,8 +239,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .ghost-pill.vip-pill:hover{border-color:rgba(255,226,148,0.78);background:rgba(54,36,12,0.68);color:#fff6d6}
 
 /* Atmosferik Tam-Ekran Orbital Katmanlar (Duraklat / Rehber / Tur Özeti) */
-.modal{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(5,22,36,0.74),rgba(1,6,12,0.94) 80%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:22px 18px;opacity:0;pointer-events:none;transition:opacity .24s ease;z-index:10}
-.modal.open{opacity:1;pointer-events:auto}
+.modal{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(5,22,36,0.82),rgba(1,6,12,0.95) 80%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:22px 18px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility 0s linear .22s;z-index:10}
+.modal.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,visibility 0s linear 0s}
 .panel{position:relative;width:100%;max-width:352px;padding:12px 6px;text-align:center;transform:translateY(8px);transition:transform .26s cubic-bezier(.22,.9,.32,1)}
 .modal.open .panel{transform:translateY(0)}
 .orb-bg{position:absolute;top:50%;left:50%;width:270px;height:270px;transform:translate(-50%,-54%);pointer-events:none;opacity:.14;color:var(--phase-accent);transition:color .55s}
@@ -2317,6 +2317,10 @@ const monetization=(()=>{
     lastInterstitialAt:0,
     interstitialReady:false,
     rewardedReady:false,
+    interstitialLoading:false,
+    rewardedLoading:false,
+    adInitStarted:false,
+    adSdkReady:false,
     getAdMob(){return (typeof window!=='undefined'&&window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AdMob)||null;},
     getBilling(){return (typeof window!=='undefined'&&(window.BolarBilling||(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.BolarBilling)))||null;},
     callBilling(method,sku){
@@ -2345,25 +2349,9 @@ const monetization=(()=>{
           }catch(_){}
           await this.restorePurchases(true);
         }
-        const admob=this.getAdMob();
-        if(admob&&!this.adsRemoved){
-          let canRequest=true;
-          try{
-            if(typeof admob.requestConsentInfo==='function'){
-              let ci=await admob.requestConsentInfo({});
-              if(ci&&ci.isConsentFormAvailable&&ci.status==='REQUIRED'&&typeof admob.showConsentForm==='function'){
-                ci=await admob.showConsentForm();
-              }
-              if(ci&&ci.canRequestAds===false)canRequest=false;
-            }
-            if(canRequest&&typeof admob.initialize==='function'){
-              await admob.initialize({initializeForTesting:AD_CONFIG.testMode});
-            }
-          }catch(_){}
-          if(canRequest){
-            this.preloadInterstitial();
-            this.preloadRewarded();
-          }
+        // İlk açılışta 60 FPS akıcılığı korumak için ağır AdMob SDK + reklam önyüklemesini 2.2 sn sonraya kademeli al
+        if(!this.adsRemoved){
+          setTimeout(()=>{this.initAds();},2200);
         }
       } else if(this.isTestSim){
         this.interstitialReady=true;
@@ -2371,33 +2359,76 @@ const monetization=(()=>{
       }
       if(typeof syncMonetizationUI==='function')syncMonetizationUI();
     },
+    async initAds(){
+      if(!this.enabled||!this.isNative||this.adsRemoved||this.adInitStarted)return;
+      this.adInitStarted=true;
+      const admob=this.getAdMob();
+      if(!admob)return;
+      let canRequest=true;
+      try{
+        if(typeof admob.requestConsentInfo==='function'){
+          let ci=await admob.requestConsentInfo({});
+          if(ci&&ci.isConsentFormAvailable&&ci.status==='REQUIRED'&&typeof admob.showConsentForm==='function'){
+            ci=await admob.showConsentForm();
+          }
+          if(ci&&ci.canRequestAds===false)canRequest=false;
+        }
+        if(canRequest&&typeof admob.initialize==='function'){
+          await admob.initialize({initializeForTesting:AD_CONFIG.testMode});
+        }
+      }catch(_){}
+      if(canRequest&&!this.adsRemoved){
+        this.adSdkReady=true;
+        // İlk turda yalnızca Ödüllü (2. Şans) reklamı kademeli yükle; Geçiş reklamını 1. tur bitince (menüdeyken) yükle
+        setTimeout(()=>{this.preloadRewarded();},900);
+        if(this.runsCompleted>=AD_CONFIG.graceRuns-1){
+          setTimeout(()=>{this.preloadInterstitial();},2200);
+        }
+      }
+    },
     async preloadInterstitial(){
-      if(!this.enabled||this.adsRemoved)return;
+      if(!this.enabled||this.adsRemoved||this.interstitialReady||this.interstitialLoading)return;
       const admob=this.getAdMob();
       if(!admob||typeof admob.prepareInterstitial!=='function'){
         if(this.isTestSim)this.interstitialReady=true;
         return;
       }
+      if(!this.adSdkReady)return;
+      this.interstitialLoading=true;
       try{
-        await admob.prepareInterstitial({adId:AD_CONFIG.android.interstitial,isTesting:AD_CONFIG.testMode});
+        await admob.prepareInterstitial({adId:AD_CONFIG.android.interstitial,isTesting:AD_CONFIG.testMode,immersiveMode:true});
         this.interstitialReady=true;
       }catch(_){this.interstitialReady=false;}
+      finally{this.interstitialLoading=false;}
     },
     async preloadRewarded(){
-      if(!this.enabled||this.adsRemoved)return;
+      if(!this.enabled||this.adsRemoved||this.rewardedReady||this.rewardedLoading)return;
       const admob=this.getAdMob();
       if(!admob||typeof admob.prepareRewardVideoAd!=='function'){
         if(this.isTestSim)this.rewardedReady=true;
         return;
       }
+      if(!this.adSdkReady)return;
+      this.rewardedLoading=true;
       try{
-        await admob.prepareRewardVideoAd({adId:AD_CONFIG.android.rewarded,isTesting:AD_CONFIG.testMode});
+        await admob.prepareRewardVideoAd({adId:AD_CONFIG.android.rewarded,isTesting:AD_CONFIG.testMode,immersiveMode:true});
         this.rewardedReady=true;
+        if(typeof syncMonetizationUI==='function')syncMonetizationUI();
       }catch(_){this.rewardedReady=false;}
+      finally{this.rewardedLoading=false;}
     },
     onRunFinished(){
       this.runsCompleted++;
       this.runsSinceInterstitial++;
+      if(this.isNative&&!this.adsRemoved){
+        if(!this.adInitStarted)this.initAds();
+        else if(this.adSdkReady){
+          if(!this.rewardedReady)this.preloadRewarded();
+          if(this.runsCompleted>=AD_CONFIG.graceRuns-1&&!this.interstitialReady){
+            setTimeout(()=>{this.preloadInterstitial();},600);
+          }
+        }
+      }
     },
     canShowRevive(){
       if(!this.enabled||revivedThisRun)return false;
@@ -2443,17 +2474,43 @@ const monetization=(()=>{
       const fn=simResolve;simResolve=null;
       if(fn)fn(!!ok);
     },
+    async attachAdCloseWaiter(admob,dismissEv,failEv){
+      if(!admob||typeof admob.addListener!=='function'){
+        return {isClosed:()=>true,wait:()=>Promise.resolve(),cleanup:()=>{}};
+      }
+      let closed=false,resolveWait=null;
+      const waitP=new Promise(r=>{resolveWait=r;});
+      const markClosed=()=>{if(!closed){closed=true;if(resolveWait)resolveWait();}};
+      const handles=[];
+      try{
+        const h1=await Promise.resolve(admob.addListener(dismissEv,markClosed));
+        if(h1)handles.push(h1);
+        const h2=await Promise.resolve(admob.addListener(failEv,markClosed));
+        if(h2)handles.push(h2);
+      }catch(_){
+        return {isClosed:()=>true,wait:()=>Promise.resolve(),cleanup:()=>{}};
+      }
+      return {
+        isClosed:()=>closed,
+        wait:()=>closed?Promise.resolve():waitP,
+        cleanup:()=>{for(const h of handles){try{if(h&&typeof h.remove==='function')h.remove();}catch(_){}}}
+      };
+    },
     async showInterstitial(){
       if(!this.shouldShowInterstitial())return false;
       this.adShowing=true;
       audio.setAdMute(true);
       let shown=false;
+      let waiter=null;
       try{
         const admob=this.getAdMob();
         if(admob&&typeof admob.showInterstitial==='function'){
           this.interstitialReady=false;
+          waiter=await this.attachAdCloseWaiter(admob,'interstitialAdDismissed','interstitialAdFailedToShow');
           await admob.showInterstitial();
           shown=true;
+          // Capacitor AdMob showInterstitial() reklam açılır açılmaz çözülür; kullanıcı kapatana dek burada bekle!
+          await waiter.wait();
         } else if(this.isTestSim){
           await this.openSimAd('interstitial');
           shown=true;
@@ -2464,9 +2521,12 @@ const monetization=(()=>{
         }
       }catch(_){}
       finally{
+        if(waiter)waiter.cleanup();
+        last=0;
         this.adShowing=false;
         audio.setAdMute(false);
-        this.preloadInterstitial();
+        // Yeni tur başlarken takılma yapmaması için bir sonraki önyüklemeyi sakin ana bırak
+        setTimeout(()=>{if(this.runsSinceInterstitial>=AD_CONFIG.minRunsBetween-1)this.preloadInterstitial();},2000);
       }
       return shown;
     },
@@ -2476,20 +2536,26 @@ const monetization=(()=>{
       this.adShowing=true;
       audio.setAdMute(true);
       let rewarded=false;
+      let waiter=null;
       try{
         const admob=this.getAdMob();
         if(admob&&typeof admob.showRewardVideoAd==='function'){
           this.rewardedReady=false;
+          waiter=await this.attachAdCloseWaiter(admob,'onRewardedVideoAdDismissed','onRewardedVideoAdFailedToShow');
           const res=await admob.showRewardVideoAd();
           rewarded=!!(res&&(res.amount>0||res.type||res.rewarded));
+          // Ödül kazanılsa bile bitiş kartı ekrandan tamamen kapanana dek oyunu başlatma!
+          if(!waiter.isClosed())await waiter.wait();
         } else if(this.isTestSim){
           rewarded=await this.openSimAd('rewarded');
         }
       }catch(_){rewarded=false;}
       finally{
+        if(waiter)waiter.cleanup();
+        last=0;
         this.adShowing=false;
         audio.setAdMute(false);
-        this.preloadRewarded();
+        setTimeout(()=>{this.preloadRewarded();},1800);
       }
       return rewarded;
     },
@@ -7239,7 +7305,7 @@ function recoverFiniteState(){
 }
 function frame(t){
   requestAnimationFrame(frame);
-  if(monetization.adShowing){last=t;return;}
+  if(monetization.adShowing||document.hidden){last=t;return;}
   const rawDt=last?(t-last)/1000:0.016;
   last=t;
   const dt=clamp(Number.isFinite(rawDt)?rawDt:0,0,.033);
