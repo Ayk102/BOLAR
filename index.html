@@ -2319,6 +2319,16 @@ const monetization=(()=>{
     rewardedReady:false,
     getAdMob(){return (typeof window!=='undefined'&&window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AdMob)||null;},
     getBilling(){return (typeof window!=='undefined'&&(window.BolarBilling||(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.BolarBilling)))||null;},
+    callBilling(method,sku){
+      if(typeof window!=='undefined'&&window.BolarBilling&&typeof window.BolarBilling[method]==='function'){
+        return window.BolarBilling[method](sku);
+      }
+      const cap=(typeof window!=='undefined'&&window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.BolarBilling)||null;
+      if(cap&&typeof cap[method]==='function'){
+        return cap[method]({sku});
+      }
+      return Promise.resolve(null);
+    },
     setAdsRemoved(flag){
       this.adsRemoved=!!flag;
       try{localStorage.setItem('bolarAdsRemovedV1',this.adsRemoved?'1':'0');}catch(_){}
@@ -2327,31 +2337,33 @@ const monetization=(()=>{
     async init(){
       if(!this.enabled)return;
       if(this.isNative){
-        const admob=this.getAdMob();
-        if(admob){
-          try{
-            if(typeof admob.initialize==='function'){
-              await admob.initialize({initializeForTesting:AD_CONFIG.testMode});
-            }
-            if(typeof admob.requestConsentInfo==='function'){
-              const ci=await admob.requestConsentInfo({});
-              if(ci&&ci.isConsentFormAvailable&&typeof admob.showConsentForm==='function'){
-                await admob.showConsentForm();
-              }
-            }
-          }catch(_){}
-          this.preloadInterstitial();
-          this.preloadRewarded();
-        }
         const bill=this.getBilling();
         if(bill){
           try{
-            if(typeof bill.getProduct==='function'){
-              const prod=await bill.getProduct(AD_CONFIG.removeAdsSku);
-              if(prod&&prod.price)this.priceLabel=String(prod.price);
+            const prod=await this.callBilling('getProduct',AD_CONFIG.removeAdsSku);
+            if(prod&&prod.price)this.priceLabel=String(prod.price);
+          }catch(_){}
+          await this.restorePurchases(true);
+        }
+        const admob=this.getAdMob();
+        if(admob&&!this.adsRemoved){
+          let canRequest=true;
+          try{
+            if(typeof admob.requestConsentInfo==='function'){
+              let ci=await admob.requestConsentInfo({});
+              if(ci&&ci.isConsentFormAvailable&&ci.status==='REQUIRED'&&typeof admob.showConsentForm==='function'){
+                ci=await admob.showConsentForm();
+              }
+              if(ci&&ci.canRequestAds===false)canRequest=false;
+            }
+            if(canRequest&&typeof admob.initialize==='function'){
+              await admob.initialize({initializeForTesting:AD_CONFIG.testMode});
             }
           }catch(_){}
-          this.restorePurchases(true);
+          if(canRequest){
+            this.preloadInterstitial();
+            this.preloadRewarded();
+          }
         }
       } else if(this.isTestSim){
         this.interstitialReady=true;
@@ -2484,12 +2496,13 @@ const monetization=(()=>{
     async purchaseRemoveAds(){
       if(!this.enabled||this.adsRemoved||this.adShowing)return false;
       audio.init();audio.uiClick();
-      let ok=false;
+      let ok=false,canceled=false;
       try{
         const bill=this.getBilling();
         if(bill&&typeof bill.purchase==='function'){
-          const res=await bill.purchase(AD_CONFIG.removeAdsSku);
+          const res=await this.callBilling('purchase',AD_CONFIG.removeAdsSku);
           ok=!!(res&&res.owned);
+          canceled=!!(res&&res.canceled);
         } else if(this.isTestSim){
           ok=true;
         }
@@ -2498,7 +2511,7 @@ const monetization=(()=>{
         this.setAdsRemoved(true);
         audio.nodeCapture();
         showToast(T('vipUnlocked'),'#ffe48c');
-      } else {
+      } else if(!canceled){
         showToast(T('purchaseFailed'),TH().txt.hurt);
       }
       return ok;
@@ -2509,7 +2522,7 @@ const monetization=(()=>{
       try{
         const bill=this.getBilling();
         if(bill&&typeof bill.restore==='function'){
-          const res=await bill.restore(AD_CONFIG.removeAdsSku);
+          const res=await this.callBilling('restore',AD_CONFIG.removeAdsSku);
           owned=!!(res&&res.owned);
         }
       }catch(_){}
@@ -3907,6 +3920,15 @@ document.addEventListener('visibilitychange',()=>{
     if(started&&!gameOver&&!paused)setPaused(true);
   }
 });
+
+// Android fiziksel/hareket geri tuşu köprüsü (MainActivity OnBackPressedCallback tarafından çağrılır)
+window.bolarHandleBack=()=>{
+  if(monetization.adShowing)return true;
+  if(careerOpen){closeCareer();return true;}
+  if(guideOpen){closeGuide();return true;}
+  if(started&&!gameOver){setPaused(!paused);return true;}
+  return false;
+};
 
 window.addEventListener('keydown',e=>{
   if(monetization.adShowing)return;

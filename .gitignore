@@ -1,0 +1,18 @@
+# Dependencies & staged web bundle (root index.html is source of truth for GitHub Pages)
+node_modules/
+www/
+
+# Android build artifacts & secrets (never commit keystores!)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/public/
+*.jks
+*.keystore
+keystore.properties
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

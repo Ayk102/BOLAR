@@ -1,0 +1,12 @@
+{
+  "appId": "com.ayk102.bolar",
+  "appName": "BOLAR",
+  "webDir": "www",
+  "backgroundColor": "#02080f",
+  "android": {
+    "backgroundColor": "#02080f",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
