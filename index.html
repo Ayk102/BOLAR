@@ -131,6 +131,8 @@
   --gd-vort-c:#bfa4ff;--gd-vort-b:rgba(124,92,255,0.22);
   --gd-phal-c:#6ceeff;--gd-phal-b:rgba(76,232,255,0.20);
   --gd-siph-c:#5cffab;--gd-siph-b:rgba(62,240,138,0.20);
+  --gd-pylon-c:#8ef2ff;--gd-pylon-b:rgba(134,232,255,0.18);
+  --gd-spire-c:#ff7a96;--gd-spire-b:rgba(255,92,126,0.20);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--page-bg);font-family:var(--font-display);font-weight:500;-webkit-font-smoothing:antialiased;transition:background .35s ease}
@@ -231,6 +233,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .ghost-pill svg{width:13px;height:13px;flex:0 0 13px;color:var(--phase-accent)}
 .ghost-pill:hover{border-color:var(--ctrl-hover-border);color:var(--ctrl-hover-fg);background:var(--ctrl-hover-bg)}
 .ghost-pill:active{transform:scale(.95)}
+.ghost-pill.hidden,.btn-revive.hidden,.btn-vip.hidden,.btn-sec.hidden{display:none}
+.ghost-pill.vip-pill{border-color:rgba(255,212,120,0.44);color:#ffe7a8;background:rgba(36,24,8,0.52)}
+.ghost-pill.vip-pill svg{color:#ffd875}
+.ghost-pill.vip-pill:hover{border-color:rgba(255,226,148,0.78);background:rgba(54,36,12,0.68);color:#fff6d6}
 
 /* Atmosferik Tam-Ekran Orbital Katmanlar (Duraklat / Rehber / Tur Özeti) */
 .modal{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(5,22,36,0.74),rgba(1,6,12,0.94) 80%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:22px 18px;opacity:0;pointer-events:none;transition:opacity .24s ease;z-index:10}
@@ -294,6 +300,19 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .btn-sec:hover{border-color:var(--sec-hover-border);background:rgba(14,42,60,0.68);color:#ffffff}
 .btn-sec:hover svg{color:var(--phase-accent)}
 .btn-sec:active{transform:scale(.97)}
+.btn-revive{width:100%;padding:12px 20px;border-radius:999px;border:1px solid rgba(255,214,120,0.66);background:linear-gradient(135deg,rgba(255,196,92,0.26),rgba(116,245,214,0.16));color:#fff7dc;font-family:var(--font-display);font-size:11.5px;font-weight:700;letter-spacing:.19em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 0 22px rgba(255,196,92,0.24),inset 0 1px 0 rgba(255,244,205,0.28);transition:transform .12s,background .18s,box-shadow .18s}
+.btn-revive svg{width:14px;height:14px;color:#ffe28a;flex:0 0 14px}
+.btn-revive:hover{background:linear-gradient(135deg,rgba(255,204,108,0.36),rgba(116,245,214,0.24));box-shadow:0 0 28px rgba(255,206,104,0.38)}
+.btn-revive:active{transform:scale(.97)}
+.btn-revive.vip-free{border-color:#ffe28a;background:linear-gradient(135deg,rgba(255,216,118,0.30),rgba(134,238,255,0.22))}
+.btn-vip{width:100%;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,212,120,0.34);background:rgba(32,22,8,0.44);color:#ffe4a0;font-family:var(--font-display);font-size:9.5px;font-weight:700;letter-spacing:.15em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:border-color .15s,background .15s,color .15s,transform .12s}
+.btn-vip svg{width:13px;height:13px;color:#ffd875;flex:0 0 13px}
+.btn-vip:hover{border-color:rgba(255,226,148,0.72);background:rgba(48,32,12,0.62);color:#fff8dc}
+.btn-vip:active{transform:scale(.97)}
+.ad-sim-bar{width:100%;height:5px;border-radius:999px;background:rgba(145,232,255,0.16);overflow:hidden;margin:14px 0 6px}
+#adSimFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#86e8ff,#ffd875);transition:width .06s linear}
+.ad-sim-sub{font-family:var(--font-display);font-size:11.5px;color:var(--hud-muted);margin:8px 0 0;line-height:1.5}
+#btnAdSimDone:disabled{opacity:.42;cursor:not-allowed}
 
 /* Sekmeli Orbital Sistem Rehberi */
 .guide-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:14px 0 12px;padding:3px;border-radius:999px;background:rgba(4,18,28,0.58);border:1px solid rgba(145,232,255,0.16)}
@@ -327,6 +346,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .gd-vort{color:var(--gd-vort-c);background:var(--gd-vort-b)}
 .gd-phal{color:var(--gd-phal-c);background:var(--gd-phal-b)}
 .gd-siph{color:var(--gd-siph-c);background:var(--gd-siph-b)}
+.gd-pylon{color:var(--gd-pylon-c);background:var(--gd-pylon-b)}
+.gd-spire{color:var(--gd-spire-c);background:var(--gd-spire-b)}
 .g-txt{min-width:0;flex:1}
 .g-name{font-family:var(--font-display);font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--guide-name);line-height:1.2}
 .g-sub{font-family:var(--font-display);font-size:10px;font-weight:500;color:var(--guide-sub);line-height:1.3;margin-top:2px}
@@ -417,6 +438,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <div class="title-actions">
       <button id="btnGuideTitle" class="ghost-pill" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="guideBtnTitle">İKON REHBERİ</span></button>
       <button id="btnCareerTitle" class="ghost-pill" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 14.9,8.8 21.6,9.6 16.5,14.2 18,21 12,17.4 6,21 7.5,14.2 2.4,9.6 9.1,8.8" fill="currentColor" fill-opacity=".18"/></svg><span data-i18n="careerBtnTitle">REKORLAR</span></button>
+      <button id="btnRemoveAdsTitle" class="ghost-pill vip-pill hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 15,8.5 21.5,9.5 16.8,14 18,20.5 12,17.4 6,20.5 7.2,14 2.5,9.5 9,8.5" fill="currentColor" fill-opacity=".24"/></svg><span id="removeAdsTitleLbl" data-i18n="btnRemoveAds">REKLAMLARI KALDIR</span></button>
     </div>
   </div>
 </div>
@@ -467,6 +489,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       <div class="guide-row"><div class="g-dot gd-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 20.5,9.2 17.2,19.5 6.8,19.5 3.5,9.2" fill="currentColor" fill-opacity=".22"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gNodeN">Altın Sektör</div><div class="g-sub" data-i18n="gNodeS">Parlayan beşgende patlat = 2× bonus</div></div><span class="g-chip">2×</span></div>
       <div class="guide-row"><div class="g-dot gd-whip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4.5 18.5C8 17.5 11.5 14 14 9"/><path d="M12.5 5a7 7 0 0 1 7.2 7.5"/><path d="M10.5 7.8a4.2 4.2 0 0 1 4.5 4.6"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gWhipN">Sonik Kamçı</div><div class="g-sub" data-i18n="gWhipS">Keskin ters savuruşta şok dalgası</div></div><span class="g-chip">SNAP</span></div>
       <div class="guide-row"><div class="g-dot gd-lasso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.2 12a7.2 7.2 0 1 1-2.1-5.1"/><polyline points="17.5,3.8 18.2,7.6 14.4,7.4"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gLassoN">Yörünge Kementi</div><div class="g-sub" data-i18n="gLassoS">Kesintisiz tam tur düşmanları çeker</div></div><span class="g-chip">360°</span></div>
+      <div class="guide-row"><div class="g-dot gd-pylon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 19,7 19,17 12,21 5,17 5,7" fill="currentColor" fill-opacity=".20"/><polygon points="12,7.5 15.5,9.5 15.5,14.5 12,16.5 8.5,14.5 8.5,9.5"/><line x1="12" y1="3" x2="12" y2="7.5"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gPylonN">Kinetik Pilon</div><div class="g-sub" data-i18n="gPylonS">Mermiye siper olur — gülleyi sapan gibi sektir</div></div><span class="g-chip">3D</span></div>
     </div>
     <div class="guide-pane" id="gPane2">
       <div class="guide-row"><div class="g-dot gd-armor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 1 7.4 4.3"/><path d="M19.4 16.2a8.5 8.5 0 0 1-14.8 0"/><path d="M4.6 7.8A8.5 8.5 0 0 1 12 3.5" opacity=".75"/><polygon points="12,8 15.5,10 15.5,14 12,16 8.5,14 8.5,10" fill="currentColor" fill-opacity=".24" stroke-width="1.5"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gArmorN">Zırhlı</div><div class="g-sub" data-i18n="gArmorS">Soğuk vuruşu sektirir — alevle veya patlatarak kır</div></div><span class="g-chip">HOT</span></div>
@@ -478,7 +501,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       <div class="guide-row"><div class="g-dot gd-vort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="currentColor" fill-opacity=".28"/><path d="M12 4.5a7.5 7.5 0 0 1 7.3 5.8"/><path d="M12 19.5a7.5 7.5 0 0 1-7.3-5.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gVortN">Çekim Kuyusu</div><div class="g-sub" data-i18n="gVortS">Yörüngeni büker — alevle veya patlatarak çökert</div></div><span class="g-chip">II+</span></div>
       <div class="guide-row"><div class="g-dot gd-siph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 12c-2.5-5-9.5-5.5-12 0 2.5 5.5 9.5 5 12 0Z" fill="currentColor" fill-opacity=".24"/><line x1="17" y1="10.2" x2="21.2" y2="9.2"/><line x1="17" y1="13.8" x2="21.2" y2="14.8"/><circle cx="11" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gSiphN">Kütle Hırsızı</div><div class="g-sub" data-i18n="gSiphS">Kütleni emer — hortumu kes veya ezerek geri al</div></div><span class="g-chip">II+</span></div>
       <div class="guide-row"><div class="g-dot gd-phal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.2a8.2 8.2 0 0 1 0 15.6"/><polygon points="14,7.5 6,9.5 7.6,12 6,14.5 14,16.5 12,12" fill="currentColor" fill-opacity=".26"/><circle cx="5.5" cy="12" r="1.8" fill="#ff7448" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gPhalN">Kalkanlı Öncü</div><div class="g-sub" data-i18n="gPhalS">Ön kalkanı alevi bile teper — arkadan vur</div></div><span class="g-chip">III+</span></div>
-      <div class="guide-row"><div class="g-dot gd-boss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor" fill-opacity=".24"/><path d="M12 2.8a9.2 9.2 0 0 1 8 4.6"/><path d="M20 16.6a9.2 9.2 0 0 1-16 0"/><path d="M4 7.4A9.2 9.2 0 0 1 12 2.8"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gBossN">Küre Muhafızı</div><div class="g-sub" data-i18n="gBossS">Zırh kabuklu boss — her fazda güçlenir</div></div><span class="g-chip">BOSS</span></div>
+      <div class="guide-row"><div class="g-dot gd-spire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 15,6.5 12,9.5 9,6.5" fill="currentColor" fill-opacity=".35"/><polygon points="8,11 16,11 18,20.5 6,20.5" fill="currentColor" fill-opacity=".20"/><line x1="12" y1="11" x2="12" y2="20.5"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gSpireN">Nabız Kulesi</div><div class="g-sub" data-i18n="gSpireS">Şok halkası yayar — alevle veya patlatarak sustur</div></div><span class="g-chip">II+</span></div>
+      <div class="guide-row"><div class="g-dot gd-boss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor" fill-opacity=".24"/><path d="M12 2.8a9.2 9.2 0 0 1 8 4.6"/><path d="M20 16.6a9.2 9.2 0 0 1-16 0"/><path d="M4 7.4A9.2 9.2 0 0 1 12 2.8"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gBossN">Faz Bossları</div><div class="g-sub" data-i18n="gBossS">Her fazın özgün bossu — Faz VI+ APEX döngüsü</div></div><span class="g-chip">5+APEX</span></div>
       <div class="guide-row"><div class="g-dot gd-mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5.2" fill="currentColor" fill-opacity=".24"/><line x1="12" y1="3" x2="12" y2="6.5"/><line x1="12" y1="17.5" x2="12" y2="21"/><line x1="4.2" y1="7.5" x2="7.2" y2="9.2"/><line x1="16.8" y1="14.8" x2="19.8" y2="16.5"/><line x1="19.8" y1="7.5" x2="16.8" y2="9.2"/><line x1="7.2" y1="14.8" x2="4.2" y2="16.5"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gMineN">Yörünge Mayını</div><div class="g-sub" data-i18n="gMineS">Dikenli temas mayını — patlamayla temizlenir</div></div><span class="g-chip">MINE</span></div>
     </div>
     <div class="orb-rule"></div>
@@ -540,11 +564,13 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <div class="go-warden-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12,2.5 20,7 20,17 12,21.5 4,17 4,7"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><span data-i18n="statWardens">YIKILAN MUHAFIZ</span><b id="goBosses">0</b></div>
     <div class="orb-rule"></div>
     <div class="btn-stack" style="margin-top:12px">
+      <button id="btnRevive" class="btn-revive hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="8,5.5 19,12 8,18.5" fill="currentColor" fill-opacity=".28"/><circle cx="12" cy="12" r="9.5" opacity=".45"/></svg><span id="reviveLbl" data-i18n="btnReviveAd">DEVAM ET · REKLAM İZLE</span></button>
       <button id="btnPlayAgain" class="btn-primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><polyline points="19,3.5 19.6,7.6 15.5,7.4"/></svg><span data-i18n="btnPlayAgain">TEKRAR OYNA</span></button>
       <div class="btn-row">
         <button id="btnShareScore" class="btn-sec" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.7" x2="15.7" y2="6.3"/><line x1="8.3" y1="13.3" x2="15.7" y2="17.7"/></svg><span id="shareScoreLbl" data-i18n="btnShare">PAYLAŞ</span></button>
         <button id="btnCareerGo" class="btn-sec" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 14.9,8.8 21.6,9.6 16.5,14.2 18,21 12,17.4 6,21 7.5,14.2 2.4,9.6 9.1,8.8" fill="currentColor" fill-opacity=".18"/></svg><span data-i18n="careerBtnGo">REKORLAR</span></button>
       </div>
+      <button id="btnRemoveAdsGo" class="btn-vip hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 15,8.5 21.5,9.5 16.8,14 18,20.5 12,17.4 6,20.5 7.2,14 2.5,9.5 9,8.5" fill="currentColor" fill-opacity=".24"/></svg><span id="removeAdsGoLbl" data-i18n="btnRemoveAdsVip">REKLAMLARI KALDIR · ÜCRETSİZ DEVAM ET</span></button>
     </div>
   </div>
 </div>
@@ -570,7 +596,21 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <div class="career-sublbl" data-i18n="crRecentLbl">SON 5 KOŞU</div>
     <div class="recent-list" id="crRecentList"></div>
     <div class="btn-stack" style="margin-top:12px">
+      <button id="btnRestorePurchase" class="btn-sec hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><polyline points="19,3.5 19.6,7.6 15.5,7.4"/></svg><span data-i18n="btnRestore">SATIN ALMAYI GERİ YÜKLE</span></button>
       <button id="btnCloseCareer" class="btn-primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,12.5 10,17.5 19,7.5"/></svg><span data-i18n="btnCloseCareer">KAPAT</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="adSimOverlay" class="modal" aria-hidden="true" style="z-index:20">
+  <div class="panel">
+    <div class="panel-kicker">ADMOB TEST PREVIEW</div>
+    <h2 id="adSimTitle">REKLAM ÖNİZLEME</h2>
+    <p class="ad-sim-sub" id="adSimSub">Test reklamı oynatılıyor...</p>
+    <div class="ad-sim-bar"><div id="adSimFill"></div></div>
+    <div class="btn-stack" style="margin-top:14px">
+      <button id="btnAdSimDone" class="btn-primary" type="button" disabled>DEVAM ET</button>
+      <button id="btnAdSimCancel" class="btn-sec hidden" type="button" data-i18n="adSimCancel">İPTAL ET (ÖDÜLSÜZ)</button>
     </div>
   </div>
 </div>
@@ -620,12 +660,12 @@ function resize(){
 }
 
 let player,core,enemies,mines,bullets,pickups,burnZones,decals,lightningArcs,sonicArcs,planetaryWaves,particles,texts,trail,playerTrail,shockwaves,joy,camLead,worldBasis;
-let score,best,isNewBest,gameOver,started,paused,guideOpen,careerOpen,holding,pointer,spawnT,mineT,pickupT,bossNextT;
+let score,best,isNewBest,gameOver,started,paused,guideOpen,careerOpen,holding,pointer,spawnT,mineT,pickupT,bossNextT,revivedThisRun,preReviveCareer;
 let shake,slow,hitstop,flash,chromaFlash,hurtFlash,camZoom,elapsed,idleT,tension,wasReady,wasCritical,toastTimer,gameOverUnlockAt;
 let combo,comboTimer,overdrive,runStats;
 let shieldTimer,electricTimer,blazeTimer,satTimer,chainZapCd,burnDropT,satAngle,sparkDropT,pulseClock;
 // 5 İmza Mekanik durumları: Altın Sektör, Sonik Kamçı, 360° Kement, Bağlı İkiz sayacı
-let activeNode,whipCrackCd,whipHotTimer,orbitAccum,prevCoreAng,lassoCd,nextPairId;
+let activeNode,whipCrackCd,whipHotTimer,orbitAccum,prevCoreAng,lassoCd,nextPairId,towerPulses,lastBossKind;
 // 2. Aşama: Boss / Aşama Bazlı Atmosfer Evrimi durumları
 let atmosTier=0,odBlend=0,bossPresence=0,atmosShiftPulse=0;
 // Oyun Kolu (Gamepad API) durumu
@@ -641,6 +681,14 @@ const I18N={
     heroSub:'Küre üzerinde savur, çekirdeği alevlendir.<br><strong>Bırakınca şok dalgasıyla patlat.</strong>',
     guideBtnTitle:'İKON REHBERİ',careerBtnTitle:'REKORLAR',careerBtnGo:'REKORLAR',
     btnShare:'PAYLAŞ',shareCopied:'KOPYALANDI!',shareLblScore:'Skor',shareLblTime:'Süre',shareLblCombo:'Kombo',shareLblWardens:'Muhafız',
+    btnReviveAd:'DEVAM ET · REKLAM İZLE',btnReviveVip:'ÜCRETSİZ DEVAM ET (1×)',
+    btnRemoveAds:'REKLAMLARI KALDIR',btnRemoveAdsVip:'REKLAMLARI KALDIR · ÜCRETSİZ DEVAM ET',
+    btnRestore:'SATIN ALMAYI GERİ YÜKLE',revivedCallout:'2. ŞANS!',adNotReady:'REKLAM HENÜZ HAZIR DEĞİL',
+    vipUnlocked:'REKLAMLAR KALDIRILDI · VIP AKTİF!',purchaseFailed:'SATIN ALMA TAMAMLANAMADI',
+    restoreOk:'VIP HAKKIN GERİ YÜKLENDİ!',restoreNone:'ÖNCEKİ SATIN ALMA BULUNAMADI',
+    adSimIntT:'GEÇİŞ REKLAMI (TEST)',adSimIntS:'Gerçek Android yapısında burada Google AdMob geçiş reklamı oynar.',
+    adSimRewT:'ÖDÜLLÜ REKLAM (TEST)',adSimRewS:'Videoyu tamamla ve 1 Can + Şok Dalgası ile aynı skordan devam et.',
+    adSimClaim:'ÖDÜLÜ AL & DEVAM ET',adSimClose:'KAPAT',adSimCancel:'VAZGEÇ (ÖDÜLSÜZ)',
     careerKicker:'YÖRÜNGE KAYDI',careerTitle:'KİŞİSEL REKORLAR',btnCloseCareer:'KAPAT',
     crBestScore:'EN YÜKSEK SKOR',crBestPhase:'EN YÜKSEK FAZ',crBestTime:'EN UZUN SÜRE',
     crBestCombo:'EN İYİ KOMBO',crWardens:'TOPLAM MUHAFIZ',crRuns:'KOŞU · EZİLEN',
@@ -658,6 +706,7 @@ const I18N={
     gNodeN:'Altın Sektör',gNodeS:'Parlayan beşgende patlat = 2× bonus',
     gWhipN:'Sonik Kamçı',gWhipS:'Keskin ters savuruşta şok dalgası',
     gLassoN:'Yörünge Kementi',gLassoS:'Kesintisiz tam tur düşmanları çeker',
+    gPylonN:'Kinetik Pilon',gPylonS:'Mermiye siper olur — gülleyi sapan gibi sektir',
     gArmorN:'Zırhlı',gArmorS:'Soğuk vuruşu sektirir — alevle veya patlatarak kır',
     gAncN:'Ağırlık Kenesi',gAncS:'Çekirdeğe yapışır — kamçıyla silkele',
     gTethN:'Bağlı İkizler',gTethS:'Aralarındaki lazer bağını zincirle kes',
@@ -667,7 +716,8 @@ const I18N={
     gVortN:'Çekim Kuyusu',gVortS:'Yörüngeni büker — alevle veya patlatarak çökert',
     gSiphN:'Kütle Hırsızı',gSiphS:'Kütleni emer — hortumu kes veya ezerek geri al',
     gPhalN:'Kalkanlı Öncü',gPhalS:'Ön kalkanı alevi bile teper — arkadan vur',
-    gBossN:'Küre Muhafızı',gBossS:'Zırh kabuklu boss — her fazda güçlenir',
+    gSpireN:'Nabız Kulesi',gSpireS:'Şok halkası yayar — alevle veya patlatarak sustur',
+    gBossN:'Faz Bossları',gBossS:'Her fazın özgün bossu — Faz VI+ APEX döngüsü',
     gMineN:'Yörünge Mayını',gMineS:'Dikenli temas mayını — patlamayla temizlenir',
     goKicker:'ÇEKİRDEK DAĞILDI',goTitle:'TUR ÖZETİ',newBest:'YENİ REKOR!',
     statTime:'HAYATTA KALMA',statKills:'EZİLEN DÜŞMAN',statCombo:'EN YÜKSEK KOMBO',statBlast:'EN BÜYÜK PATLAMA',statWardens:'YIKILAN MUHAFIZ',
@@ -687,6 +737,8 @@ const I18N={
     padConnected:'OYUN KOLU BAĞLANDI',padDisconnected:'KOL BAĞLANTISI KESİLDİ',
     padTitle:'Oyun Kolu Bağlı',pauseTitleAttr:'Duraklat (P / Esc / Start)',muteTitleAttr:'Ses Aç/Kapat (M / LB)',
     bossSpawn:'KÜRE MUHAFIZI BELİRDİ!',bossKill:'KÜRE MUHAFIZI YIKILDI!',bossShort:'MUHAFIZ!',
+    bossName_warden:'KÜRE MUHAFIZI',bossName_leviathan:'ABİSAL KAPAN',bossName_eclipse:'TUTULMA TEKİLLİĞİ',bossName_bastion:'OBZİDYEN KALE',bossName_prism:'AURORA PRİZMASI',
+    prismCut:'PRİZMA KIRILDI!',ricochet:'SEKTİRME!',spireOff:'KULE SUSTURULDU!',
     phaseWord:'FAZ',
     phaseNames:['DERİN PELAJİK','ABİSAL ZÜMRÜT','İNDİGO TUTULMA','OBZİDYEN ÇELİK','KRİYO AURORA'],
     overdriveToast:'OVERDRIVE! ÇEKİRDEK AŞIRI YÜKLÜ',
@@ -705,6 +757,14 @@ const I18N={
     heroSub:'Sling across the globe, ignite the core.<br><strong>Release to unleash the shockwave.</strong>',
     guideBtnTitle:'ICON GUIDE',careerBtnTitle:'RECORDS',careerBtnGo:'RECORDS',
     btnShare:'SHARE',shareCopied:'COPIED!',shareLblScore:'Score',shareLblTime:'Time',shareLblCombo:'Combo',shareLblWardens:'Wardens',
+    btnReviveAd:'REVIVE · WATCH AD',btnReviveVip:'FREE REVIVE (1×)',
+    btnRemoveAds:'REMOVE ADS',btnRemoveAdsVip:'REMOVE ADS · FREE REVIVE',
+    btnRestore:'RESTORE PURCHASES',revivedCallout:'SECOND CHANCE!',adNotReady:'AD NOT READY YET',
+    vipUnlocked:'ADS REMOVED · VIP ACTIVE!',purchaseFailed:'PURCHASE CANCELLED',
+    restoreOk:'VIP PURCHASE RESTORED!',restoreNone:'NO PREVIOUS PURCHASE FOUND',
+    adSimIntT:'INTERSTITIAL AD (TEST)',adSimIntS:'On Android, Google AdMob plays a full-screen ad here.',
+    adSimRewT:'REWARDED AD (TEST)',adSimRewS:'Complete the video to revive with 1 HP + Shockwave at your current score.',
+    adSimClaim:'CLAIM & REVIVE',adSimClose:'CLOSE',adSimCancel:'CANCEL (NO REWARD)',
     careerKicker:'ORBITAL LOG',careerTitle:'CAREER RECORDS',btnCloseCareer:'CLOSE',
     crBestScore:'BEST SCORE',crBestPhase:'HIGHEST PHASE',crBestTime:'BEST TIME',
     crBestCombo:'BEST COMBO',crWardens:'TOTAL WARDENS',crRuns:'RUNS · KILLS',
@@ -722,6 +782,7 @@ const I18N={
     gNodeN:'Golden Sector',gNodeS:'Detonate on active pentagon for 2×',
     gWhipN:'Sonic Whip',gWhipS:'Sharp reverse snap triggers shock',
     gLassoN:'Orbital Lasso',gLassoS:'Full 360° orbit pulls enemies in',
+    gPylonN:'Kinetic Pylon',gPylonS:'Blocks plasma — ricochets your core with boost',
     gArmorN:'Armored',gArmorS:'Deflects cold hits — shatter hot or blast',
     gAncN:'Anchor Leech',gAncS:'Latches to core — whip to fling off',
     gTethN:'Tether Twins',gTethS:'Slice their laser beam with your chain',
@@ -731,7 +792,8 @@ const I18N={
     gVortN:'Singularity Well',gVortS:'Warps your orbit — shatter hot or blast',
     gSiphN:'Mass Siphon',gSiphS:'Drains your mass — slice hose or crush to reclaim',
     gPhalN:'Aegis Phalanx',gPhalS:'Front shield blocks hot hits — strike from behind',
-    gBossN:'Orbital Warden',gBossS:'Armored boss — grows stronger each phase',
+    gSpireN:'Pulse Spire',gSpireS:'Emits shock rings — hit hot or blast to disable',
+    gBossN:'Phase Bosses',gBossS:'5 unique Phase Bosses + Phase VI+ APEX loop',
     gMineN:'Orbital Mine',gMineS:'Spiked contact hazard — clear with a blast',
     goKicker:'CORE SHATTERED',goTitle:'RUN SUMMARY',newBest:'NEW RECORD!',
     statTime:'SURVIVAL TIME',statKills:'ENEMIES CRUSHED',statCombo:'BEST COMBO',statBlast:'BIGGEST BLAST',statWardens:'WARDENS SHATTERED',
@@ -751,6 +813,8 @@ const I18N={
     padConnected:'GAMEPAD CONNECTED',padDisconnected:'GAMEPAD DISCONNECTED',
     padTitle:'Gamepad Connected',pauseTitleAttr:'Pause (P / Esc / Start)',muteTitleAttr:'Mute / Unmute (M / LB)',
     bossSpawn:'ORBITAL WARDEN INCOMING!',bossKill:'ORBITAL WARDEN DESTROYED!',bossShort:'WARDEN!',
+    bossName_warden:'ORBITAL WARDEN',bossName_leviathan:'ABYSSAL LEVIATHAN',bossName_eclipse:'ECLIPSE SINGULARITY',bossName_bastion:'OBSIDIAN BASTION',bossName_prism:'AURORA PRISM',
+    prismCut:'PRISM SNAPPED!',ricochet:'RICOCHET!',spireOff:'SPIRE DISABLED!',
     phaseWord:'PHASE',
     phaseNames:['DEEP PELAGIC','ABYSSAL VERDANT','INDIGO ECLIPSE','OBSIDIAN CORE','CRYO AURORA'],
     overdriveToast:'OVERDRIVE! CORE SUPERCHARGED',
@@ -1140,6 +1204,7 @@ function applyLanguage(){
   if(core){updateMassUI(true);updateComboUI();updateBuffUI();}
   if(typeof updateTitleBestUI==='function')updateTitleBestUI();
   if(typeof renderCareerUI==='function')renderCareerUI();
+  if(typeof syncMonetizationUI==='function')syncMonetizationUI();
 }
 
 function setLang(next){
@@ -1296,8 +1361,9 @@ function pollGamepad(){
 
   // Oyun sonu ekranı
   if(gameOver){
+    if(monetization.adShowing)return;
     if((pA||pStart)&&performance.now()>=gameOverUnlockAt){
-      audio.uiClick();reset();beginRun();
+      playAgainWithAd();
     }
     return;
   }
@@ -1437,6 +1503,7 @@ function rollWorld(dx,dy,basisOnly=false){
   for(const tr of trail){rollVec(tr.u,mx,my,c,s);}
   for(const pt of playerTrail){rollVec(pt.u,mx,my,c,s);}
   for(const sw of shockwaves){rollVec(sw.u,mx,my,c,s);}
+  for(const tp of towerPulses){rollVec(tp.u,mx,my,c,s);}
   for(const tx of texts){rollVec(tx.u,mx,my,c,s);}
 }
 
@@ -1469,6 +1536,20 @@ function project(u){
   };
 }
 
+// Gerçek 3B Küre Normali Boyunca Yükseklik Projeksiyonu (3B ekstrüde kule ve anıtlar için!)
+function projectAlt(u,alt=0){
+  const R=SPHERE_R+alt;
+  const denom=Math.max(80,CAM_H+SPHERE_R-R*u.z);
+  const scale=(CAM_H/denom)*VIEW_SCALE;
+  return{
+    x:W*0.5-camLead.x*VIEW_SCALE+u.x*R*scale,
+    y:H*0.5-camLead.y*VIEW_SCALE+u.y*R*scale,
+    scale,
+    z:u.z,
+    vis:u.z>HORIZON_Z-0.06
+  };
+}
+
 function makeTangentBasis(u){
   const ref=Math.abs(u.z)<0.9?{x:0,y:0,z:1}:{x:1,y:0,z:0};
   const b1=norm3({
@@ -1486,6 +1567,8 @@ function makeTangentBasis(u){
 
 // Küre yüzeyi referans geometrisi: Kutupsuz Goldberg G(5,0) Ağı (12 beşgen + 240 altıgen)
 const LANDMARKS=[];
+const SPHERE_TOWERS=[];
+const TOWER_LM_SET=new Set([4,6,7,9,11]);
 const SURFACE_SPECKS=[];
 const DUAL_VERTS=[];
 const GOLDBERG_CELLS=[];
@@ -1503,6 +1586,22 @@ let projDual=[];
     const u=norm3({x:v[0],y:v[1],z:v[2]});
     LANDMARKS.push({u,label:'S-'+String(idx+1).padStart(2,'0')});
     primalVerts.push(u);
+  });
+
+  // 3B Küre Sabit Mimarisi: 3 Kinetik Pilon (S-07, S-10, S-12) + 2 Nabız Kulesi (S-05, S-08)
+  [
+    {lmIdx:9,kind:'pylon',r:22,rTop:16.5,h:48},
+    {lmIdx:11,kind:'pylon',r:22,rTop:16.5,h:48},
+    {lmIdx:6,kind:'pylon',r:22,rTop:16.5,h:48},
+    {lmIdx:4,kind:'spire',r:21,rTop:13.5,h:66},
+    {lmIdx:7,kind:'spire',r:21,rTop:13.5,h:66}
+  ].forEach((cfg,idx)=>{
+    const u=LANDMARKS[cfg.lmIdx].u;
+    const {b1,b2}=makeTangentBasis(u);
+    SPHERE_TOWERS.push({
+      ...cfg,u,b1,b2,idx,
+      flash:0,bounceCd:0,pulseCd:4.2+idx*0.9,charge:0,disabledT:0
+    });
   });
 
   // 20 düzenli ikosahedron yüzeyi
@@ -1671,6 +1770,8 @@ const audio={
   voiceEnds:[],
   lastAt:{},
   muted:localStorage.getItem('chainedCoreMuted')==='1',
+  adMuted:false,
+  isSilent(){return this.muted||this.adMuted;},
   getScale(){return PHASE_MUSIC[atmosTier%PHASE_MUSIC.length];},
   canPlay(tag,minGap){
     if(!this.ctx||this.ctx.state==='suspended'||this.muted)return false;
@@ -1708,7 +1809,7 @@ const audio={
         if(!AC)return;
         this.ctx=new AC();
         this.master=this.ctx.createGain();
-        this.master.gain.value=this.muted?0:0.84;
+        this.master.gain.value=this.isSilent()?0:0.84;
         this.master.connect(this.ctx.destination);
 
         // Master sınırlayıcı (yüksek enerjili anlarda temiz tavan)
@@ -1827,12 +1928,19 @@ const audio={
     this.muted=!!m;
     try{localStorage.setItem('chainedCoreMuted',this.muted?'1':'0');}catch(_){}
     if(this.master&&this.ctx){
-      this.master.gain.setTargetAtTime(this.muted?0:0.84,this.ctx.currentTime,0.03);
+      this.master.gain.setTargetAtTime(this.isSilent()?0:0.84,this.ctx.currentTime,0.03);
     }
     updateMuteUI();
   },
+  setAdMute(on){
+    this.adMuted=!!on;
+    if(on)this.silenceContinuous();
+    if(this.master&&this.ctx){
+      this.master.gain.setTargetAtTime(this.isSilent()?0:0.84,this.ctx.currentTime,0.02);
+    }
+  },
   tone(f,d,type='sine',vol=.05,end=0,delay=0,priority=false){
-    if(!this.ctx||this.ctx.state==='suspended'||!this.limiter||this.muted)return;
+    if(!this.ctx||this.ctx.state==='suspended'||!this.limiter||this.isSilent())return;
     if(!this.hasVoiceSlot(priority))return;
     try{
       const dur=Math.max(0.02,d||0.05);
@@ -1849,7 +1957,7 @@ const audio={
   },
   // Saf su altı cam tınısı (echoMix=0 ise tamamen kuru, seçili olaylarda hafif yankılı)
   pluck(f,d=0.45,vol=0.022,echoMix=0,delay=0,priority=false){
-    if(!this.ctx||this.ctx.state==='suspended'||!this.musicBus||this.muted)return;
+    if(!this.ctx||this.ctx.state==='suspended'||!this.musicBus||this.isSilent())return;
     if(!this.hasVoiceSlot(priority))return;
     try{
       const dur=Math.max(0.04,d||0.2);
@@ -1875,7 +1983,7 @@ const audio={
     }catch(_){}
   },
   noise(d,fStart,fEnd,vol=.08,filterType='lowpass',delay=0,priority=false){
-    if(!this.ctx||this.ctx.state==='suspended'||!this.limiter||!this.noiseBuf||this.muted)return;
+    if(!this.ctx||this.ctx.state==='suspended'||!this.limiter||!this.noiseBuf||this.isSilent())return;
     if(!this.hasVoiceSlot(priority))return;
     try{
       const dur=Math.max(0.02,d||0.05);
@@ -1905,7 +2013,7 @@ const audio={
   updateWhoosh(hotLevel,active){
     if(!this.ctx||!this.whooshGain||!this.whooshFilter)return;
     const now=this.ctx.currentTime;
-    const targetG=(active&&!this.muted&&hotLevel>0.28)?(hotLevel-0.28)*0.036:0;
+    const targetG=(active&&!this.isSilent()&&hotLevel>0.28)?(hotLevel-0.28)*0.036:0;
     const targetF=300+hotLevel*480;
     this.whooshGain.gain.setTargetAtTime(targetG,now,0.07);
     this.whooshFilter.frequency.setTargetAtTime(targetF,now,0.07);
@@ -1915,7 +2023,7 @@ const audio={
     if(!this.ctx||this.ctx.state==='suspended'||!this.droneGain||!this.chainGain)return;
     const now=this.ctx.currentTime;
     const m=this.getScale();
-    const silent=this.muted||document.hidden;
+    const silent=this.isSilent()||document.hidden;
     const active=mode==='play'&&!silent;
 
     // 1) Saf Alt-Frekans Faz Drone (<220 Hz, orta bandı tamamen efektlere bırakır)
@@ -2032,6 +2140,23 @@ const audio={
   siphonTick(){
     if(!this.canPlay('siph',0.35))return;
     this.tone(460,.08,'sine',.018,240);
+  },
+  pylonGong(){
+    if(!this.canPlay('pylon',0.12))return;
+    const m=this.getScale();
+    this.tone(m.chainBase*2,.12,'triangle',.034,m.chainBase*1.5);
+    this.pluck(m.scale[3],0.38,0.030,0.34);
+  },
+  spirePulse(){
+    if(!this.canPlay('spulse',0.25))return;
+    this.tone(165,.24,'sawtooth',.048,58);
+    this.noise(.18,950,220,.040,'bandpass');
+  },
+  spireDisable(){
+    this.duckMusic(0.32,0.24);
+    this.tone(520,.26,'triangle',.044,160,0,true);
+    const m=this.getScale();
+    this.pluck(m.scale[5],0.38,0.030,0.34,0.05,true);
   },
   dashWarn(){
     if(!this.canPlay('dashW',0.14))return;
@@ -2161,6 +2286,245 @@ function updateMuteUI(){
 }
 updateMuteUI();
 
+// --- Reklam & "Reklamları Kaldır" (Model B VIP) Köprüsü (Web'de pasif, Android Capacitor'da aktif, ?adtest=1 ile tarayıcıda test edilebilir) ---
+const AD_CONFIG={
+  testMode:true,
+  removeAdsSku:'bolar_remove_ads',
+  android:{
+    // Google resmi Android TEST kimlikleri (Play Store yayını öncesi kendi AdMob ID'lerinle değiştirilir)
+    interstitial:'ca-app-pub-3940256099942544/1033173712',
+    rewarded:'ca-app-pub-3940256099942544/5224354917'
+  },
+  graceRuns:2,
+  minRunsBetween:3,
+  minGapMs:150000
+};
+
+const monetization=(()=>{
+  const isNative=!!(typeof window!=='undefined'&&window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform());
+  const isTestSim=!!(typeof location!=='undefined'&&String(location.search||'').includes('adtest=1'));
+  let simResolve=null,simTimer=null;
+
+  const st={
+    isNative,
+    isTestSim,
+    enabled:isNative||isTestSim,
+    adsRemoved:localStorage.getItem('bolarAdsRemovedV1')==='1',
+    priceLabel:'',
+    adShowing:false,
+    runsCompleted:0,
+    runsSinceInterstitial:0,
+    lastInterstitialAt:0,
+    interstitialReady:false,
+    rewardedReady:false,
+    getAdMob(){return (typeof window!=='undefined'&&window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AdMob)||null;},
+    getBilling(){return (typeof window!=='undefined'&&(window.BolarBilling||(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.BolarBilling)))||null;},
+    setAdsRemoved(flag){
+      this.adsRemoved=!!flag;
+      try{localStorage.setItem('bolarAdsRemovedV1',this.adsRemoved?'1':'0');}catch(_){}
+      if(typeof syncMonetizationUI==='function')syncMonetizationUI();
+    },
+    async init(){
+      if(!this.enabled)return;
+      if(this.isNative){
+        const admob=this.getAdMob();
+        if(admob){
+          try{
+            if(typeof admob.initialize==='function'){
+              await admob.initialize({initializeForTesting:AD_CONFIG.testMode});
+            }
+            if(typeof admob.requestConsentInfo==='function'){
+              const ci=await admob.requestConsentInfo({});
+              if(ci&&ci.isConsentFormAvailable&&typeof admob.showConsentForm==='function'){
+                await admob.showConsentForm();
+              }
+            }
+          }catch(_){}
+          this.preloadInterstitial();
+          this.preloadRewarded();
+        }
+        const bill=this.getBilling();
+        if(bill){
+          try{
+            if(typeof bill.getProduct==='function'){
+              const prod=await bill.getProduct(AD_CONFIG.removeAdsSku);
+              if(prod&&prod.price)this.priceLabel=String(prod.price);
+            }
+          }catch(_){}
+          this.restorePurchases(true);
+        }
+      } else if(this.isTestSim){
+        this.interstitialReady=true;
+        this.rewardedReady=true;
+      }
+      if(typeof syncMonetizationUI==='function')syncMonetizationUI();
+    },
+    async preloadInterstitial(){
+      if(!this.enabled||this.adsRemoved)return;
+      const admob=this.getAdMob();
+      if(!admob||typeof admob.prepareInterstitial!=='function'){
+        if(this.isTestSim)this.interstitialReady=true;
+        return;
+      }
+      try{
+        await admob.prepareInterstitial({adId:AD_CONFIG.android.interstitial,isTesting:AD_CONFIG.testMode});
+        this.interstitialReady=true;
+      }catch(_){this.interstitialReady=false;}
+    },
+    async preloadRewarded(){
+      if(!this.enabled||this.adsRemoved)return;
+      const admob=this.getAdMob();
+      if(!admob||typeof admob.prepareRewardVideoAd!=='function'){
+        if(this.isTestSim)this.rewardedReady=true;
+        return;
+      }
+      try{
+        await admob.prepareRewardVideoAd({adId:AD_CONFIG.android.rewarded,isTesting:AD_CONFIG.testMode});
+        this.rewardedReady=true;
+      }catch(_){this.rewardedReady=false;}
+    },
+    onRunFinished(){
+      this.runsCompleted++;
+      this.runsSinceInterstitial++;
+    },
+    canShowRevive(){
+      if(!this.enabled||revivedThisRun)return false;
+      return this.adsRemoved||this.rewardedReady||this.isTestSim;
+    },
+    shouldShowInterstitial(nowMs=Date.now()){
+      if(!this.enabled||this.adsRemoved||this.adShowing)return false;
+      if(this.runsCompleted<AD_CONFIG.graceRuns)return false;
+      if(this.runsSinceInterstitial<AD_CONFIG.minRunsBetween)return false;
+      if(this.lastInterstitialAt>0&&(nowMs-this.lastInterstitialAt)<AD_CONFIG.minGapMs)return false;
+      return this.interstitialReady||this.isTestSim;
+    },
+    openSimAd(kind){
+      return new Promise(resolve=>{
+        const ov=$('adSimOverlay'),title=$('adSimTitle'),sub=$('adSimSub'),bar=$('adSimFill'),btnDone=$('btnAdSimDone'),btnCancel=$('btnAdSimCancel');
+        if(!ov){resolve(kind==='rewarded');return;}
+        simResolve=resolve;
+        const isRew=kind==='rewarded';
+        title.textContent=isRew?T('adSimRewT'):T('adSimIntT');
+        sub.textContent=isRew?T('adSimRewS'):T('adSimIntS');
+        btnDone.textContent=isRew?T('adSimClaim'):T('adSimClose');
+        btnDone.disabled=true;
+        btnCancel.classList.toggle('hidden',!isRew);
+        if(bar)bar.style.width='0%';
+        ov.classList.add('open');ov.setAttribute('aria-hidden','false');
+        const totalMs=isRew?2000:1400;
+        const t0=Date.now();
+        if(simTimer)clearInterval(simTimer);
+        simTimer=setInterval(()=>{
+          const pct=clamp(((Date.now()-t0)/totalMs)*100,0,100);
+          if(bar)bar.style.width=pct.toFixed(0)+'%';
+          if(pct>=100){
+            clearInterval(simTimer);simTimer=null;
+            btnDone.disabled=false;
+          }
+        },60);
+      });
+    },
+    finishSimAd(ok){
+      if(simTimer){clearInterval(simTimer);simTimer=null;}
+      const ov=$('adSimOverlay');
+      if(ov){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');}
+      const fn=simResolve;simResolve=null;
+      if(fn)fn(!!ok);
+    },
+    async showInterstitial(){
+      if(!this.shouldShowInterstitial())return false;
+      this.adShowing=true;
+      audio.setAdMute(true);
+      let shown=false;
+      try{
+        const admob=this.getAdMob();
+        if(admob&&typeof admob.showInterstitial==='function'){
+          this.interstitialReady=false;
+          await admob.showInterstitial();
+          shown=true;
+        } else if(this.isTestSim){
+          await this.openSimAd('interstitial');
+          shown=true;
+        }
+        if(shown){
+          this.runsSinceInterstitial=0;
+          this.lastInterstitialAt=Date.now();
+        }
+      }catch(_){}
+      finally{
+        this.adShowing=false;
+        audio.setAdMute(false);
+        this.preloadInterstitial();
+      }
+      return shown;
+    },
+    async showRewarded(){
+      if(!this.enabled||this.adShowing)return false;
+      if(this.adsRemoved)return true; // Model B VIP: Reklamsız anında ücretsiz 1× Devam Et!
+      this.adShowing=true;
+      audio.setAdMute(true);
+      let rewarded=false;
+      try{
+        const admob=this.getAdMob();
+        if(admob&&typeof admob.showRewardVideoAd==='function'){
+          this.rewardedReady=false;
+          const res=await admob.showRewardVideoAd();
+          rewarded=!!(res&&(res.amount>0||res.type||res.rewarded));
+        } else if(this.isTestSim){
+          rewarded=await this.openSimAd('rewarded');
+        }
+      }catch(_){rewarded=false;}
+      finally{
+        this.adShowing=false;
+        audio.setAdMute(false);
+        this.preloadRewarded();
+      }
+      return rewarded;
+    },
+    async purchaseRemoveAds(){
+      if(!this.enabled||this.adsRemoved||this.adShowing)return false;
+      audio.init();audio.uiClick();
+      let ok=false;
+      try{
+        const bill=this.getBilling();
+        if(bill&&typeof bill.purchase==='function'){
+          const res=await bill.purchase(AD_CONFIG.removeAdsSku);
+          ok=!!(res&&res.owned);
+        } else if(this.isTestSim){
+          ok=true;
+        }
+      }catch(_){ok=false;}
+      if(ok){
+        this.setAdsRemoved(true);
+        audio.nodeCapture();
+        showToast(T('vipUnlocked'),'#ffe48c');
+      } else {
+        showToast(T('purchaseFailed'),TH().txt.hurt);
+      }
+      return ok;
+    },
+    async restorePurchases(silent=false){
+      if(!this.enabled)return false;
+      let owned=this.adsRemoved;
+      try{
+        const bill=this.getBilling();
+        if(bill&&typeof bill.restore==='function'){
+          const res=await bill.restore(AD_CONFIG.removeAdsSku);
+          owned=!!(res&&res.owned);
+        }
+      }catch(_){}
+      if(owned){
+        this.setAdsRemoved(true);
+        if(!silent){audio.nodeCapture();showToast(T('restoreOk'),'#ffe48c');}
+      } else if(!silent){
+        showToast(T('restoreNone'),TH().txt.pad);
+      }
+      return owned;
+    }
+  };
+  return st;
+})();
+
 // --- Saf Arcade Kişisel Kariyer & Rekor Kaydı (localStorage) ---
 const CAREER_KEY='bolarCareerV1';
 const career=(()=>{
@@ -2200,6 +2564,13 @@ function persistCareer(){
 }
 
 function recordCareerRun(){
+  // Eğer oyuncu Devam Et (2. Şans) kullanırsa bu geçici kaydı geri alabilmek için anlık kopya sakla
+  preReviveCareer={
+    runs:career.runs,bestScore:career.bestScore,bestPhase:career.bestPhase,
+    bestTime:career.bestTime,bestCombo:career.bestCombo,bestMult:career.bestMult,
+    bestBlast:career.bestBlast,totalKills:career.totalKills,totalBosses:career.totalBosses,
+    recent:career.recent.map(r=>({...r}))
+  };
   const ph=atmosTier+1;
   career.runs++;
   if(score>career.bestScore)career.bestScore=score;
@@ -2219,6 +2590,44 @@ function recordCareerRun(){
   if(career.recent.length>5)career.recent.length=5;
   persistCareer();
   renderCareerUI();
+}
+
+function rollbackTentativeCareer(){
+  if(!preReviveCareer)return;
+  Object.assign(career,preReviveCareer);
+  career.recent=preReviveCareer.recent.map(r=>({...r}));
+  preReviveCareer=null;
+  persistCareer();
+  renderCareerUI();
+}
+
+function syncMonetizationUI(){
+  const on=monetization.enabled;
+  const vip=monetization.adsRemoved;
+  const priceTag=monetization.priceLabel?` (${monetization.priceLabel})`:'';
+  const bTitle=$('btnRemoveAdsTitle');
+  if(bTitle){
+    bTitle.classList.toggle('hidden',!on||vip);
+    const l=$('removeAdsTitleLbl');
+    if(l)l.textContent=T('btnRemoveAds')+priceTag;
+  }
+  const bGo=$('btnRemoveAdsGo');
+  if(bGo){
+    bGo.classList.toggle('hidden',!on||vip);
+    const l=$('removeAdsGoLbl');
+    if(l)l.textContent=T('btnRemoveAdsVip')+priceTag;
+  }
+  const bRest=$('btnRestorePurchase');
+  if(bRest)bRest.classList.toggle('hidden',!on||vip);
+
+  const bRev=$('btnRevive');
+  if(bRev){
+    const showRev=!!(gameOver&&monetization.canShowRevive());
+    bRev.classList.toggle('hidden',!showRev);
+    bRev.classList.toggle('vip-free',vip);
+    const rl=$('reviveLbl');
+    if(rl)rl.textContent=vip?T('btnReviveVip'):T('btnReviveAd');
+  }
 }
 
 function renderCareerUI(){
@@ -2524,10 +2933,13 @@ function reset(){
   shieldTimer=0;electricTimer=0;blazeTimer=0;satTimer=0;
   chainZapCd=0;burnDropT=0;satAngle=0;sparkDropT=0;pulseClock=0;
   activeNode={idx:-1,timer:0,cooldown:12};
-  whipCrackCd=0;whipHotTimer=0;orbitAccum=0;prevCoreAng=0;lassoCd=0;nextPairId=1;
+  whipCrackCd=0;whipHotTimer=0;orbitAccum=0;prevCoreAng=0;lassoCd=0;nextPairId=1;lastBossKind=null;
+  towerPulses=[];
+  for(const tw of SPHERE_TOWERS){tw.flash=0;tw.bounceCd=0;tw.pulseCd=4.2+tw.idx*0.9;tw.charge=0;tw.disabledT=0;}
   atmosTier=0;odBlend=0;bossPresence=0;atmosShiftPulse=0;
   snapAtmosphere(0);
   gameOver=false;started=false;paused=false;guideOpen=false;careerOpen=false;holding=false;pointer=null;gameOverUnlockAt=0;
+  revivedThisRun=false;preReviveCareer=null;
   spawnT=1.6;mineT=11.0;pickupT=9.5;bossNextT=50.0;
   shake=0;slow=0;hitstop=0;flash=0;chromaFlash=0;hurtFlash=0;camZoom=1;
   joy={active:false,ox:0,oy:0,cx:0,cy:0,dx:0,dy:0};
@@ -2558,6 +2970,7 @@ function reset(){
   updateBuffUI();
   updateMassUI();
   syncAtmosChrome();
+  syncMonetizationUI();
 }
 
 function beginRun(){
@@ -2580,15 +2993,18 @@ function getActiveNodeCamU(){
 }
 
 function activateGoldenNode(){
-  // Oyuncudan biraz uzaktaki (tercihen ufuk ötesi / arka yüz) bir sektörü seçerek gezegen turunu teşvik et
+  // Oyuncudan biraz uzaktaki (tercihen ufuk ötesi / arka yüz) kulesiz bir sektörü seçerek gezegen turunu teşvik et
   const cands=[];
+  const fallback=[];
   const minDist=340/VIEW_SCALE;
   for(let i=0;i<LANDMARKS.length;i++){
+    if(TOWER_LM_SET.has(i))continue;
+    fallback.push(i);
     const cu=worldToCam(LANDMARKS[i].u.x,LANDMARKS[i].u.y,LANDMARKS[i].u.z);
     const d=geoDist(PLAYER_U,cu);
     if(d>minDist)cands.push(i);
   }
-  const pool=cands.length?cands:[0,1,2,3];
+  const pool=cands.length?cands:fallback;
   activeNode.idx=pool[Math.floor(Math.random()*pool.length)];
   activeNode.timer=28;
   showToast(LANDMARKS[activeNode.idx].label+' '+T('nodeWake'),TH().txt.bonusNode);
@@ -2611,7 +3027,14 @@ function spawnTetherPair(centerU=null){
   return [eA,eB];
 }
 
-function spawnEnemy(initial=false,forcedType=null){
+const BOSS_KINDS=['warden','leviathan','eclipse','bastion','prism'];
+function pickBossKind(){
+  if(atmosTier<5)return{kind:BOSS_KINDS[atmosTier],apex:false};
+  const pool=BOSS_KINDS.filter(k=>k!==lastBossKind);
+  return{kind:pool[Math.floor(Math.random()*pool.length)],apex:true};
+}
+
+function spawnEnemy(initial=false,forcedType=null,forcedBossKind=null){
   if(forcedType==='tether')return spawnTetherPair()[0];
   const ang=rand(0,Math.PI*2);
   const visSpan=Math.max(W,H)/VIEW_SCALE;
@@ -2675,10 +3098,23 @@ function spawnEnemy(initial=false,forcedType=null){
   } else if(type==='spitter'){
     base.r=15;base.fireCd=rand(1.4,2.2)*ph.bossFireScale;base.chargeT=0;
   } else if(type==='boss'){
-    base.r=30;base.hp=ph.bossHp;base.maxHp=ph.bossHp;base.fireCd=2.5*ph.bossFireScale;base.chargeT=0;
+    const pick=forcedBossKind?{kind:forcedBossKind,apex:atmosTier>=5}:pickBossKind();
+    const bKind=pick.kind,isApex=pick.apex;
+    lastBossKind=bKind;
+    base.bossKind=bKind;
+    base.apex=isApex;
+    base.r=bKind==='bastion'?32:bKind==='prism'?29:30;
+    const bHp=isApex?(atmosTier>=7?7:6):ph.bossHp;
+    base.hp=bHp;base.maxHp=bHp;
+    base.fireCd=(isApex?1.8:2.4)*ph.bossFireScale;
+    base.chargeT=0;base.stunT=0;base.shieldFlash=0;
+    base.spinAng=rand(0,Math.PI*2);
+    base.dashState='chase';base.dashT=0;base.dashDir=null;
+    base.prismLinkUp=(bKind==='prism');base.prismRespawn=0;base.prismAng=rand(0,Math.PI*2);
     audio.bossAlert();
-    haptic([25,40,35]);
-    showToast(T('bossSpawn'),TH().txt.hurt);
+    haptic(isApex?[30,30,40,30,55]:[25,40,35]);
+    const bTitle=T('bossName_'+bKind);
+    showToast(isApex?`APEX ${bTitle}!`:`${bTitle}!`,isApex?'#ffe68c':TH().txt.hurt);
   } else {
     base.r=rand(9,13);
   }
@@ -2692,8 +3128,39 @@ function spawnMine(){
     const dist=rand(200,415);
     const u=expMap(Math.cos(a)*dist,Math.sin(a)*dist);
     if(geoDist(u,core.u)<105)continue;
+    let nearTower=false;
+    for(const tw of SPHERE_TOWERS){
+      const tcu=worldToCam(tw.u.x,tw.u.y,tw.u.z);
+      if(geoDist(u,tcu)<tw.r+44){nearTower=true;break;}
+    }
+    if(nearTower)continue;
     mines.push({u,r:14,age:0,warning:1.25,life:rand(6.5,9.0),phase:rand(0,6)});
     return;
+  }
+}
+
+function disableSpire(tw,cu){
+  if(tw.kind!=='spire'||tw.disabledT>0||atmosTier<1)return;
+  tw.disabledT=15.0;
+  tw.charge=0;
+  tw.flash=1.0;
+  const pts=Math.round(75*getComboMult()*getPhaseScale().scoreMult);
+  score+=pts;saveBest();$('score').textContent=score;
+  audio.spireDisable();
+  haptic(16);
+  shake=Math.max(shake,8);
+  addShockwave(cu,tw.r,132,'#88f4ff',0.34,3.0);
+  burst(cu,'#88f4ff',18,210,null,true);
+  exciteCellsAt(cu,115,0.85,2);
+  floatText(cu,`+${pts} ${T('spireOff')}`,'#9af7ff',14,18);
+  for(const e of enemies){
+    if(e.type==='boss'||(e.type==='anchor'&&e.latched))continue;
+    const od=geoDist(cu,e.u);
+    if(od>1&&od<145){
+      const away=tangentDirToward(cu,e.u);
+      const push=(1-od/145)*210+75;
+      e.v.x+=away.x*push;e.v.y+=away.y*push;e.v.z+=away.z*push;
+    }
   }
 }
 
@@ -2881,6 +3348,12 @@ function triggerWhipCrack(){
       }
     }
   }
+  for(const tw of SPHERE_TOWERS){
+    if(tw.kind==='spire'&&tw.disabledT<=0&&atmosTier>=1){
+      const tcu=worldToCam(tw.u.x,tw.u.y,tw.u.z);
+      if(geoDist(tcu,core.u)<95+tw.r)disableSpire(tw,tcu);
+    }
+  }
 }
 
 function triggerOrbitalLasso(){
@@ -2919,8 +3392,8 @@ function killEnemy(e,opts={}){
   }
 
   const siphonRefund=(t==='siphon'&&e.stolenMass>=0.5)?Math.ceil(e.stolenMass)+(e.stolenMass>=2?1:0):0;
-  const gain=(t==='boss'?8:(t==='armor'||t==='vortex'||t==='phalanx')?4:t==='spitter'?3:(t==='dasher'||t==='splitter'||t==='anchor'||t==='tether'||t==='siphon')?2:1)+siphonRefund;
-  const basePts=t==='boss'?200:t==='vortex'?55:t==='phalanx'?50:t==='armor'?40:t==='siphon'?40:t==='spitter'?35:t==='anchor'?30:(t==='dasher'||t==='splitter'||t==='tether')?25:t==='mini'?12:10;
+  const gain=(t==='boss'?(e.apex?10:8):(t==='armor'||t==='vortex'||t==='phalanx')?4:t==='spitter'?3:(t==='dasher'||t==='splitter'||t==='anchor'||t==='tether'||t==='siphon')?2:1)+siphonRefund;
+  const basePts=t==='boss'?(e.apex?420:200):t==='vortex'?55:t==='phalanx'?50:t==='armor'?40:t==='siphon'?40:t==='spitter'?35:t==='anchor'?30:(t==='dasher'||t==='splitter'||t==='tether')?25:t==='mini'?12:10;
 
   const cleanSplit=t==='splitter'&&(opts.hot||opts.explosion||opts.electric);
   if(t==='splitter'&&!cleanSplit){
@@ -2950,7 +3423,7 @@ function killEnemy(e,opts={}){
 
   const color=t==='boss'?th.enemy.bossGold:t==='armor'?th.enemy.armorRim:t==='vortex'?th.enemy.vortexRim:t==='phalanx'?th.enemy.phalanxShield:t==='siphon'?th.enemy.siphonRim:t==='anchor'?th.enemy.anchorLatch:t==='tether'?th.enemy.tether:t==='dasher'?th.enemy.dasher:t==='splitter'||t==='mini'?th.enemy.splitter:t==='spitter'?th.enemy.spitter:th.enemy.swarm;
   const txtColor=t==='boss'?th.txt.boss:t==='armor'?th.txt.armor:t==='vortex'?th.txt.vortex:t==='phalanx'?th.txt.phalanx:t==='siphon'?th.txt.siphon:t==='anchor'?th.txt.anchor:t==='tether'?th.txt.tether:t==='dasher'?th.txt.dasher:t==='splitter'||t==='mini'?th.txt.splitter:t==='spitter'?th.txt.spitter:th.txt.swarm;
-  const label=t==='boss'?`+${pts} ${T('bossShort')}`:opts.flank?`+${pts} ${T('flank')}`:(siphonRefund>0&&!opts.explosion)?`+${pts} (+${siphonRefund} ${T('reclaimed')})`:cleanSplit?`+${pts} ${T('clean')}`:`+${pts}`;
+  const label=t==='boss'?`+${pts} ${e.apex?'APEX ':''}${T('bossShort')}`:opts.flank?`+${pts} ${T('flank')}`:(siphonRefund>0&&!opts.explosion)?`+${pts} (+${siphonRefund} ${T('reclaimed')})`:cleanSplit?`+${pts} ${T('clean')}`:`+${pts}`;
   const bias=opts.explosion?null:{x:core.vx*0.42,y:core.vy*0.42};
   if(!opts.tetherCut)floatText(e.u,label,txtColor,t==='boss'?20:(t==='armor'||t==='vortex'||t==='phalanx'||cleanSplit||opts.flank)?16:14);
   burst(e.u,color,t==='boss'?46:(t==='armor'||t==='vortex'||t==='phalanx')?26:14,t==='boss'?300:(t==='armor'||t==='vortex'||t==='phalanx')?235:145,bias,true);
@@ -2962,12 +3435,17 @@ function killEnemy(e,opts={}){
   if(t==='boss'){
     runStats.bosses=(runStats.bosses||0)+1;
     hitstop=Math.max(hitstop,.06);
-    camZoom=Math.max(camZoom,1.038);
-    addShockwave(e.u,e.r,150,th.enemy.bossGold,.44,4.8);
+    camZoom=Math.max(camZoom,e.apex?1.05:1.038);
+    addShockwave(e.u,e.r,e.apex?190:150,e.apex?'#fff0b0':th.enemy.bossGold,.46,e.apex?5.8:4.8);
     audio.boom(true);
     haptic([25,25,45]);
-    shake=Math.max(shake,16);
+    shake=Math.max(shake,e.apex?20:16);
     spawnPickup(e.u);
+    if(e.apex){
+      const {b1}=makeTangentBasis(e.u);
+      const off=34/SPHERE_R;
+      spawnPickup(norm3({x:e.u.x+b1.x*off,y:e.u.y+b1.y*off,z:e.u.z+b1.z*off}));
+    }
     advanceAtmosPhase(e.u);
   } else if(t==='vortex'){
     // Çekim kuyusu çöküşü: yakın düşmanları dışarı savuran ters yerçekimi şoku!
@@ -3100,6 +3578,7 @@ function die(){
   updateHpUI();updateBuffUI();
   saveBest();
   recordCareerRun();
+  if(!revivedThisRun)monetization.onRunFinished();
   audio.updateWhoosh(0,false);
   audio.updateAmbience(0,'gameover');
   burst(PLAYER_U,th.mineFill,38,270,null,true);
@@ -3140,8 +3619,68 @@ function die(){
     const ratio=rec?1:best>0?clamp(score/best,0.08,0.98):score>0?1:0.06;
     arc.style.strokeDashoffset=(389.56*(1-ratio)).toFixed(2);
   }
+  syncMonetizationUI();
   $('gameOverOverlay').classList.add('open');
   $('gameOverOverlay').setAttribute('aria-hidden','false');
+}
+
+function reviveRun(){
+  if(!gameOver||revivedThisRun)return;
+  revivedThisRun=true;
+  rollbackTentativeCareer();
+  const th=TH();
+  gameOver=false;paused=false;holding=false;pointer=null;joy.active=false;joy.dx=0;joy.dy=0;
+  player.hp=1;player.invuln=2.4;player.vx=0;player.vy=0;
+  core.vx*=0.25;core.vy*=0.25;
+  bullets.length=0;
+  towerPulses.length=0;
+  for(let mi=mines.length-1;mi>=0;mi--){
+    if(geoDist(PLAYER_U,mines[mi].u)<170){
+      burst(mines[mi].u,th.mineFill,10,150);
+      mines.splice(mi,1);
+    }
+  }
+  for(const e of enemies){
+    if(e.type==='anchor'&&e.latched){e.latched=false;}
+    const d=geoDist(PLAYER_U,e.u);
+    if(d>0.5&&d<260){
+      const away=tangentDirToward(PLAYER_U,e.u);
+      const push=(1-d/260)*320+150;
+      e.v.x+=away.x*push;e.v.y+=away.y*push;e.v.z+=away.z*push;
+    }
+  }
+  updateHpUI();updateBuffUI();updateMassUI(true);
+  $('gameOverOverlay').classList.remove('open');
+  $('gameOverOverlay').setAttribute('aria-hidden','true');
+  $('btnPause').classList.remove('hidden');
+  $('hint').style.opacity='1';
+  syncMonetizationUI();
+  audio.nodeCapture();
+  haptic([20,25,35]);
+  shake=12;flash=0.22;
+  addShockwave(PLAYER_U,player.r,230,'#8ef6ff',0.44,4.2);
+  burst(PLAYER_U,'#ffe89c',32,260,null,true);
+  floatText(PLAYER_U,T('revivedCallout'),'#fff2bd',18,22);
+}
+
+async function handleReviveClick(){
+  if(!gameOver||revivedThisRun||monetization.adShowing)return;
+  audio.init();audio.uiClick();
+  const ok=await monetization.showRewarded();
+  if(ok){
+    reviveRun();
+  } else {
+    showToast(T('adNotReady'),TH().txt.needMore);
+  }
+}
+
+async function playAgainWithAd(){
+  if(monetization.adShowing)return;
+  audio.init();audio.uiClick();
+  if(monetization.shouldShowInterstitial()){
+    await monetization.showInterstitial();
+  }
+  reset();beginRun();
 }
 
 function explode(){
@@ -3231,6 +3770,12 @@ function explode(){
       burst(b.u,th.waveNormal,6,120);
     }
   }
+  for(const tw of SPHERE_TOWERS){
+    if(tw.kind==='spire'&&tw.disabledT<=0&&atmosTier>=1){
+      const tcu=worldToCam(tw.u.x,tw.u.y,tw.u.z);
+      if(geoDist(tcu,core.u)<radius+tw.r)disableSpire(tw,tcu);
+    }
+  }
 
   if(killed>0){
     combo+=killed;
@@ -3291,7 +3836,7 @@ function updateJoystick(pos){
 }
 
 function pointerDown(e){
-  if(paused||guideOpen||careerOpen||gameOver||holding)return;
+  if(paused||guideOpen||careerOpen||gameOver||holding||monetization.adShowing)return;
   e.preventDefault();audio.init();setInputMode('touch');
   const pos=getLocalPos(e);
   if(!started)beginRun();
@@ -3331,8 +3876,15 @@ $('btnGuideTitle').addEventListener('pointerdown',e=>e.stopPropagation());
 $('btnGuideTitle').addEventListener('click',e=>{e.stopPropagation();openGuide();});
 $('btnCareerTitle').addEventListener('pointerdown',e=>e.stopPropagation());
 $('btnCareerTitle').addEventListener('click',e=>{e.stopPropagation();openCareer();});
+$('btnRemoveAdsTitle').addEventListener('pointerdown',e=>e.stopPropagation());
+$('btnRemoveAdsTitle').addEventListener('click',e=>{e.stopPropagation();monetization.purchaseRemoveAds();});
 $('titleBestBadge').addEventListener('pointerdown',e=>e.stopPropagation());
 $('titleBestBadge').addEventListener('click',e=>{e.stopPropagation();openCareer();});
+$('btnRevive').addEventListener('click',()=>handleReviveClick());
+$('btnRemoveAdsGo').addEventListener('click',()=>monetization.purchaseRemoveAds());
+$('btnRestorePurchase').addEventListener('click',()=>monetization.restorePurchases(false));
+$('btnAdSimDone').addEventListener('click',()=>monetization.finishSimAd(true));
+$('btnAdSimCancel').addEventListener('click',()=>monetization.finishSimAd(false));
 $('btnCareerGo').addEventListener('click',()=>openCareer());
 $('btnShareScore').addEventListener('click',()=>shareRunScore());
 $('btnCloseCareer').addEventListener('click',()=>closeCareer());
@@ -3346,7 +3898,7 @@ $('btnResume').addEventListener('click',()=>{audio.uiClick();setPaused(false);})
 $('btnRestartPause').addEventListener('click',()=>{audio.uiClick();reset();beginRun();});
 $('btnPlayAgain').addEventListener('click',()=>{
   if(performance.now()<gameOverUnlockAt)return;
-  audio.init();audio.uiClick();reset();beginRun();
+  playAgainWithAd();
 });
 
 document.addEventListener('visibilitychange',()=>{
@@ -3357,6 +3909,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 window.addEventListener('keydown',e=>{
+  if(monetization.adShowing)return;
   if(e.code==='KeyM'){audio.init();audio.setMuted(!audio.muted);return;}
   if(e.code==='Escape'||e.code==='KeyP'){
     if(careerOpen)closeCareer();
@@ -3374,7 +3927,7 @@ window.addEventListener('keydown',e=>{
     e.preventDefault();
     if(guideOpen||careerOpen)return;
     if(gameOver){
-      if(performance.now()>=gameOverUnlockAt){audio.init();reset();beginRun();}
+      if(performance.now()>=gameOverUnlockAt){playAgainWithAd();}
     } else if(paused){
       setPaused(false);
     } else if(started){
@@ -3700,7 +4253,126 @@ function update(dt){
         burst(bullets[bi].u,TH().wavePlanet,5,110);bullets.splice(bi,1);
       }
     }
+    for(const tw of SPHERE_TOWERS){
+      if(tw.kind==='spire'&&tw.disabledT<=0&&atmosTier>=1){
+        const tcu=worldToCam(tw.u.x,tw.u.y,tw.u.z);
+        const td=geoDist(tcu,pw.u);
+        if(td<=pw.r+tw.r&&td>=pw.prevR-40)disableSpire(tw,tcu);
+      }
+    }
     if(pw.r>=pw.maxR)planetaryWaves.splice(wi,1);
+  }
+
+  // 1b) Sabit 3B Küre Yapıları (Kinetik Pilon sekme/siper & Nabız Kulesi şok halkası)
+  for(const tw of SPHERE_TOWERS){
+    if(tw.flash>0)tw.flash=Math.max(0,tw.flash-dt*2.8);
+    if(tw.bounceCd>0)tw.bounceCd=Math.max(0,tw.bounceCd-dt);
+    if(tw.disabledT>0)tw.disabledT=Math.max(0,tw.disabledT-dt);
+    let cu=worldToCam(tw.u.x,tw.u.y,tw.u.z);
+    tw.cu=cu;
+
+    // Oyuncu yumuşak yanal kayma (hasarsız fiziksel engel!)
+    const dpT=geoDist(PLAYER_U,cu);
+    const minPT=tw.r+player.r;
+    if(dpT<minPT&&cu.z>0.6){
+      const push=minPT-dpT;
+      const al=Math.hypot(cu.x,cu.y)||1;
+      const nx=-cu.x/al,ny=-cu.y/al;
+      rollWorld(nx*push,ny*push);
+      cu=worldToCam(tw.u.x,tw.u.y,tw.u.z);
+      tw.cu=cu;
+      const into=player.vx*(-nx)+player.vy*(-ny);
+      if(into>0){player.vx+=nx*into;player.vy+=ny*into;}
+    }
+
+    // Çekirdek çarpışması: Pilon → hızlandıran pinball sekmesi + şok; Nabız Kulesi → alevle sustur!
+    const dcT=geoDist(core.u,cu);
+    const minCT=tw.r+core.r;
+    if(dcT<minCT&&cu.z>0.55){
+      const bn=tangentDirToward(cu,core.u);
+      const bl=Math.hypot(bn.x,bn.y)||1;
+      const nx=bn.x/bl,ny=bn.y/bl;
+      const ov=minCT-dcT;
+      core.rx+=nx*ov;core.ry+=ny*ov;
+      const fl2=Math.hypot(core.rx,core.ry)||1;
+      if(fl2>maxLen){core.rx=(core.rx/fl2)*maxLen;core.ry=(core.ry/fl2)*maxLen;}
+      core.u=expMap(core.rx,core.ry);
+      if(tw.bounceCd<=0){
+        tw.bounceCd=0.22;tw.flash=1.0;
+        const vn=core.vx*nx+core.vy*ny;
+        if(vn<0){core.vx-=2*vn*nx;core.vy-=2*vn*ny;}
+        const curSpd=Math.hypot(core.vx,core.vy);
+        if(tw.kind==='pylon'){
+          const targetSpd=clamp(Math.max(curSpd*1.28,360),360,940);
+          const dirL=curSpd>1?curSpd:1;
+          core.vx=(curSpd>1?core.vx/dirL:nx)*targetSpd;
+          core.vy=(curSpd>1?core.vy/dirL:ny)*targetSpd;
+          audio.pylonGong();
+          haptic(12);
+          shake=Math.max(shake,6);
+          addShockwave(cu,tw.r,105,getAtmosPhase().accent,0.28,2.8);
+          burst(core.u,getAtmosPhase().accent,14,195,null,true);
+          exciteCellsAt(cu,95,0.82,2);
+          if(curSpd>250)floatText(cu,T('ricochet'),getAtmosPhase().accent,12,18);
+          for(const oe of [...enemies]){
+            if(oe.type==='boss'||(oe.type==='anchor'&&oe.latched))continue;
+            const od=geoDist(cu,oe.u);
+            if(od<76+oe.r&&(oe.type==='swarm'||oe.type==='mini')){
+              killEnemy(oe,{hot:core.hot>0.35});
+            } else if(od>1&&od<112){
+              const away=tangentDirToward(cu,oe.u);
+              const push=(1-od/112)*220+80;
+              oe.v.x+=away.x*push;oe.v.y+=away.y*push;oe.v.z+=away.z*push;
+            }
+          }
+        } else {
+          if(atmosTier>=1&&tw.disabledT<=0&&core.hot>0.42){
+            disableSpire(tw,cu);
+          } else {
+            audio.metal();
+            burst(core.u,'#9ceeff',8,125);
+          }
+          const targetSpd=clamp(Math.max(curSpd*1.06,255),255,900);
+          const dirL=curSpd>1?curSpd:1;
+          core.vx=(curSpd>1?core.vx/dirL:nx)*targetSpd;
+          core.vy=(curSpd>1?core.vy/dirL:ny)*targetSpd;
+        }
+      }
+    }
+
+    // Nabız Kulesi döngüsü (Faz II+ uyanır; ön yarımkürede nabız halkası yayar)
+    if(tw.kind==='spire'&&atmosTier>=1&&tw.disabledT<=0&&cu.z>0.35){
+      tw.pulseCd-=dt;
+      if(tw.pulseCd<=1.35){
+        tw.charge=clamp(1-tw.pulseCd/1.35,0,1);
+      } else {
+        tw.charge=0;
+      }
+      if(tw.pulseCd<=0){
+        tw.pulseCd=Math.max(4.4,6.2-atmosTier*0.32);
+        tw.charge=0;
+        tw.flash=1.0;
+        audio.spirePulse();
+        towerPulses.push({u:{x:cu.x,y:cu.y,z:cu.z},r:tw.r,prevR:tw.r,maxR:168,speed:185,hitPlayer:false});
+        if(towerPulses.length>6)towerPulses.shift();
+      }
+    } else if(tw.kind==='spire'){
+      tw.charge=0;
+    }
+  }
+
+  // Nabız Kulesi genişleyen şok halkaları (oyuncuya değerse hasar verir)
+  for(let ti=towerPulses.length-1;ti>=0;ti--){
+    const tp=towerPulses[ti];
+    tp.prevR=tp.r;
+    tp.r+=tp.speed*dt;
+    const dpRing=geoDist(PLAYER_U,tp.u);
+    if(!tp.hitPlayer&&dpRing<=tp.r+player.r-4&&dpRing>=tp.prevR-16){
+      tp.hitPlayer=true;
+      takeDamage(tp.u);
+      if(gameOver)return;
+    }
+    if(tp.r>=tp.maxR)towerPulses.splice(ti,1);
   }
 
   if(cs>125||blazeTimer>0){trail.push({u:{x:core.u.x,y:core.u.y,z:core.u.z},r:core.r*.68,life:.26,max:.26,hot:core.hot})}
@@ -3925,47 +4597,182 @@ function update(dt){
         e.chargeT=0;
       }
     } else if(e.type==='boss'){
-      const bMove=22*ph.speedMult;
-      e.v.x=(e.v.x+dirToP.x*bMove*dt)*eDrag;
-      e.v.y=(e.v.y+dirToP.y*bMove*dt)*eDrag;
-      e.v.z=(e.v.z+dirToP.z*bMove*dt)*eDrag;
-      e.fireCd-=dt;
-      if(dpNow<560&&e.fireCd<=0){
-        if(e.chargeT<=0){
-          e.chargeT=0.75;
-          audio.bossCharge();
-        }
-        e.chargeT-=dt;
-        if(e.chargeT<=0){
-          const enraged=e.hp===1;
-          e.fireCd=(enraged?2.7:3.4)*ph.bossFireScale;
-          const angles=enraged?[-0.44,-0.22,0,0.22,0.44]:[-0.28,0,0.28];
-          const spd=ph.bossBulletSpd+(enraged?12:0);
-          const side={
-            x:e.u.y*dirToP.z-e.u.z*dirToP.y,
-            y:e.u.z*dirToP.x-e.u.x*dirToP.z,
-            z:e.u.x*dirToP.y-e.u.y*dirToP.x
-          };
-          for(const a of angles){
-            const ca=Math.cos(a),sa=Math.sin(a);
-            const dx=dirToP.x*ca+side.x*sa;
-            const dy=dirToP.y*ca+side.y*sa;
-            const dz=dirToP.z*ca+side.z*sa;
-            const rim=e.r/SPHERE_R;
-            const bu=norm3({x:e.u.x+dx*rim,y:e.u.y+dy*rim,z:e.u.z+dz*rim});
-            bullets.push({
-              u:bu,
-              v:{x:dx*spd,y:dy*spd,z:dz*spd},
-              r:7.5,life:4.8,boss:true
-            });
-            if(bullets.length>28)bullets.shift();
-          }
-          audio.bossFire();
-          burst(e.u,TH().enemy.bossRim,14,140);
-          shake=Math.max(shake,4);
-        }
-      } else if(dpNow>=560){
+      // 5 Özgün Faz Boss'u + Faz VI+ APEX Döngüsü!
+      if(e.stunT>0)e.stunT=Math.max(0,e.stunT-dt);
+      if(e.shieldFlash>0)e.shieldFlash=Math.max(0,e.shieldFlash-dt);
+      const bk=e.bossKind||'warden';
+      const apexSpd=e.apex?1.24:1.0;
+      const apexRate=e.apex?0.72:1.0;
+      const enraged=e.hp===1;
+      const pushBullet=(dir,spd,r=7.5)=>{
+        const rim=e.r/SPHERE_R;
+        const bu=norm3({x:e.u.x+dir.x*rim,y:e.u.y+dir.y*rim,z:e.u.z+dir.z*rim});
+        bullets.push({u:bu,v:{x:dir.x*spd,y:dir.y*spd,z:dir.z*spd},r,life:4.8,boss:true});
+        if(bullets.length>30)bullets.shift();
+      };
+      const side={
+        x:e.u.y*dirToP.z-e.u.z*dirToP.y,
+        y:e.u.z*dirToP.x-e.u.x*dirToP.z,
+        z:e.u.x*dirToP.y-e.u.y*dirToP.x
+      };
+
+      if(e.stunT>0){
         e.chargeT=0;
+        e.v.x*=Math.pow(.12,dt);e.v.y*=Math.pow(.12,dt);e.v.z*=Math.pow(.12,dt);
+      } else if(bk==='bastion'&&e.dashState==='dash'){
+        // Obzidyen Kale ağır mızrak atılışı
+        e.dashT-=dt;
+        e.spinAng+=dt*(e.apex?1.35:0.95);
+        if(e.dashT<=0){
+          e.dashState='chase';
+          e.fireCd=(enraged?2.4:3.1)*ph.bossFireScale*apexRate;
+          e.dashDir=null;
+        }
+      } else {
+        const baseSpd=(bk==='leviathan'?25:bk==='prism'?23:bk==='eclipse'?20:bk==='bastion'?20:22)*ph.speedMult*apexSpd;
+        e.v.x=(e.v.x+dirToP.x*baseSpd*dt)*eDrag;
+        e.v.y=(e.v.y+dirToP.y*baseSpd*dt)*eDrag;
+        e.v.z=(e.v.z+dirToP.z*baseSpd*dt)*eDrag;
+        if(bk==='bastion')e.spinAng+=dt*(e.apex?0.95:0.65);
+
+        // Aurora Prizması: Yörüngede dönen kesilebilir ikiz kristal bağı (kesince Boss sersemler & -1 zırh!)
+        if(bk==='prism'){
+          e.prismAng+=dt*(e.apex?1.75:1.25);
+          if(e.prismLinkUp){
+            if(e.u.z>0.72){
+              const {b1,b2}=makeTangentBasis(e.u);
+              const ca=Math.cos(e.prismAng),sa=Math.sin(e.prismAng);
+              const off=66/SPHERE_R;
+              const uA=norm3({x:e.u.x+(b1.x*ca+b2.x*sa)*off,y:e.u.y+(b1.y*ca+b2.y*sa)*off,z:e.u.z+(b1.z*ca+b2.z*sa)*off});
+              const uB=norm3({x:e.u.x-(b1.x*ca+b2.x*sa)*off,y:e.u.y-(b1.y*ca+b2.y*sa)*off,z:e.u.z-(b1.z*ca+b2.z*sa)*off});
+              e.prismUA=uA;e.prismUB=uB;
+              if(uA.z>0.74&&uB.z>0.74){
+                const ax=uA.x*SPHERE_R,ay=uA.y*SPHERE_R;
+                const bx=uB.x*SPHERE_R,by=uB.y*SPHERE_R;
+                if(segsIntersect(0,0,core.rx,core.ry,ax,ay,bx,by)){
+                  e.prismLinkUp=false;
+                  e.prismRespawn=e.apex?7.2:9.2;
+                  e.stunT=2.2;
+                  audio.tetherSnap();
+                  addShockwave(uA,8,72,'#9cf7ff',0.28,3);
+                  addShockwave(uB,8,72,'#ffe496',0.28,3);
+                  floatText(e.u,T('prismCut'),'#aef8ff',16,22);
+                  damageBoss(e,1,{explosion:true,hot:true});
+                  if(!enemies.includes(e))continue;
+                }
+              }
+            }
+          } else {
+            e.prismRespawn-=dt;
+            if(e.prismRespawn<=0)e.prismLinkUp=true;
+          }
+        }
+
+        e.fireCd-=dt;
+        if(dpNow<560&&e.fireCd<=0){
+          if(e.chargeT<=0){
+            e.chargeT=bk==='eclipse'?0.92:bk==='bastion'?0.78:0.74;
+            if(bk==='bastion')e.dashDir={...dirToP};
+            audio.bossCharge();
+          }
+          e.chargeT-=dt;
+          // Faz II (Abisal Kapan) & Faz III (Tutulma Tekilliği) şarj anında kütleçekim/emme darbesi uygular!
+          if((bk==='eclipse'||bk==='leviathan')&&e.u.z>0.68){
+            const pullLim=bk==='eclipse'?240:185;
+            const pMul=bk==='eclipse'?(e.apex?265:215):(e.apex?150:115);
+            const cMul=bk==='eclipse'?(e.apex?390:320):(e.apex?220:175);
+            if(dpNow>e.r+10&&dpNow<pullLim){
+              const pp=tangentDirToward(PLAYER_U,e.u);
+              const ps=(1-dpNow/pullLim)*pMul*dt;
+              player.vx+=pp.x*ps;player.vy+=pp.y*ps;
+            }
+            const dcB=geoDist(core.u,e.u);
+            if(dcB>e.r+core.r&&dcB<pullLim+30){
+              const cp=tangentDirToward(core.u,e.u);
+              const cs2=(1-dcB/(pullLim+30))*cMul*dt;
+              core.vx+=(cp.x*cs2-cp.y*cs2*(bk==='eclipse'?0.42:0.15));
+              core.vy+=(cp.y*cs2+cp.x*cs2*(bk==='eclipse'?0.42:0.15));
+            }
+          }
+          if(bk==='bastion'&&e.chargeT>0.22)e.dashDir={...dirToP};
+
+          if(e.chargeT<=0){
+            const spd=ph.bossBulletSpd+(enraged?14:0)+(e.apex?20:0);
+            if(bk==='leviathan'){
+              // Faz II: 8-10'lu zümrüt halka + 2-3 hızlı sürü bırakır
+              e.fireCd=(enraged?2.8:3.6)*ph.bossFireScale*apexRate;
+              const n=e.apex?10:(enraged?9:7);
+              const rot=e.phase*0.8;
+              for(let k=0;k<n;k++){
+                const a=rot+(k*Math.PI*2)/n;
+                const ca=Math.cos(a),sa=Math.sin(a);
+                pushBullet({x:dirToP.x*ca+side.x*sa,y:dirToP.y*ca+side.y*sa,z:dirToP.z*ca+side.z*sa},spd*0.88,7);
+              }
+              const brood=e.apex?3:2;
+              for(let k=0;k<brood&&enemies.length<36;k++){
+                const sgn=k%2===0?1:-1;
+                const sh=(e.r+14)/SPHERE_R;
+                const su=norm3({x:e.u.x+side.x*sgn*sh,y:e.u.y+side.y*sgn*sh,z:e.u.z+side.z*sgn*sh});
+                const h=spawnEnemy(true,'swarm');
+                h.u=su;h.age=0;h.grace=0.18;
+              }
+              addShockwave(e.u,e.r,110,'#78f5d2',0.32,2.8);
+            } else if(bk==='eclipse'){
+              // Faz III: Dönen spiral tutulma çarkı
+              e.fireCd=(enraged?2.4:3.1)*ph.bossFireScale*apexRate;
+              e.spinAng+=0.55;
+              const spokes=e.apex?8:(enraged?7:6);
+              for(let k=0;k<spokes;k++){
+                const a=e.spinAng+(k*Math.PI*2)/spokes;
+                const ca=Math.cos(a),sa=Math.sin(a);
+                pushBullet({x:dirToP.x*ca+side.x*sa,y:dirToP.y*ca+side.y*sa,z:dirToP.z*ca+side.z*sa},spd*0.95,7.5);
+                if(e.apex){
+                  const a2=a+0.22;
+                  const c2=Math.cos(a2),s2=Math.sin(a2);
+                  pushBullet({x:dirToP.x*c2+side.x*s2,y:dirToP.y*c2+side.y*s2,z:dirToP.z*c2+side.z*s2},spd*0.72,6.5);
+                }
+              }
+              addShockwave(e.u,e.r,125,'#bfa4ff',0.34,3.0);
+            } else if(bk==='bastion'){
+              // Faz IV: Ağır Dash atılışı + yan plazma saçılımı
+              e.dashState='dash';
+              e.dashT=0.42;
+              const dDir=e.dashDir||dirToP;
+              const lunge=335*apexSpd;
+              e.v.x=dDir.x*lunge;e.v.y=dDir.y*lunge;e.v.z=dDir.z*lunge;
+              const sideAngles=e.apex?[-1.4,-0.85,0.85,1.4,Math.PI]:[-1.25,1.25,-2.1,2.1];
+              for(const a of sideAngles){
+                const ca=Math.cos(a),sa=Math.sin(a);
+                pushBullet({x:dDir.x*ca+side.x*sa,y:dDir.y*ca+side.y*sa,z:dDir.z*ca+side.z*sa},spd*0.9,7.2);
+              }
+              audio.dashLaunch();
+              addShockwave(e.u,e.r,98,'#f0cb8c',0.28,3.2);
+            } else if(bk==='prism'){
+              // Faz V: Simetrik kristal aurora yıldız salvosu
+              e.fireCd=(enraged?2.3:3.0)*ph.bossFireScale*apexRate;
+              const pts=e.apex?8:(enraged?7:6);
+              for(let k=0;k<pts;k++){
+                const a=e.prismAng+(k*Math.PI*2)/pts;
+                const ca=Math.cos(a),sa=Math.sin(a);
+                pushBullet({x:dirToP.x*ca+side.x*sa,y:dirToP.y*ca+side.y*sa,z:dirToP.z*ca+side.z*sa},spd*1.02,7.2);
+              }
+              addShockwave(e.u,e.r,120,'#aef8ff',0.30,2.8);
+            } else {
+              // Faz I (Küre Muhafızı): Klasik yelpaze plazma salvosu
+              e.fireCd=(enraged?2.7:3.4)*ph.bossFireScale*apexRate;
+              const angles=e.apex?[-0.56,-0.37,-0.18,0,0.18,0.37,0.56]:enraged?[-0.44,-0.22,0,0.22,0.44]:[-0.28,0,0.28];
+              for(const a of angles){
+                const ca=Math.cos(a),sa=Math.sin(a);
+                pushBullet({x:dirToP.x*ca+side.x*sa,y:dirToP.y*ca+side.y*sa,z:dirToP.z*ca+side.z*sa},spd,7.5);
+              }
+            }
+            audio.bossFire();
+            burst(e.u,e.apex?'#ffe89a':TH().enemy.bossRim,14,145);
+            shake=Math.max(shake,4.5);
+          }
+        } else if(dpNow>=560){
+          e.chargeT=0;
+        }
       }
     } else if(e.type==='vortex'){
       // Çekim Kuyusu: Yavaş süzülen tekillik — menzilindeki oyuncu ve çekirdeği yörüngesine büker!
@@ -4055,6 +4862,21 @@ function update(dt){
     advanceOnSphere(e.u,e.v,dt);
     e.phase+=dt*2;
 
+    // Düşmanların 3B sabit kulelerin etrafından yumuşakça kayması
+    if(e.type!=='boss'&&!(e.type==='anchor'&&e.latched)){
+      for(const tw of SPHERE_TOWERS){
+        const tcu=tw.cu||worldToCam(tw.u.x,tw.u.y,tw.u.z);
+        const dtE=geoDist(e.u,tcu);
+        const minET=tw.r+e.r+2;
+        if(dtE>0.01&&dtE<minET){
+          const away=tangentDirToward(tcu,e.u);
+          const sh=(minET-dtE)/SPHERE_R;
+          e.u=norm3({x:e.u.x+away.x*sh,y:e.u.y+away.y*sh,z:e.u.z+away.z*sh});
+          e.v.x+=away.x*80*dt;e.v.y+=away.y*80*dt;e.v.z+=away.z*80*dt;
+        }
+      }
+    }
+
     if(e.grace>0)continue;
 
     // 1) Çekirdek çarpışması
@@ -4074,7 +4896,24 @@ function update(dt){
           continue;
         }
       } else if(e.type==='boss'){
-        if(isHot){damageBoss(e,1,{hot:true});if(!enemies.includes(e))continue;}
+        if(e.bossKind==='bastion'&&e.stunT<=0){
+          // Obzidyen Kale: Dönen ikiz 100° kalkan yayı alevi bile teper; açık yan boşluktan kır!
+          const imp=tangentDirToward(e.u,core.u);
+          const impAng=Math.atan2(imp.y,imp.x);
+          const d1=Math.abs(Math.atan2(Math.sin(impAng-e.spinAng),Math.cos(impAng-e.spinAng)));
+          const d2=Math.abs(Math.atan2(Math.sin(impAng-(e.spinAng+Math.PI)),Math.cos(impAng-(e.spinAng+Math.PI))));
+          if(Math.min(d1,d2)<0.86){
+            e.shieldFlash=0.18;e.hitFlash=0.08;
+            const bl=Math.hypot(imp.x,imp.y)||1;
+            core.vx=(imp.x/bl)*330;core.vy=(imp.y/bl)*330;
+            audio.shieldBlock();
+            burst(core.u,'#6ceeff',12,155);
+            floatText(e.u,T('blocked'),'#7ff2ff',12);
+            shake=Math.max(shake,6);
+            continue;
+          }
+        }
+        if(isHot||e.stunT>0){damageBoss(e,1,{hot:true});if(!enemies.includes(e))continue;}
         else {
           e.hitFlash=0.08;
           const bn=tangentDirToward(e.u,core.u);
@@ -4197,6 +5036,18 @@ function update(dt){
     b.life-=dt;
     advanceOnSphere(b.u,b.v,dt);
     if(b.life<=0){bullets.splice(i,1);continue;}
+
+    // Sabit 3B kuleler düşman ve boss mermilerini keser (taktik siper!)
+    let hitTower=false;
+    for(const tw of SPHERE_TOWERS){
+      const tcu=tw.cu||worldToCam(tw.u.x,tw.u.y,tw.u.z);
+      if(geoDist(b.u,tcu)<tw.r+b.r){
+        burst(b.u,tw.kind==='pylon'?getAtmosPhase().accent:'#ff9a7a',7,120);
+        tw.flash=Math.max(tw.flash,0.55);
+        bullets.splice(i,1);hitTower=true;break;
+      }
+    }
+    if(hitTower)continue;
 
     if(geoDist(b.u,core.u)<b.r+core.r+4){
       bullets.splice(i,1);
@@ -4525,8 +5376,9 @@ function drawSphereSurface(){
     ctx.beginPath();ctx.arc(pr.x,pr.y,sp.r*pr.scale,0,Math.PI*2);ctx.fill();
   }
 
-  // 6) 12 Beşgen Sektör İşareti (S-01..S-12 — Aktif Altın Sektör özel parlar!)
+  // 6) 12 Beşgen Sektör İşareti (S-01..S-12 — kulesiz sektörlerde etiket, Aktif Altın Sektör özel parlar!)
   for(let idx=0;idx<LANDMARKS.length;idx++){
+    if(TOWER_LM_SET.has(idx))continue;
     const lm=LANDMARKS[idx];
     const isGold=idx===activeNode.idx;
     const cu=worldToCam(lm.u.x,lm.u.y,lm.u.z);
@@ -4846,6 +5698,11 @@ function drawGlobeRadar(){
     ctx.beginPath();ctx.arc(px,py,rad,0,Math.PI*2);ctx.fill();
   };
 
+  for(const tw of SPHERE_TOWERS){
+    const tcu=tw.cu||worldToCam(tw.u.x,tw.u.y,tw.u.z);
+    const tc=tw.kind==='pylon'?getAtmosPhase().accent:(atmosTier>=1&&tw.disabledT<=0?'#ff6b88':'#5c8fa6');
+    plot(tcu,tc,tw.kind==='spire'?2.3:2.0);
+  }
   for(const m of mines)plot(m.u,th.mineFill,1.5);
   for(const pk of pickups)plot(pk.u,getPickupColor(pk.type),2.5);
   for(const e of enemies){
@@ -5092,10 +5949,218 @@ function draw(){
     ctx.restore();
   }
 
-  // Çekim Kuyusu (Vortex) kütleçekim alanı & Kütle Hırsızı (Siphon) emme hortumu (düşmanların altında çizilir)
+  // Gerçek 3B Küre Mimarisi: Kinetik Pilon (siper & sapan kulesi) + Nabız Kulesi (3B ekstrüde altıgen dikilitaşlar)
+  function drawSphereTowers(){
+    const pAccent=getAtmosPhase().accent;
+    const accRgb=hexToRgbTuple(pAccent)||[134,232,255];
+    // Kamera uzayında sabit üst-sol yönlü 3B ışık vektörü
+    const lx=-0.46,ly=-0.54,lz=0.70;
+    const drawList=[];
+    for(const tw of SPHERE_TOWERS){
+      const cu=tw.cu||worldToCam(tw.u.x,tw.u.y,tw.u.z);
+      if(cu.z<=HORIZON_Z-0.03)continue;
+      const baseC=projectAlt(cu,0);
+      if(baseC.x<-140||baseC.x>W+140||baseC.y<-140||baseC.y>H+140)continue;
+      drawList.push({tw,cu,baseC});
+    }
+    // Uzaktan yakına sırala (derinlik sırası)
+    drawList.sort((a,b)=>a.cu.z-b.cu.z);
+
+    for(const {tw,cu,baseC} of drawList){
+      const rimFade=clamp((cu.z-HORIZON_Z+0.02)/0.18,0,1);
+      if(rimFade<=0.02)continue;
+      const cb1=worldToCam(tw.b1.x,tw.b1.y,tw.b1.z);
+      const cb2=worldToCam(tw.b2.x,tw.b2.y,tw.b2.z);
+      const isSpire=tw.kind==='spire';
+      const activeSpire=isSpire&&atmosTier>=1&&tw.disabledT<=0;
+      const disabledSpire=isSpire&&tw.disabledT>0;
+
+      // Nabız Kulesi şarj olurken yerde tehlikeli menzil halkası (168px)
+      if(activeSpire&&tw.charge>0.01){
+        ctx.save();
+        ctx.strokeStyle=`rgba(255,104,128,${(0.24+tw.charge*0.58).toFixed(3)})`;
+        ctx.lineWidth=1.8+tw.charge*1.2;
+        ctx.setLineDash([6,5]);
+        strokeSphereCircle(cu,168,40,idleT*0.5);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle=`rgba(255,196,130,${(0.45*tw.charge).toFixed(3)})`;
+        ctx.lineWidth=2.0;
+        strokeSphereCircle(cu,tw.r+(168-tw.r)*tw.charge,36,0);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 6 altıgen taban ve üst köşeyi gerçek 3B küre normali boyunca yükselt
+      const bPts=[],tPts=[],bNorms=[];
+      const rB=tw.r/SPHERE_R,rT=tw.rTop/SPHERE_R;
+      const hCur=disabledSpire?(tw.h*0.74):tw.h;
+      for(let k=0;k<6;k++){
+        const a=k*(Math.PI/3);
+        const ca=Math.cos(a),sa=Math.sin(a);
+        const ox=cb1.x*ca+cb2.x*sa,oy=cb1.y*ca+cb2.y*sa,oz=cb1.z*ca+cb2.z*sa;
+        bNorms.push({x:ox,y:oy,z:oz});
+        const bu=norm3({x:cu.x+ox*rB,y:cu.y+oy*rB,z:cu.z+oz*rB});
+        const tu=norm3({x:cu.x+ox*rT,y:cu.y+oy*rT,z:cu.z+oz*rT});
+        bPts.push(projectAlt(bu,0));
+        tPts.push(projectAlt(tu,hCur));
+      }
+
+      // Zemin gölgesi + taban ışığı
+      drawShadowEllipse(baseC.x,baseC.y,tw.r*baseC.scale*1.12,tw.r*baseC.scale*0.95,7,0.36*rimFade);
+      const glowCol=tw.flash>0.2?'#ffffff':activeSpire?(tw.charge>0.3?'#ff5c78':'#ff8a6b'):disabledSpire?'#4b7a91':pAccent;
+      drawGlow(baseC.x,baseC.y,(tw.r+18)*baseC.scale,glowCol,(0.26+tw.flash*0.36+(activeSpire?tw.charge*0.24:0))*rimFade);
+
+      // 6 yan 3B yüzeyi derinliğe göre (arkadan öne) sıralayıp gerçek ışıkla boya
+      const faces=[];
+      for(let k=0;k<6;k++){
+        const kn=(k+1)%6;
+        const fn=norm3({x:bNorms[k].x+bNorms[kn].x,y:bNorms[k].y+bNorms[kn].y,z:bNorms[k].z+bNorms[kn].z});
+        const zMid=(bPts[k].z+bPts[kn].z+tPts[k].z+tPts[kn].z)*0.25;
+        const lit=clamp(fn.x*lx+fn.y*ly+fn.z*lz,-0.35,1);
+        faces.push({k,kn,zMid,lit});
+      }
+      faces.sort((a,b)=>a.zMid-b.zMid);
+
+      const baseR=isSpire?(activeSpire?46:24):16;
+      const baseG=isSpire?(activeSpire?20:34):42;
+      const baseB=isSpire?(activeSpire?44:52):64;
+      const edgeCol=tw.flash>0.25?'rgba(255,255,255,0.92)'
+        :activeSpire?`rgba(255,${Math.round(125+tw.charge*95)},148,${(0.62+tw.charge*0.35).toFixed(2)})`
+        :disabledSpire?'rgba(110,165,190,0.34)'
+        :`rgba(${accRgb[0]},${accRgb[1]},${accRgb[2]},0.62)`;
+
+      ctx.save();
+      ctx.globalAlpha=rimFade;
+      for(const f of faces){
+        const b0=bPts[f.k],b1=bPts[f.kn],t1=tPts[f.kn],t0=tPts[f.k];
+        const shade=0.52+(f.lit+0.35)*0.58+tw.flash*0.35;
+        const cr=clamp(Math.round(baseR*shade),4,255);
+        const cg=clamp(Math.round(baseG*shade),8,255);
+        const cb=clamp(Math.round(baseB*shade),14,255);
+        ctx.fillStyle=`rgb(${cr},${cg},${cb})`;
+        ctx.strokeStyle=edgeCol;
+        ctx.lineWidth=1.15;
+        ctx.beginPath();
+        ctx.moveTo(b0.x,b0.y);ctx.lineTo(b1.x,b1.y);ctx.lineTo(t1.x,t1.y);ctx.lineTo(t0.x,t0.y);
+        ctx.closePath();
+        ctx.fill();ctx.stroke();
+
+        // Ön bakan duvarlarda parlayan dikey enerji kanalı (3B derinliği katlar!)
+        if(f.lit>-0.08&&!disabledSpire){
+          const mbx=(b0.x+b1.x)*0.5,mby=(b0.y+b1.y)*0.5;
+          const mtx=(t0.x+t1.x)*0.5,mty=(t0.y+t1.y)*0.5;
+          ctx.strokeStyle=activeSpire?`rgba(255,148,162,${(0.32+tw.charge*0.55).toFixed(2)})`:`rgba(${accRgb[0]},${accRgb[1]},${accRgb[2]},${(0.28+tw.flash*0.6).toFixed(2)})`;
+          ctx.lineWidth=1.6;
+          ctx.beginPath();
+          ctx.moveTo(mbx+(mtx-mbx)*0.18,mby+(mty-mby)*0.18);
+          ctx.lineTo(mbx+(mtx-mbx)*0.84,mby+(mty-mby)*0.84);
+          ctx.stroke();
+        }
+      }
+
+      // 3B Üst Altıgen Çatı Plakası
+      ctx.fillStyle=tw.flash>0.3?'#d8fbff':activeSpire?'#3b152a':disabledSpire?'#112433':'#123c52';
+      ctx.strokeStyle=tw.flash>0.2?'#ffffff':activeSpire?'#ff9cb0':disabledSpire?'#5a879e':pAccent;
+      ctx.lineWidth=1.6;
+      ctx.beginPath();
+      for(let k=0;k<6;k++){k?ctx.lineTo(tPts[k].x,tPts[k].y):ctx.moveTo(tPts[k].x,tPts[k].y);}
+      ctx.closePath();
+      ctx.fill();ctx.stroke();
+
+      const topC=projectAlt(cu,hCur);
+      if(!isSpire){
+        // Kinetik Pilon üst sekme çekirdeği
+        const capR=tw.rTop*0.44*topC.scale;
+        ctx.strokeStyle=tw.flash>0.2?'#ffffff':pAccent;
+        ctx.lineWidth=1.6;
+        ctx.beginPath();ctx.arc(topC.x,topC.y,capR,0,Math.PI*2);ctx.stroke();
+        ctx.fillStyle='#eefcff';
+        ctx.beginPath();ctx.arc(topC.x,topC.y,capR*0.45,0,Math.PI*2);ctx.fill();
+      } else {
+        // Nabız Kulesi: Tepede 3B boşlukta süzülen elmas kristal taç!
+        const bob=disabledSpire?4:(13+Math.sin(idleT*4.5+tw.idx)*3.4);
+        const cry=projectAlt(cu,hCur+bob);
+        const cr=7.5*cry.scale*(1+tw.charge*0.35);
+        drawGlow(cry.x,cry.y,cr*2.8,activeSpire?'#ff6884':disabledSpire?'#4b7a91':pAccent,(activeSpire?0.55+tw.charge*0.35:0.25)*rimFade);
+        ctx.fillStyle=activeSpire?(tw.charge>0.4?'#fff2c4':'#ff7894'):disabledSpire?'#34586b':'#8eeaff';
+        ctx.strokeStyle='#ffffff';
+        ctx.lineWidth=1.1;
+        ctx.beginPath();
+        ctx.moveTo(cry.x,cry.y-cr*1.25);
+        ctx.lineTo(cry.x+cr*0.78,cry.y);
+        ctx.lineTo(cry.x,cry.y+cr*1.10);
+        ctx.lineTo(cry.x-cr*0.78,cry.y);
+        ctx.closePath();
+        ctx.fill();ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  // Nabız Kulesi genişleyen şok halkaları (yüzeyde çizilir)
+  for(const tp of towerPulses){
+    const prog=clamp((tp.r-20)/(tp.maxR-20),0,1);
+    const fade=clamp(1-prog,0,1);
+    ctx.save();
+    ctx.globalAlpha=fade*0.32;
+    ctx.strokeStyle='#ff4d6d';
+    ctx.lineWidth=7*(1-prog*0.4);
+    strokeSphereCircle(tp.u,tp.r,44,0);
+    ctx.stroke();
+    ctx.globalAlpha=fade*0.92;
+    ctx.strokeStyle='#ffc2a8';
+    ctx.lineWidth=2.4*(1-prog*0.3);
+    strokeSphereCircle(tp.u,tp.r,44,0);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Çekim Kuyusu (Vortex) kütleçekim alanı, Siphon hortumu & Faz Boss özel alan/ışın çizimleri
   const corePr=project(core.u);
   for(const e of enemies){
-    if(e.type==='vortex'){
+    if(e.type==='boss'&&e.bossKind==='prism'&&e.prismLinkUp&&e.prismUA&&e.prismUB){
+      const p1=project(e.prismUA),p2=project(e.prismUB);
+      if(p1.vis&&p2.vis){
+        ctx.save();
+        ctx.strokeStyle='rgba(154,248,255,0.85)';
+        ctx.lineWidth=4.2*VIEW_SCALE;
+        ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+        ctx.strokeStyle='#ffffff';
+        ctx.lineWidth=1.4*VIEW_SCALE;
+        ctx.stroke();
+        for(const pt of [p1,p2]){
+          drawGlow(pt.x,pt.y,14*pt.scale,'#aef8ff',0.55);
+          ctx.fillStyle='#d8fdff';ctx.strokeStyle='#7eeeff';ctx.lineWidth=1.5;
+          polygon(pt.x,pt.y,6.5*pt.scale,4,idleT*3);ctx.fill();ctx.stroke();
+        }
+        ctx.restore();
+      }
+    } else if(e.type==='boss'&&(e.bossKind==='eclipse'||e.bossKind==='leviathan')&&e.chargeT>0){
+      const pr=project(e.u);
+      if(pr.vis){
+        const pullR=(e.bossKind==='eclipse'?235:180)*pr.scale;
+        const frac=clamp(e.chargeT/0.92,0,1);
+        ctx.save();
+        ctx.translate(pr.x,pr.y);
+        ctx.strokeStyle=e.bossKind==='eclipse'?`rgba(182,148,255,${(0.25+(1-frac)*0.45).toFixed(2)})`:`rgba(120,245,210,${(0.22+(1-frac)*0.4).toFixed(2)})`;
+        ctx.lineWidth=1.8;ctx.setLineDash([7,6]);
+        ctx.beginPath();ctx.arc(0,0,Math.max(18,pullR*frac),0,Math.PI*2);ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+    } else if(e.type==='boss'&&e.bossKind==='bastion'&&e.chargeT>0&&e.dashDir){
+      const pr=project(e.u);
+      const endU=norm3({x:e.u.x+e.dashDir.x*(210/SPHERE_R),y:e.u.y+e.dashDir.y*(210/SPHERE_R),z:e.u.z+e.dashDir.z*(210/SPHERE_R)});
+      const pe=project(endU);
+      if(pr.vis&&pe.vis){
+        ctx.save();
+        ctx.strokeStyle='rgba(240,203,140,0.82)';ctx.lineWidth=3;ctx.setLineDash([8,6]);
+        ctx.beginPath();ctx.moveTo(pr.x,pr.y);ctx.lineTo(pe.x,pe.y);ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+    } else if(e.type==='vortex'){
       const pr=project(e.u);
       if(!pr.vis||pr.x<-180||pr.x>W+180||pr.y<-180||pr.y>H+180)continue;
       const rimFade=clamp((e.u.z-HORIZON_Z)/0.16,0,1);
@@ -5491,73 +6556,181 @@ function draw(){
         ctx.beginPath();ctx.arc(r*0.98,0,2.2+(1-cp)*3.2,0,Math.PI*2);ctx.fill();
       }
     } else if(e.type==='boss'){
-      // Küre Muhafızı: Kırıldıkça eksilen fiziksel kalkan kabuklu + çok namlulu yörünge dretnotu
+      // 5 Özgün Faz Boss Silüeti + Faz VI+ Altın-Beyaz APEX Taç Halesi!
       const r=e.r;
+      const bk=e.bossKind||'warden';
       const enraged=e.hp===1;
-      // İç koyu reaktör gövdesi (zırh kırıldıkça açıkta kalır)
-      ctx.fillStyle=whiteFlash?'#fff':en.boss;
-      ctx.strokeStyle=whiteFlash?'#fff':e.chargeT>0?en.bossCharge:en.bossRim;
-      ctx.lineWidth=2.2;
-      ctx.beginPath();ctx.arc(0,0,r*0.82,0,Math.PI*2);ctx.fill();ctx.stroke();
 
-      // Kalan can sayısı kadar fiziksel dış kalkan plakası (hasar aldıkça kabuk dökülür!)
-      ctx.save();ctx.rotate(e.phase*(enraged?0.32:0.16));
-      for(let k=0;k<e.maxHp;k++){
-        const a0=-Math.PI/2+(k*Math.PI*2)/e.maxHp+0.16;
-        const a1=-Math.PI/2+((k+1)*Math.PI*2)/e.maxHp-0.16;
-        if(k<e.hp){
-          ctx.fillStyle=whiteFlash?'#fff':'#4d1c44';
-          ctx.strokeStyle=whiteFlash?'#fff':e.chargeT>0?en.bossCharge:en.bossGold;
-          ctx.lineWidth=2.2;
+      // APEX çift altın-beyaz dış taç halesi
+      if(e.apex){
+        ctx.save();ctx.rotate(idleT*1.4);
+        ctx.strokeStyle='#fff0b0';ctx.lineWidth=2.0;ctx.setLineDash([7,5]);
+        ctx.beginPath();ctx.arc(0,0,r+14.5,0,Math.PI*2);ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+      // Sersemlemiş Boss elektrik halesi
+      if(e.stunT>0){
+        ctx.save();ctx.rotate(-idleT*6);
+        ctx.strokeStyle='#9cf7ff';ctx.lineWidth=2.2;ctx.setLineDash([4,4]);
+        ctx.beginPath();ctx.arc(0,0,r+12,0,Math.PI*2);ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+
+      if(bk==='leviathan'){
+        // Faz II — Abisal Kapan: 4 açılır biyolüminesans kıskaçlı zümrüt çekirdek avcısı
+        const spread=e.chargeT>0?clamp(1-e.chargeT/0.75,0,1)*0.42:0.08+Math.sin(e.phase*2.2)*0.05;
+        ctx.save();ctx.rotate(e.phase*0.24);
+        for(let k=0;k<4;k++){
+          ctx.save();ctx.rotate(k*(Math.PI*0.5));
+          ctx.fillStyle=whiteFlash?'#fff':'#0d3b32';
+          ctx.strokeStyle=whiteFlash?'#fff':e.chargeT>0?'#fff4be':'#78f5d2';
+          ctx.lineWidth=2.0;
           ctx.beginPath();
-          ctx.arc(0,0,r*1.06,a0,a1,false);
-          ctx.arc(0,0,r*0.78,a1,a0,true);
+          ctx.moveTo(r*0.42,-r*0.24);
+          ctx.lineTo(r*(0.96+spread*0.45),-r*(0.52+spread*0.35));
+          ctx.lineTo(r*(1.16+spread*0.35),0);
+          ctx.lineTo(r*(0.96+spread*0.45),r*(0.52+spread*0.35));
+          ctx.lineTo(r*0.42,r*0.24);
           ctx.closePath();ctx.fill();ctx.stroke();
-        } else {
-          // Kırılmış zırh yuvası (ince kesik iz)
-          ctx.strokeStyle='rgba(255,107,136,0.22)';
-          ctx.lineWidth=1.4;
-          ctx.setLineDash([4,4]);
-          ctx.beginPath();ctx.arc(0,0,r*0.94,a0,a1);ctx.stroke();
-          ctx.setLineDash([]);
+          ctx.restore();
         }
-      }
-      ctx.restore();
-
-      // Ters dönen iç türbin bıçakları + parlak çekirdek
-      ctx.save();ctx.rotate(-e.phase*(enraged?0.75:0.38));
-      const ports=enraged?5:3;
-      ctx.strokeStyle=en.bossGold+'aa';ctx.lineWidth=1.6;
-      for(let k=0;k<ports;k++){
-        const a=k*(Math.PI*2/ports);
+        ctx.restore();
+        ctx.fillStyle=whiteFlash?'#fff':'#0a2824';
+        ctx.strokeStyle='#78f5d2';ctx.lineWidth=2.2;
+        ctx.beginPath();ctx.arc(0,0,r*0.64,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.fillStyle=e.chargeT>0?'#fff8d6':'#9effe0';
+        ctx.beginPath();ctx.arc(0,0,r*0.28,0,Math.PI*2);ctx.fill();
+      } else if(bk==='eclipse'){
+        // Faz III — Tutulma Tekilliği: Siyah güneş diski + mor-indigo korona & 3 çekim hilali
+        ctx.save();ctx.rotate(e.phase*0.42);
+        for(let k=0;k<3;k++){
+          ctx.save();ctx.rotate(k*(Math.PI*2/3));
+          ctx.strokeStyle=whiteFlash?'#fff':e.chargeT>0?'#f0e2ff':'#bfa4ff';
+          ctx.lineWidth=3.2;
+          ctx.beginPath();ctx.arc(0,0,r*1.04,0.18,1.55);ctx.stroke();
+          ctx.strokeStyle='#7a5cff';ctx.lineWidth=1.6;
+          ctx.beginPath();ctx.arc(0,0,r*0.82,0.55,1.85);ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+        ctx.fillStyle=whiteFlash?'#fff':'#120829';
+        ctx.strokeStyle=e.chargeT>0?'#ffffff':'#bfa4ff';ctx.lineWidth=2.4;
+        ctx.beginPath();ctx.arc(0,0,r*0.68,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#05020d';
+        ctx.beginPath();ctx.arc(0,0,r*0.48,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle='#e8dbff';ctx.lineWidth=1.3;
+        ctx.beginPath();ctx.arc(0,0,r*0.50,0,Math.PI*2);ctx.stroke();
+      } else if(bk==='bastion'){
+        // Faz IV — Obzidyen Kale: İki dönen 100° Aegis kalkanı + iki parlak açık lav çekirdeği!
+        ctx.save();ctx.rotate(e.spinAng);
+        const sFl=e.shieldFlash>0;
+        // Açık yan zayıf reaktör ağızları (spinAng ± π/2)
+        for(const sideA of [-Math.PI*0.5,Math.PI*0.5]){
+          ctx.fillStyle='#ff6f4c';
+          ctx.beginPath();ctx.arc(Math.cos(sideA)*r*0.72,Math.sin(sideA)*r*0.72,r*0.26,0,Math.PI*2);ctx.fill();
+          ctx.fillStyle='#ffe8a8';
+          ctx.beginPath();ctx.arc(Math.cos(sideA)*r*0.72,Math.sin(sideA)*r*0.72,r*0.13,0,Math.PI*2);ctx.fill();
+        }
+        // Bazalt-altın sekizgen kale şasisi
+        polygon(0,0,r*0.84,8,Math.PI/8);
+        ctx.fillStyle=whiteFlash?'#fff':'#242830';ctx.fill();
+        ctx.strokeStyle=whiteFlash?'#fff':'#f0cb8c';ctx.lineWidth=2.1;ctx.stroke();
+        // İki ağır 100° Aegis enerji kalkan yayı (ön & arka)
+        for(const arcC of [0,Math.PI]){
+          ctx.strokeStyle=sFl?'#ffffff':'#5ceeff';
+          ctx.lineWidth=sFl?5.4:4.2;ctx.lineCap='round';
+          ctx.beginPath();ctx.arc(0,0,r*1.08,arcC-0.84,arcC+0.84);ctx.stroke();
+          ctx.strokeStyle='#e6feff';ctx.lineWidth=1.4;
+          ctx.beginPath();ctx.arc(0,0,r*1.08,arcC-0.74,arcC+0.74);ctx.stroke();
+        }
+        ctx.lineCap='butt';
+        ctx.fillStyle='#f0cb8c';ctx.beginPath();ctx.arc(0,0,r*0.24,0,Math.PI*2);ctx.fill();
+        ctx.restore();
+      } else if(bk==='prism'){
+        // Faz V — Aurora Prizması: 6 köşeli kristal yıldız + iç içe dönen prizma çekirdek
+        ctx.save();ctx.rotate(e.phase*0.32);
+        ctx.fillStyle=whiteFlash?'#fff':'#103c52';
+        ctx.strokeStyle=whiteFlash?'#fff':e.chargeT>0?'#fff8d6':'#aef8ff';
+        ctx.lineWidth=2.0;
         ctx.beginPath();
-        ctx.moveTo(Math.cos(a)*r*0.28,Math.sin(a)*r*0.28);
-        ctx.lineTo(Math.cos(a)*r*0.66,Math.sin(a)*r*0.66);
-        ctx.stroke();
-        ctx.fillStyle=e.chargeT>0?'#fff8d6':en.bossRim;
-        ctx.beginPath();ctx.arc(Math.cos(a)*r*0.68,Math.sin(a)*r*0.68,2.6,0,Math.PI*2);ctx.fill();
-      }
-      polygon(0,0,r*0.34,6,0);
-      ctx.fillStyle=(whiteFlash||e.chargeT>0)?'#fff6cf':en.bossGold;ctx.fill();
-      ctx.fillStyle=en.boss;ctx.beginPath();ctx.arc(0,0,r*0.14,0,Math.PI*2);ctx.fill();
-      ctx.restore();
+        for(let k=0;k<12;k++){
+          const a=k*(Math.PI/6);
+          const rad=k%2===0?r*1.08:r*0.56;
+          k?ctx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad):ctx.moveTo(Math.cos(a)*rad,Math.sin(a)*rad);
+        }
+        ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.restore();
+        ctx.save();ctx.rotate(-e.phase*0.65);
+        polygon(0,0,r*0.50,6,0);
+        ctx.fillStyle='#1f6480';ctx.fill();
+        ctx.strokeStyle='#d6feff';ctx.lineWidth=1.5;ctx.stroke();
+        ctx.fillStyle='#ffffff';
+        polygon(0,0,r*0.22,4,0);ctx.fill();
+        ctx.restore();
+      } else {
+        // Faz I — Küre Muhafızı: Klasik kırıldıkça dökülen zırh kabuklu dretnot
+        ctx.fillStyle=whiteFlash?'#fff':en.boss;
+        ctx.strokeStyle=whiteFlash?'#fff':e.chargeT>0?en.bossCharge:en.bossRim;
+        ctx.lineWidth=2.2;
+        ctx.beginPath();ctx.arc(0,0,r*0.82,0,Math.PI*2);ctx.fill();ctx.stroke();
 
-      // Ateşleme şarj halkası
+        ctx.save();ctx.rotate(e.phase*(enraged?0.32:0.16));
+        for(let k=0;k<e.maxHp;k++){
+          const a0=-Math.PI/2+(k*Math.PI*2)/e.maxHp+0.16;
+          const a1=-Math.PI/2+((k+1)*Math.PI*2)/e.maxHp-0.16;
+          if(k<e.hp){
+            ctx.fillStyle=whiteFlash?'#fff':'#4d1c44';
+            ctx.strokeStyle=whiteFlash?'#fff':e.chargeT>0?en.bossCharge:en.bossGold;
+            ctx.lineWidth=2.2;
+            ctx.beginPath();
+            ctx.arc(0,0,r*1.06,a0,a1,false);
+            ctx.arc(0,0,r*0.78,a1,a0,true);
+            ctx.closePath();ctx.fill();ctx.stroke();
+          } else {
+            ctx.strokeStyle='rgba(255,107,136,0.22)';
+            ctx.lineWidth=1.4;ctx.setLineDash([4,4]);
+            ctx.beginPath();ctx.arc(0,0,r*0.94,a0,a1);ctx.stroke();
+            ctx.setLineDash([]);
+          }
+        }
+        ctx.restore();
+
+        ctx.save();ctx.rotate(-e.phase*(enraged?0.75:0.38));
+        const ports=enraged?5:3;
+        ctx.strokeStyle=en.bossGold+'aa';ctx.lineWidth=1.6;
+        for(let k=0;k<ports;k++){
+          const a=k*(Math.PI*2/ports);
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a)*r*0.28,Math.sin(a)*r*0.28);
+          ctx.lineTo(Math.cos(a)*r*0.66,Math.sin(a)*r*0.66);
+          ctx.stroke();
+          ctx.fillStyle=e.chargeT>0?'#fff8d6':en.bossRim;
+          ctx.beginPath();ctx.arc(Math.cos(a)*r*0.68,Math.sin(a)*r*0.68,2.6,0,Math.PI*2);ctx.fill();
+        }
+        polygon(0,0,r*0.34,6,0);
+        ctx.fillStyle=(whiteFlash||e.chargeT>0)?'#fff6cf':en.bossGold;ctx.fill();
+        ctx.fillStyle=en.boss;ctx.beginPath();ctx.arc(0,0,r*0.14,0,Math.PI*2);ctx.fill();
+        ctx.restore();
+      }
+
+      // Ateşleme şarj halkası (tüm Boss'larda ortak net uyarı)
       if(e.chargeT>0){
-        const cp=clamp(e.chargeT/0.75,0,1);
+        const cp=clamp(e.chargeT/0.85,0,1);
         ctx.save();
-        ctx.strokeStyle=en.bossGold;ctx.lineWidth=2.2;
+        ctx.strokeStyle=e.apex?'#fff4ba':en.bossGold;ctx.lineWidth=2.2;
         ctx.globalAlpha=spawnScale*rimFade*(0.35+(1-cp)*0.65);
         ctx.beginPath();ctx.arc(0,0,r+7+cp*24,0,Math.PI*2);ctx.stroke();
         ctx.restore();
       }
-      // Dış can yayları (hızlı okuma için)
+      // Dış can yayları (kalan zırh kabukları)
       for(let k=0;k<e.maxHp;k++){
         const a0=-Math.PI/2+(k*Math.PI*2)/e.maxHp+0.12;
         const a1=-Math.PI/2+((k+1)*Math.PI*2)/e.maxHp-0.12;
-        ctx.strokeStyle=k<e.hp?en.bossGold:'rgba(255,255,255,0.16)';
+        ctx.strokeStyle=k<e.hp?(e.apex?'#fff0a8':en.bossGold):'rgba(255,255,255,0.16)';
         ctx.lineWidth=3.0;
-        ctx.beginPath();ctx.arc(0,0,r+8.5,a0,a1);ctx.stroke();
+        ctx.beginPath();ctx.arc(0,0,r+8.8,a0,a1);ctx.stroke();
       }
     } else {
       // Swarm: Oyuncuya yönelen keskin zırh kabuklu damla-böcek avcı dronu
@@ -5611,6 +6784,9 @@ function draw(){
     ctx.closePath();ctx.fill();ctx.stroke();
     ctx.restore();
   }
+
+  // Sabit 3B Küre Kuleleri (düşmanların üstünde, zincir & oyuncunun hemen altında yükselir!)
+  drawSphereTowers();
 
   drawChain();
 
@@ -6041,6 +7217,7 @@ function recoverFiniteState(){
 }
 function frame(t){
   requestAnimationFrame(frame);
+  if(monetization.adShowing){last=t;return;}
   const rawDt=last?(t-last)/1000:0.016;
   last=t;
   const dt=clamp(Number.isFinite(rawDt)?rawDt:0,0,.033);
@@ -6061,6 +7238,7 @@ function frame(t){
 }
 reset();
 applyLanguage();
+monetization.init();
 requestAnimationFrame(frame);
 })();
 </script>
