@@ -1692,12 +1692,14 @@ const audio={
   },
   duckMusic(level=0.26,recovery=0.28){
     if(!this.ctx||!this.musicBus||this.muted)return;
-    const now=this.ctx.currentTime;
-    if(typeof this.musicBus.gain.cancelScheduledValues==='function'){
-      this.musicBus.gain.cancelScheduledValues(now);
-    }
-    this.musicBus.gain.setTargetAtTime(level,now,0.015);
-    this.musicBus.gain.setTargetAtTime(0.84,now+0.14,recovery);
+    try{
+      const now=this.ctx.currentTime;
+      if(typeof this.musicBus.gain.cancelScheduledValues==='function'){
+        this.musicBus.gain.cancelScheduledValues(now);
+      }
+      this.musicBus.gain.setTargetAtTime(level,now,0.015);
+      this.musicBus.gain.setTargetAtTime(0.84,now+0.14,recovery);
+    }catch(_){}
   },
   init(){
     if(!this.ctx){
@@ -1832,57 +1834,66 @@ const audio={
   tone(f,d,type='sine',vol=.05,end=0,delay=0,priority=false){
     if(!this.ctx||this.ctx.state==='suspended'||!this.limiter||this.muted)return;
     if(!this.hasVoiceSlot(priority))return;
-    const t=this.ctx.currentTime+delay,o=this.ctx.createOscillator(),g=this.ctx.createGain();
-    o.type=type;o.frequency.setValueAtTime(Math.max(20,f),t);
-    if(end)o.frequency.exponentialRampToValueAtTime(Math.max(20,end),t+d);
-    g.gain.setValueAtTime(Math.max(.0008,vol),t);
-    g.gain.exponentialRampToValueAtTime(.0008,t+d);
-    o.connect(g);g.connect(this.limiter);
-    this.trackVoice(t+d+0.015);
-    o.onended=()=>{try{g.disconnect();}catch(_){}};
-    o.start(t);o.stop(t+d+0.015);
+    try{
+      const dur=Math.max(0.02,d||0.05);
+      const t=this.ctx.currentTime+Math.max(0,delay||0),o=this.ctx.createOscillator(),g=this.ctx.createGain();
+      o.type=type;o.frequency.setValueAtTime(Math.max(20,f||220),t);
+      if(end)o.frequency.exponentialRampToValueAtTime(Math.max(20,end),t+dur);
+      g.gain.setValueAtTime(Math.max(.0008,vol||.01),t);
+      g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+      o.connect(g);g.connect(this.limiter);
+      this.trackVoice(t+dur+0.015);
+      o.onended=()=>{try{g.disconnect();}catch(_){}};
+      o.start(t);o.stop(t+dur+0.015);
+    }catch(_){}
   },
   // Saf su altı cam tınısı (echoMix=0 ise tamamen kuru, seçili olaylarda hafif yankılı)
   pluck(f,d=0.45,vol=0.022,echoMix=0,delay=0,priority=false){
     if(!this.ctx||this.ctx.state==='suspended'||!this.musicBus||this.muted)return;
     if(!this.hasVoiceSlot(priority))return;
-    const t=this.ctx.currentTime+delay;
-    const freq=Math.max(30,f);
-    const o1=this.ctx.createOscillator();
-    const g=this.ctx.createGain();
-    o1.type='sine';o1.frequency.setValueAtTime(freq,t);
-    g.gain.setValueAtTime(0.0008,t);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.001,vol),t+0.016);
-    g.gain.exponentialRampToValueAtTime(0.0008,t+d);
-    o1.connect(g);
-    g.connect(echoMix>0?this.musicBus:this.limiter);
-    let es=null;
-    if(this.echoIn&&echoMix>0){
-      es=this.ctx.createGain();
-      es.gain.value=echoMix;
-      g.connect(es);es.connect(this.echoIn);
-    }
-    this.trackVoice(t+d+0.02);
-    o1.onended=()=>{try{g.disconnect();if(es)es.disconnect();}catch(_){}};
-    o1.start(t);o1.stop(t+d+0.02);
+    try{
+      const dur=Math.max(0.04,d||0.2);
+      const t=this.ctx.currentTime+Math.max(0,delay||0);
+      const freq=Math.max(30,f||220);
+      const o1=this.ctx.createOscillator();
+      const g=this.ctx.createGain();
+      o1.type='sine';o1.frequency.setValueAtTime(freq,t);
+      g.gain.setValueAtTime(0.0008,t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.001,vol||0.01),t+0.016);
+      g.gain.exponentialRampToValueAtTime(0.0008,t+dur);
+      o1.connect(g);
+      g.connect(echoMix>0?this.musicBus:this.limiter);
+      let es=null;
+      if(this.echoIn&&echoMix>0){
+        es=this.ctx.createGain();
+        es.gain.value=echoMix;
+        g.connect(es);es.connect(this.echoIn);
+      }
+      this.trackVoice(t+dur+0.02);
+      o1.onended=()=>{try{g.disconnect();if(es)es.disconnect();}catch(_){}};
+      o1.start(t);o1.stop(t+dur+0.02);
+    }catch(_){}
   },
   noise(d,fStart,fEnd,vol=.08,filterType='lowpass',delay=0,priority=false){
     if(!this.ctx||this.ctx.state==='suspended'||!this.limiter||!this.noiseBuf||this.muted)return;
     if(!this.hasVoiceSlot(priority))return;
-    const t=this.ctx.currentTime+delay;
-    const s=this.ctx.createBufferSource();
-    s.buffer=this.noiseBuf;
-    const flt=this.ctx.createBiquadFilter();
-    flt.type=filterType;
-    flt.frequency.setValueAtTime(fStart,t);
-    if(fEnd)flt.frequency.exponentialRampToValueAtTime(Math.max(40,fEnd),t+d);
-    const g=this.ctx.createGain();
-    g.gain.setValueAtTime(Math.max(.0008,vol),t);
-    g.gain.exponentialRampToValueAtTime(.0008,t+d);
-    s.connect(flt);flt.connect(g);g.connect(this.limiter);
-    this.trackVoice(t+d+0.02);
-    s.onended=()=>{try{flt.disconnect();g.disconnect();}catch(_){}};
-    s.start(t);s.stop(t+d+0.02);
+    try{
+      const dur=Math.max(0.02,d||0.05);
+      const t=this.ctx.currentTime+Math.max(0,delay||0);
+      const s=this.ctx.createBufferSource();
+      s.buffer=this.noiseBuf;
+      const flt=this.ctx.createBiquadFilter();
+      flt.type=filterType;
+      flt.frequency.setValueAtTime(Math.max(40,fStart||600),t);
+      if(fEnd)flt.frequency.exponentialRampToValueAtTime(Math.max(40,fEnd),t+dur);
+      const g=this.ctx.createGain();
+      g.gain.setValueAtTime(Math.max(.0008,vol||.01),t);
+      g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+      s.connect(flt);flt.connect(g);g.connect(this.limiter);
+      this.trackVoice(t+dur+0.02);
+      s.onended=()=>{try{flt.disconnect();g.disconnect();}catch(_){}};
+      s.start(t);s.stop(t+dur+0.02);
+    }catch(_){}
   },
   silenceContinuous(){
     if(!this.ctx)return;
@@ -2370,6 +2381,7 @@ function getMaxChainLength(){
 
 function addShockwave(u,startR,maxR,color='#ffcf87',duration=.38,lineWidth=4){
   shockwaves.push({u:{x:u.x,y:u.y,z:u.z},startR,maxR,life:duration,max:duration,color,lineWidth});
+  if(shockwaves.length>18)shockwaves.shift();
 }
 
 function addDecal(u,r,color,duration=4.8){
@@ -2762,13 +2774,16 @@ function burst(u,color,n=12,power=150,dirBias=null,shards=false){
       shard:shards&&i%2===0,rot:rand(0,6),spin:rand(-9,9)
     });
   }
+  if(particles.length>220)particles.splice(0,particles.length-220);
 }
 
 function floatText(u,s,color='#fff',size=14,liftStart=0){
   texts.push({u:{x:u.x,y:u.y,z:u.z},s,color,size,lift:liftStart,life:.85,max:.85});
+  if(texts.length>22)texts.shift();
 }
 
 function spawnSplitMinis(parentU){
+  if(enemies.length>=42)return;
   const{b1,b2}=makeTangentBasis(parentU);
   for(let k=0;k<2;k++){
     const side=k===0?1:-1;
@@ -3191,7 +3206,9 @@ function explode(){
         if(enemies.length<before)killed++;
       } else {
         if(e.type==='siphon'&&e.stolenMass>0)siphonBonus+=Math.round(e.stolenMass*60);
-        enemies.splice(enemies.indexOf(e),1);
+        const ei=enemies.indexOf(e);
+        if(ei<0)continue;
+        enemies.splice(ei,1);
         killed++;
         runStats.kills++;
         burst(e.u,th.waveNormal,10,180,null,true);
@@ -3200,13 +3217,17 @@ function explode(){
   }
   for(const m of [...mines]){
     if(geoDist(m.u,core.u)<radius+m.r){
-      mines.splice(mines.indexOf(m),1);
+      const mi=mines.indexOf(m);
+      if(mi<0)continue;
+      mines.splice(mi,1);
       burst(m.u,th.mineFill,12,180,null,true);
     }
   }
   for(const b of [...bullets]){
     if(geoDist(b.u,core.u)<radius+b.r){
-      bullets.splice(bullets.indexOf(b),1);
+      const bi=bullets.indexOf(b);
+      if(bi<0)continue;
+      bullets.splice(bi,1);
       burst(b.u,th.waveNormal,6,120);
     }
   }
@@ -3270,7 +3291,7 @@ function updateJoystick(pos){
 }
 
 function pointerDown(e){
-  if(paused||guideOpen||careerOpen||gameOver)return;
+  if(paused||guideOpen||careerOpen||gameOver||holding)return;
   e.preventDefault();audio.init();setInputMode('touch');
   const pos=getLocalPos(e);
   if(!started)beginRun();
@@ -3411,6 +3432,7 @@ function update(dt){
     audio.updateAmbience(dt,'pause');
     return;
   }
+  if(!Number.isFinite(dt)||dt<0.0005)return;
 
   elapsed+=dt;
   stepAtmosphere(dt);
@@ -3474,6 +3496,7 @@ function update(dt){
   // 2) 4 Alt-Adımlı (Substep) PBD Zincir & Savurma Fiziği (birebir korundu)
   const SUBSTEPS=4;
   const subDt=dt/SUBSTEPS;
+  const safeSubDt=Math.max(subDt,0.0005);
   const maxLen=getMaxChainLength();
   const minLen=player.r+core.r+10;
   const playerShare=0.03+Math.min(0.15,Math.log2(Math.max(1,core.mass))*0.028);
@@ -3514,8 +3537,8 @@ function update(dt){
       px+=nx*overlap*playerShare;
       py+=ny*overlap*playerShare;
 
-      core.vx=(core.rx-prevCx)/subDt;
-      core.vy=(core.ry-prevCy)/subDt;
+      core.vx=(core.rx-prevCx)/safeSubDt;
+      core.vy=(core.ry-prevCy)/safeSubDt;
     } else if(L<minLen){
       const nx=dx/L,ny=dy/L;
       core.rx=px+nx*minLen;
@@ -3539,10 +3562,13 @@ function update(dt){
   }
 
   const fL=Math.hypot(core.rx,core.ry)||0.001;
-  if(fL>maxLen){
+  if(!Number.isFinite(core.rx)||!Number.isFinite(core.ry)){
+    core.rx=125;core.ry=0;core.vx=0;core.vy=0;
+  } else if(fL>maxLen){
     core.rx=(core.rx/fL)*maxLen;
     core.ry=(core.ry/fL)*maxLen;
   }
+  if(!Number.isFinite(core.vx)||!Number.isFinite(core.vy)){core.vx=0;core.vy=0;}
 
   // Yapışık Ağırlık Kenesi varsa çekirdeği ekstra ağırlaştır (PBD kısıtını bozmadan)
   let latchedAnchors=0;
@@ -3652,7 +3678,9 @@ function update(dt){
             damageBoss(e,2,{explosion:true,hot:true});
           }
         } else {
-          enemies.splice(enemies.indexOf(e),1);
+          const ei=enemies.indexOf(e);
+          if(ei<0)continue;
+          enemies.splice(ei,1);
           runStats.kills++;
           const add=Math.round(35*pw.mult);
           score+=add;pw.blastScoreTotal+=add;
@@ -3890,6 +3918,7 @@ function update(dt){
             v:{x:dirToP.x*bSpd,y:dirToP.y*bSpd,z:dirToP.z*bSpd},
             r:6.5,life:4.2
           });
+          if(bullets.length>28)bullets.shift();
           burst(e.u,TH().enemy.spitter,7,95);
         }
       } else if(dpNow>=360){
@@ -3929,6 +3958,7 @@ function update(dt){
               v:{x:dx*spd,y:dy*spd,z:dz*spd},
               r:7.5,life:4.8,boss:true
             });
+            if(bullets.length>28)bullets.shift();
           }
           audio.bossFire();
           burst(e.u,TH().enemy.bossRim,14,140);
@@ -6001,21 +6031,33 @@ function draw(){
 }
 
 let last=0;
+function recoverFiniteState(){
+  if(!Number.isFinite(core.rx)||!Number.isFinite(core.ry)){core.rx=125;core.ry=0;core.u=expMap(125,0);}
+  if(!Number.isFinite(core.vx)||!Number.isFinite(core.vy)){core.vx=0;core.vy=0;}
+  if(!Number.isFinite(player.vx)||!Number.isFinite(player.vy)){player.vx=0;player.vy=0;}
+  if(!Number.isFinite(camLead.x)||!Number.isFinite(camLead.y)){camLead.x=0;camLead.y=0;}
+  if(!Number.isFinite(hitstop))hitstop=0;
+  if(!Number.isFinite(slow))slow=0;
+}
 function frame(t){
-  const dt=Math.min((t-last)/1000||0,.033);
-  last=t;
-  pollGamepad();
-  if(hitstop>0){
-    hitstop=Math.max(0,hitstop-dt);
-    draw();
-    requestAnimationFrame(frame);
-    return;
-  }
-  const scale=slow>0?.18:1;
-  if(slow>0)slow=Math.max(0,slow-dt);
-  update(dt*scale);
-  draw();
   requestAnimationFrame(frame);
+  const rawDt=last?(t-last)/1000:0.016;
+  last=t;
+  const dt=clamp(Number.isFinite(rawDt)?rawDt:0,0,.033);
+  try{
+    pollGamepad();
+    if(hitstop>0){
+      hitstop=Math.max(0,hitstop-dt);
+      draw();
+      return;
+    }
+    const scale=slow>0?.18:1;
+    if(slow>0)slow=Math.max(0,slow-dt);
+    if(dt>=0.0005)update(dt*scale);
+    draw();
+  }catch(_){
+    recoverFiniteState();
+  }
 }
 reset();
 applyLanguage();
