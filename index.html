@@ -2949,16 +2949,13 @@ function buildShareText(){
   const names=I18N[lang].phaseNames||I18N.tr.phaseNames;
   const pName=names[atmosTier%names.length];
   const comboStr=runStats.maxCombo>0?`×${runStats.maxMult} (${runStats.maxCombo})`:'×1';
+const SHARE_URL='https://ayk102.github.io/BOLAR/';
   const lines=[
     'BOLAR — Orbital Torq',
     `${T('shareLblScore')}: ${score} · ${T('phaseWord')} ${romanTier(atmosTier+1)} (${pName})`,
-    `${T('shareLblTime')}: ${formatTime(elapsed)} · ${T('shareLblCombo')}: ${comboStr} · ${T('shareLblWardens')}: ${runStats.bosses||0}`
+    `${T('shareLblTime')}: ${formatTime(elapsed)} · ${T('shareLblCombo')}: ${comboStr} · ${T('shareLblWardens')}: ${runStats.bosses||0}`,
+    SHARE_URL
   ];
-  try{
-    if(typeof location!=='undefined'&&location.protocol&&location.protocol.startsWith('http')){
-      lines.push(location.href);
-    }
-  }catch(_){}
   return lines.join('\n');
 }
 
@@ -7162,12 +7159,12 @@ function draw(){
         }
         for(let i=0;i<pts.length;i++){
           const pt=pts[i];
-          const frac=1-(i/(pts.length+0.5));
-          const segA=(0.34*spdFade*frac*frac);
+          const frac=1-(i/(pts.length+1.0));
+          const segA=0.34*spdFade*Math.pow(frac,1.3);
           if(segA>0.015){
             ctx.strokeStyle=`rgba(${rgbCue},${segA.toFixed(3)})`;
             ctx.lineWidth=(1.1+1.15*frac)*VIEW_SCALE;
-            if(i%2===0){
+            if(i%2===0||i===pts.length-1){
               ctx.beginPath();
               ctx.moveTo(prevX,prevY);
               ctx.lineTo(pt.x,pt.y);
@@ -7185,7 +7182,7 @@ function draw(){
         // Yay ucunda yönü netleştiren zarif mikro-ok
         const tip=pts[pts.length-1],pre=pts[pts.length-2];
         const tipAng=Math.atan2(tip.y-pre.y,tip.x-pre.x);
-        const tipA=0.28*spdFade;
+        const tipA=0.20*spdFade;
         ctx.translate(tip.x,tip.y);
         ctx.rotate(tipAng);
         ctx.strokeStyle=`rgba(${rgbCue},${tipA.toFixed(3)})`;
