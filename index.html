@@ -160,40 +160,38 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #comboBarWrap{width:84px;height:3px;border-radius:999px;background:var(--combo-bar-bg);margin-top:3px;overflow:hidden}
 #comboBarFill{height:100%;width:100%;border-radius:999px;background:var(--combo-fill)}
 #comboBarFill.overdrive{background:var(--combo-od-fill)}
-.meta{display:flex;flex-direction:column;align-items:flex-end;text-align:right;color:var(--hud-muted);font-size:10px;line-height:1.4}
+.meta{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--hud-muted);font-size:10px;line-height:1.4;width:84px;padding-top:88px;transition:opacity .2s}
+.meta.hidden{opacity:0}
 .meta b{color:var(--hud-fg)}
-#massGauge{position:relative;width:68px;height:68px;display:grid;place-items:center;filter:drop-shadow(0 4px 14px rgba(0,8,16,0.55));transition:filter .28s ease}
-#massGauge.ready{filter:drop-shadow(0 0 12px rgba(255,194,96,0.44))}
-#massGauge.critical{filter:drop-shadow(0 0 16px rgba(132,244,255,0.56))}
-#massGauge svg{width:100%;height:100%;display:block;overflow:visible}
-.mg-halo{stroke:var(--phase-accent);opacity:.20;transform-origin:38px 38px;transition:opacity .25s,stroke .45s}
-#massGauge.ready .mg-halo{stroke:#ffd685;opacity:.45}
-#massGauge.critical .mg-halo{stroke:#9df7ff;opacity:.78;animation:mgSpin 7s linear infinite}
-@keyframes mgSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.mg-track{stroke:rgba(145,232,255,0.16)}
-#massArc{stroke:var(--phase-accent);transition:stroke-dashoffset .18s cubic-bezier(.22,.9,.32,1),stroke .25s ease}
-#massGauge.ready #massArc{stroke:url(#mgReady)}
-#massGauge.critical #massArc{stroke:url(#mgCrit)}
-.mg-tick-ready{stroke:rgba(255,214,132,0.42);transition:stroke .2s}
-#massGauge.ready .mg-tick-ready,#massGauge.critical .mg-tick-ready{stroke:#ffe59e}
-.mg-tick-crit{stroke:rgba(148,242,255,0.34);transition:stroke .2s}
-#massGauge.critical .mg-tick-crit{stroke:#b8fbff}
-.mg-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;padding-top:1px}
-#mass{font-family:var(--font-mono);font-size:13.5px;font-weight:700;line-height:1.05;letter-spacing:-.04em;color:#e6f9ff;transition:color .2s}
+#topCenter{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:5}
+#topCtrls{display:flex;gap:5px;pointer-events:auto}
+#massDock{display:flex;flex-direction:column;align-items:center;transition:opacity .2s,transform .2s}
+#massDock.hidden{opacity:0;transform:translateY(-4px);pointer-events:none}
+#massGauge{position:relative;width:146px;padding:6px 13px 7px;border-radius:999px;background:rgba(3,16,26,0.68);border:1px solid rgba(145,232,255,0.22);box-shadow:0 4px 16px rgba(0,8,16,0.42),inset 0 1px 0 rgba(255,255,255,0.08);transition:border-color .22s,box-shadow .22s,background .22s}
+#massGauge.ready{border-color:rgba(255,212,126,0.62);box-shadow:0 0 16px rgba(255,190,88,0.28),inset 0 1px 0 rgba(255,244,210,0.16)}
+#massGauge.critical{border-color:rgba(148,248,255,0.82);box-shadow:0 0 20px rgba(132,244,255,0.38),inset 0 1px 0 rgba(235,254,255,0.24)}
+.mg-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.mg-lbl{font-family:var(--font-display);font-size:7.5px;font-weight:700;letter-spacing:.22em;color:var(--hud-muted)}
+#mass{font-family:var(--font-mono);font-size:12.5px;font-weight:700;line-height:1;letter-spacing:-.02em;color:#e6f9ff;transition:color .2s}
 #massGauge.ready #mass{color:var(--mass-fg)}
 #massGauge.critical #mass{color:#fff7d6}
-.mg-lbl{font-family:var(--font-display);font-size:7.5px;font-weight:700;letter-spacing:.20em;color:var(--hud-muted);margin-top:2px}
-.best-line{margin-top:4px;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.08em;color:var(--hud-muted);display:inline-flex;align-items:center;gap:5px;padding:1px 0}
-.best-line span{font-family:var(--font-display);font-size:8.5px;font-weight:700;letter-spacing:.18em}
+.mg-bar{position:relative;width:100%;height:5px;border-radius:999px;background:rgba(145,232,255,0.14);overflow:visible}
+#massFill{height:100%;width:8%;border-radius:999px;background:var(--phase-accent);transition:width .16s cubic-bezier(.22,.9,.32,1),background .22s;box-shadow:0 0 8px rgba(134,232,255,0.36)}
+#massGauge.ready #massFill{background:linear-gradient(90deg,#ff9d42,#ffe89e);box-shadow:0 0 10px rgba(255,196,94,0.52)}
+#massGauge.critical #massFill{background:linear-gradient(90deg,#86f7ff,#ffe58f 55%,#ff8c52);box-shadow:0 0 12px rgba(142,246,255,0.68)}
+.mg-tick-ready{position:absolute;left:42%;top:-2px;width:2px;height:9px;border-radius:2px;background:rgba(255,218,140,0.48);transition:background .2s,box-shadow .2s}
+#massGauge.ready .mg-tick-ready,#massGauge.critical .mg-tick-ready{background:#fff0be;box-shadow:0 0 6px rgba(255,224,140,0.85)}
+@keyframes mgSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.best-line{margin-top:2px;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.06em;color:var(--hud-muted);display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.best-line span{font-family:var(--font-display);font-size:8px;font-weight:700;letter-spacing:.16em}
 .best-line b{font-weight:700;color:var(--hud-fg)}
-#readyTag{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:3px 10px;border-radius:999px;background:var(--ready-bg);border:1px solid var(--ready-border);color:var(--ready-fg);font-family:var(--font-display);font-size:8.5px;letter-spacing:.17em;font-weight:700;opacity:0;transition:opacity .15s,background .2s,border-color .2s,color .2s;box-shadow:var(--ready-shadow)}
+#readyTag{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:2.5px 10px;border-radius:999px;background:var(--ready-bg);border:1px solid var(--ready-border);color:var(--ready-fg);font-family:var(--font-display);font-size:8px;letter-spacing:.17em;font-weight:700;opacity:0;transition:opacity .15s,background .2s,border-color .2s,color .2s;box-shadow:var(--ready-shadow);white-space:nowrap}
 #readyTag::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 5px}
 #readyTag.critical{background:var(--crit-bg);border-color:var(--crit-border);color:var(--crit-fg);box-shadow:var(--crit-shadow)}
 #readyTag.critical::before{box-shadow:0 0 8px currentColor}
-#buffBar{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-top:6px}
+#buffBar{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:6px}
 .buff-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;font-family:var(--font-mono);font-size:8px;font-weight:700;letter-spacing:.06em;background:var(--buff-bg);border:1px solid var(--buff-border)}
 .buff-pill svg{width:11px;height:11px;flex:0 0 11px;display:block}
-#topCtrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:auto;z-index:5}
 .icon-btn{width:32px;height:32px;border-radius:999px;border:1px solid rgba(145,232,255,0.24);background:rgba(3,14,24,0.74);color:var(--ctrl-fg);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;transition:transform .1s,border-color .15s,background .15s,color .15s;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
 .icon-btn svg{width:14px;height:14px;display:block}
 .icon-btn:active{transform:scale(.92)}
@@ -204,7 +202,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #padBadge{height:32px;padding:0 9px;border-radius:999px;border:1px solid rgba(145,232,255,0.24);background:rgba(3,14,24,0.74);color:var(--phase-accent);display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700}
 #padBadge svg{width:14px;height:14px;display:block}
 #padBadge.hidden{display:none}
-#toast{position:absolute;top:max(82px,calc(env(safe-area-inset-top) + 68px));left:50%;transform:translate(-50%,-6px);padding:6px 16px;border-radius:999px;background:var(--toast-bg);border:1px solid var(--border);font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.20em;text-transform:uppercase;color:var(--hud-fg);opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap;box-shadow:var(--toast-shadow)}
+#toast{position:absolute;top:max(114px,calc(env(safe-area-inset-top) + 100px));left:50%;transform:translate(-50%,-6px);padding:6px 16px;border-radius:999px;background:var(--toast-bg);border:1px solid var(--border);font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.20em;text-transform:uppercase;color:var(--hud-fg);opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap;box-shadow:var(--toast-shadow)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #hint{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));text-align:center;color:var(--hint-fg);font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;text-shadow:var(--hint-shadow);transition:opacity .25s}
 #hint strong{color:var(--hint-strong);font-weight:700}
@@ -276,6 +274,11 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .new-best.hidden{display:none}
 #goBestRef{margin-top:5px;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.10em;color:var(--hud-muted)}
 #goBestRef.hidden{display:none}
+.go-hook{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;margin:4px auto 2px;padding:5px 14px;border-radius:999px;border:1px solid rgba(255,212,130,0.34);background:rgba(255,196,104,0.10);color:#ffe8ae;font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.05em;line-height:1.3}
+.go-hook svg{width:12px;height:12px;flex:0 0 12px;color:#ffd875}
+.go-hook.record{border-color:rgba(134,238,255,0.42);background:rgba(110,234,255,0.11);color:#dcfbff}
+.go-hook.record svg{color:#86e8ff}
+.go-hook.hidden{display:none}
 .tel-grid{display:grid;grid-template-columns:1fr 1fr;margin:4px 0 6px}
 .tel-cell{display:flex;align-items:center;gap:9px;padding:10px 10px;text-align:left}
 .tel-cell:nth-child(odd){border-right:1px solid rgba(145,232,255,0.13)}
@@ -383,43 +386,32 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
         <div id="comboText">×2 KOMBO</div>
         <div id="comboBarWrap"><div id="comboBarFill"></div></div>
       </div>
-    </div>
-    <div class="meta">
-      <div id="massGauge" aria-label="Çekirdek Kütlesi ve Şarjı">
-        <svg viewBox="0 0 76 76" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="mgReady" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ffaa4c"/>
-              <stop offset="100%" stop-color="#fff0b8"/>
-            </linearGradient>
-            <linearGradient id="mgCrit" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#86f7ff"/>
-              <stop offset="52%" stop-color="#ffe58f"/>
-              <stop offset="100%" stop-color="#ff8c52"/>
-            </linearGradient>
-          </defs>
-          <circle class="mg-halo" cx="38" cy="38" r="35" stroke-width="1" stroke-dasharray="3 4"/>
-          <circle cx="38" cy="38" r="31" fill="rgba(3,16,26,0.70)" stroke="rgba(140,232,255,0.16)" stroke-width="1"/>
-          <circle class="mg-track" cx="38" cy="38" r="29" stroke-width="3.2"/>
-          <circle id="massArc" cx="38" cy="38" r="29" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="182.21" stroke-dashoffset="167.63" transform="rotate(-90 38 38)"/>
-          <line class="mg-tick-ready" x1="50.4" y1="60.6" x2="53.0" y2="65.3" stroke-width="1.8" stroke-linecap="round"/>
-          <line class="mg-tick-crit" x1="38" y1="6.8" x2="38" y2="12.2" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <div class="mg-center">
-          <b id="mass">1.0×</b>
-          <span class="mg-lbl" data-i18n="massLbl">KÜTLE</span>
-        </div>
-      </div>
-      <div class="best-line"><span data-i18n="bestLbl">REKOR</span><b id="best">0</b></div>
-      <span id="readyTag">PATLATMAYA HAZIR</span>
       <div id="buffBar"></div>
     </div>
+    <div id="metaHud" class="meta hidden">
+      <div class="best-line"><span data-i18n="bestLbl">REKOR</span><b id="best">0</b></div>
+    </div>
   </div>
-  <div id="topCtrls">
-    <span id="padBadge" class="hidden" title="Oyun Kolu Bağlı"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8.5h11a3.5 3.5 0 0 1 3.4 4.3l-.9 3.6a2.3 2.3 0 0 1-3.9 1l-1.9-1.9H9.8l-1.9 1.9a2.3 2.3 0 0 1-3.9-1l-.9-3.6a3.5 3.5 0 0 1 3.4-4.3Z"/><path d="M8.5 11v3M7 12.5h3" stroke-linecap="round"/><circle cx="15.5" cy="11.8" r="0.9" fill="currentColor" stroke="none"/><circle cx="17.3" cy="13.4" r="0.9" fill="currentColor" stroke="none"/></svg></span>
-    <button id="btnPause" class="icon-btn hidden" type="button" aria-label="Duraklat" title="Duraklat (P / Esc / Start)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
-    <button id="btnMute" class="icon-btn" type="button" aria-label="Ses Aç/Kapat" title="Ses Aç/Kapat (M / LB)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11,5 6,9 3,9 3,15 6,15 11,19" fill="currentColor" fill-opacity=".22"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.2 9.2 0 0 1 0 13"/></svg></button>
-    <button id="btnLang" class="icon-btn" type="button" aria-label="Dil Değiştir" title="TR / EN">TR</button>
+  <div id="topCenter">
+    <div id="topCtrls">
+      <span id="padBadge" class="hidden" title="Oyun Kolu Bağlı"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8.5h11a3.5 3.5 0 0 1 3.4 4.3l-.9 3.6a2.3 2.3 0 0 1-3.9 1l-1.9-1.9H9.8l-1.9 1.9a2.3 2.3 0 0 1-3.9-1l-.9-3.6a3.5 3.5 0 0 1 3.4-4.3Z"/><path d="M8.5 11v3M7 12.5h3" stroke-linecap="round"/><circle cx="15.5" cy="11.8" r="0.9" fill="currentColor" stroke="none"/><circle cx="17.3" cy="13.4" r="0.9" fill="currentColor" stroke="none"/></svg></span>
+      <button id="btnPause" class="icon-btn hidden" type="button" aria-label="Duraklat" title="Duraklat (P / Esc / Start)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <button id="btnMute" class="icon-btn" type="button" aria-label="Ses Aç/Kapat" title="Ses Aç/Kapat (M / LB)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11,5 6,9 3,9 3,15 6,15 11,19" fill="currentColor" fill-opacity=".22"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.2 9.2 0 0 1 0 13"/></svg></button>
+      <button id="btnLang" class="icon-btn" type="button" aria-label="Dil Değiştir" title="TR / EN">TR</button>
+    </div>
+    <div id="massDock" class="hidden">
+      <div id="massGauge" aria-label="Çekirdek Kütlesi ve Şarjı">
+        <div class="mg-head">
+          <span class="mg-lbl" data-i18n="massLbl">KÜTLE</span>
+          <b id="mass">1.0×</b>
+        </div>
+        <div class="mg-bar" aria-hidden="true">
+          <div id="massFill"></div>
+          <span class="mg-tick-ready"></span>
+        </div>
+      </div>
+      <span id="readyTag">PATLATMAYA HAZIR</span>
+    </div>
   </div>
   <div id="toast"></div>
   <div id="hint"><strong>DAİRESEL KAYDIR</strong> SAVUR&nbsp; · &nbsp;<strong>BIRAK</strong> PATLAT</div>
@@ -486,9 +478,6 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     </div>
     <div class="guide-pane" id="gPane1">
       <div class="guide-row"><div class="g-dot gd-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke-dasharray="4 2.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gPlanN">Gezegen Patlaması</div><div class="g-sub" data-i18n="gPlanS">Tüm küresel arenayı karşı kutba dek süpürür</div></div><span class="g-chip">12×</span></div>
-      <div class="guide-row"><div class="g-dot gd-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 20.5,9.2 17.2,19.5 6.8,19.5 3.5,9.2" fill="currentColor" fill-opacity=".22"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gNodeN">Altın Sektör</div><div class="g-sub" data-i18n="gNodeS">Parlayan beşgende patlat = 2× bonus</div></div><span class="g-chip">2×</span></div>
-      <div class="guide-row"><div class="g-dot gd-whip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4.5 18.5C8 17.5 11.5 14 14 9"/><path d="M12.5 5a7 7 0 0 1 7.2 7.5"/><path d="M10.5 7.8a4.2 4.2 0 0 1 4.5 4.6"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gWhipN">Sonik Kamçı</div><div class="g-sub" data-i18n="gWhipS">Keskin ters savuruşta şok dalgası</div></div><span class="g-chip">SNAP</span></div>
-      <div class="guide-row"><div class="g-dot gd-lasso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.2 12a7.2 7.2 0 1 1-2.1-5.1"/><polyline points="17.5,3.8 18.2,7.6 14.4,7.4"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gLassoN">Yörünge Kementi</div><div class="g-sub" data-i18n="gLassoS">Kesintisiz tam tur düşmanları çeker</div></div><span class="g-chip">360°</span></div>
       <div class="guide-row"><div class="g-dot gd-pylon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 19,7 19,17 12,21 5,17 5,7" fill="currentColor" fill-opacity=".20"/><polygon points="12,7.5 15.5,9.5 15.5,14.5 12,16.5 8.5,14.5 8.5,9.5"/><line x1="12" y1="3" x2="12" y2="7.5"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gPylonN">Kinetik Pilon</div><div class="g-sub" data-i18n="gPylonS">Mermiye siper olur — gülleyi sapan gibi sektir</div></div><span class="g-chip">BOUNCE</span></div>
     </div>
     <div class="guide-pane" id="gPane2">
@@ -542,6 +531,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
         <div id="goBestRef">REKOR 0</div>
       </div>
     </div>
+    <div id="goHook" class="go-hook hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><span id="goHookTxt"></span></div>
     <div class="orb-rule"></div>
     <div class="tel-grid">
       <div class="tel-cell">
@@ -659,13 +649,13 @@ function resize(){
   updateSphereMetrics();
 }
 
-let player,core,enemies,mines,bullets,pickups,burnZones,decals,lightningArcs,sonicArcs,planetaryWaves,particles,texts,trail,playerTrail,shockwaves,joy,camLead,worldBasis;
+let player,core,enemies,mines,bullets,pickups,burnZones,decals,lightningArcs,planetaryWaves,particles,texts,trail,playerTrail,shockwaves,joy,camLead,worldBasis;
 let score,best,isNewBest,gameOver,started,paused,guideOpen,careerOpen,holding,pointer,spawnT,mineT,pickupT,bossNextT,revivedThisRun,preReviveCareer;
 let shake,slow,hitstop,blastFreeze,flash,chromaFlash,hurtFlash,camZoom,elapsed,idleT,tension,wasReady,wasCritical,toastTimer,gameOverUnlockAt;
 let combo,comboTimer,overdrive,runStats;
-let shieldTimer,electricTimer,blazeTimer,satTimer,chainZapCd,burnDropT,satAngle,sparkDropT,pulseClock;
-// 5 İmza Mekanik durumları: Altın Sektör, Sonik Kamçı, 360° Kement, Bağlı İkiz sayacı
-let activeNode,whipCrackCd,whipHotTimer,orbitAccum,prevCoreAng,lassoCd,nextPairId,towerPulses,lastBossKind;
+let shieldTimer,electricTimer,blazeTimer,satTimer,chainZapCd,burnDropT,satAngle,sparkDropT,pulseClock,cueCd;
+// Sabit yapılar, bağlı ikiz sayacı & boss döngüsü
+let nextPairId,towerPulses,lastBossKind;
 // 2. Aşama: Boss / Aşama Bazlı Atmosfer Evrimi durumları
 let atmosTier=0,odBlend=0,bossPresence=0,atmosShiftPulse=0;
 // Oyun Kolu (Gamepad API) durumu
@@ -703,9 +693,6 @@ const I18N={
     gSuperN:'Süpernova',gSuperS:'Sürekli alev çekirdek & +%40 patlama',
     gSatN:'İkiz Uydu',gSatS:'Yörüngede döner ve mermileri keser',
     gPlanN:'Gezegen Patlaması',gPlanS:'Tüm küresel arenayı karşı kutba dek süpürür',
-    gNodeN:'Altın Sektör',gNodeS:'Parlayan beşgende patlat = 2× bonus',
-    gWhipN:'Sonik Kamçı',gWhipS:'Keskin ters savuruşta şok dalgası',
-    gLassoN:'Yörünge Kementi',gLassoS:'Kesintisiz tam tur düşmanları çeker',
     gPylonN:'Kinetik Pilon',gPylonS:'Mermiye siper olur — gülleyi sapan gibi sektir',
     gArmorN:'Zırhlı',gArmorS:'Soğuk vuruşu sektirir — alevle veya patlatarak kır',
     gAncN:'Ağırlık Kenesi',gAncS:'Çekirdeğe yapışır — kamçıyla silkele',
@@ -742,11 +729,11 @@ const I18N={
     phaseWord:'FAZ',
     phaseNames:['DERİN PELAJİK','ABİSAL ZÜMRÜT','İNDİGO TUTULMA','OBZİDYEN ÇELİK','KRİYO AURORA'],
     overdriveToast:'OVERDRIVE! ÇEKİRDEK AŞIRI YÜKLÜ',
-    nodeWake:'ALTIN SEKTÖR UYANDI · 2× PATLAT!',nodeCapture:'ALTIN SEKTÖR · 2× MEGA PATLAMA!',nodePad:'2× PATLAT',
     planetToast:'GEZEGEN ŞOK DALGASI · TÜM KÜRE TEMİZLENDİ!',
     needMore:'EN AZ 3 DÜŞMAN EZ',
-    tetherCut:'BAĞ KESİLDİ! +75',flung:'SİLKELEDİN!',sonicWhip:'SONİK KAMÇI!',lasso:'360° KEMENT!',
-    leeched:'KENE YAPIŞTI · SİLKELE!',clean:'TEMİZ!',armor:'ZIRH',
+    tetherCut:'BAĞ KESİLDİ! +75',flung:'SİLKELEDİN!',
+    leeched:'SİLKELE!',clean:'TEMİZ!',armor:'ZIRH',
+    cueHitHot:'HIZLAN!',cueHitBehind:'ARKADAN!',cueHitGap:'YAN BOŞLUK!',cueBurnClean:'ALEVLE KIR!',
     blocked:'KALKAN!',flank:'ARKADAN!',hoseCut:'HORTUM KESİLDİ!',reclaimed:'İADE',
     shieldAbsorb:'KALKAN EMİLDİ!',hpLost:'-1 CAN',deflect:'SAVUŞTUR!'
   },
@@ -779,9 +766,6 @@ const I18N={
     gSuperN:'Supernova',gSuperS:'Permanent hot core & +40% blast',
     gSatN:'Twin Orbs',gSatS:'Orbiting satellites slice plasma',
     gPlanN:'Planetary Blast',gPlanS:'Sweeps the entire spherical arena clean',
-    gNodeN:'Golden Sector',gNodeS:'Detonate on active pentagon for 2×',
-    gWhipN:'Sonic Whip',gWhipS:'Sharp reverse snap triggers shock',
-    gLassoN:'Orbital Lasso',gLassoS:'Full 360° orbit pulls enemies in',
     gPylonN:'Kinetic Pylon',gPylonS:'Blocks plasma — ricochets your core with boost',
     gArmorN:'Armored',gArmorS:'Deflects cold hits — shatter hot or blast',
     gAncN:'Anchor Leech',gAncS:'Latches to core — whip to fling off',
@@ -818,11 +802,11 @@ const I18N={
     phaseWord:'PHASE',
     phaseNames:['DEEP PELAGIC','ABYSSAL VERDANT','INDIGO ECLIPSE','OBSIDIAN CORE','CRYO AURORA'],
     overdriveToast:'OVERDRIVE! CORE SUPERCHARGED',
-    nodeWake:'GOLDEN SECTOR ACTIVE · 2× BLAST!',nodeCapture:'GOLDEN SECTOR · 2× MEGA BLAST!',nodePad:'2× BLAST',
     planetToast:'PLANETARY SHOCKWAVE · GLOBE CLEARED!',
     needMore:'CRUSH AT LEAST 3 ENEMIES',
-    tetherCut:'TETHER CUT! +75',flung:'FLUNG OFF!',sonicWhip:'SONIC WHIP!',lasso:'360° LASSO!',
-    leeched:'LEECHED · WHIP OFF!',clean:'CLEAN!',armor:'ARMOR',
+    tetherCut:'TETHER CUT! +75',flung:'FLUNG OFF!',
+    leeched:'WHIP OFF!',clean:'CLEAN!',armor:'ARMOR',
+    cueHitHot:'HIT HOT!',cueHitBehind:'HIT BEHIND!',cueHitGap:'HIT GAP!',cueBurnClean:'HIT HOT!',
     blocked:'BLOCKED!',flank:'FLANK!',hoseCut:'BEAM CUT!',reclaimed:'RECLAIMED',
     shieldAbsorb:'SHIELD ABSORBED!',hpLost:'-1 HP',deflect:'DEFLECT!'
   }
@@ -933,7 +917,7 @@ const THEME={
   },
   shadowColor:'rgba(1,9,16,',
   decalDark:'rgba(1,10,18,',
-  radarBg:'rgba(3,16,26,0.78)',
+  radarBg:'rgba(3,16,26,0.44)',
   radarBorder:'rgba(135,235,255,0.30)',
   radarMid:'rgba(135,235,255,0.14)',
   radarInner:'rgba(135,245,230,0.36)',
@@ -1056,7 +1040,7 @@ function getPhaseScale(){
     bossHp:t>=3?5:t>=1?4:3,
     bossFireScale:Math.max(0.76,1-t*0.06),
     bossBulletSpd:185+Math.min(45,t*10),
-    bossInterval:Math.max(42,54-t*3),
+    bossInterval:Math.max(36,46-t*2.5),
     dashWindup:Math.max(0.48,0.68-t*0.045),
     dashSpeed:410+Math.min(90,t*20),
     spitterCd:Math.max(2.15,3.1-t*0.22),
@@ -1203,6 +1187,7 @@ function applyLanguage(){
   syncAtmosChrome();
   if(core){updateMassUI(true);updateComboUI();updateBuffUI();}
   if(typeof updateTitleBestUI==='function')updateTitleBestUI();
+  if(typeof updateGoHookUI==='function'&&gameOver)updateGoHookUI();
   if(typeof renderCareerUI==='function')renderCareerUI();
   if(typeof syncMonetizationUI==='function')syncMonetizationUI();
 }
@@ -1497,7 +1482,6 @@ function rollWorld(dx,dy,basisOnly=false){
   for(const bz of burnZones){rollVec(bz.u,mx,my,c,s);}
   for(const dc of decals){rollVec(dc.u,mx,my,c,s);}
   for(const la of lightningArcs){rollVec(la.fromU,mx,my,c,s);rollVec(la.toU,mx,my,c,s);}
-  for(const sa of sonicArcs){rollVec(sa.u,mx,my,c,s);}
   for(const pw of planetaryWaves){rollVec(pw.u,mx,my,c,s);}
   for(const p of particles){rollVec(p.u,mx,my,c,s);rollVec(p.v,mx,my,c,s);}
   for(const tr of trail){rollVec(tr.u,mx,my,c,s);}
@@ -2295,7 +2279,7 @@ const AD_CONFIG={
     interstitial:'ca-app-pub-3940256099942544/1033173712',
     rewarded:'ca-app-pub-3940256099942544/5224354917'
   },
-  graceRuns:2,
+  graceRuns:4,
   minRunsBetween:3,
   minGapMs:150000
 };
@@ -2829,7 +2813,6 @@ function updateBuffUI(){
   if(bar._last!==html){bar._last=html;bar.innerHTML=html;}
 }
 
-const MASS_RING_C=182.2124;
 function updateMassUI(silent=false){
   $('mass').textContent=core.mass.toFixed(1)+'×';
   const ready=core.mass>=4;
@@ -2839,14 +2822,14 @@ function updateMassUI(silent=false){
     gauge.classList.toggle('ready',ready&&!critical);
     gauge.classList.toggle('critical',critical);
   }
-  const arc=$('massArc');
-  if(arc){
+  const fill=$('massFill');
+  if(fill){
     const frac=critical
       ?1
       :ready
         ?0.42+((core.mass-4)/8)*0.58
         :clamp(0.08+((core.mass-1)/3)*0.34,0.06,0.42);
-    arc.style.strokeDashoffset=(MASS_RING_C*(1-frac)).toFixed(2);
+    fill.style.width=(frac*100).toFixed(1)+'%';
   }
   const tag=$('readyTag');
   tag.style.opacity=ready?'1':'0';
@@ -3005,18 +2988,17 @@ function reset(){
   updateSphereMetrics();
   score=0;isNewBest=false;elapsed=0;idleT=0;tension=0;wasReady=false;wasCritical=false;toastTimer=0;
   combo=0;comboTimer=0;overdrive=false;
-  runStats={kills:0,maxCombo:0,maxMult:1,bestBlast:0,bosses:0};
+  runStats={kills:0,maxCombo:0,maxMult:1,bestBlast:0,bosses:0,peakMass:1,prevBest:best};
   shieldTimer=0;electricTimer=0;blazeTimer=0;satTimer=0;
-  chainZapCd=0;burnDropT=0;satAngle=0;sparkDropT=0;pulseClock=0;
-  activeNode={idx:-1,timer:0,cooldown:12};
-  whipCrackCd=0;whipHotTimer=0;orbitAccum=0;prevCoreAng=0;lassoCd=0;nextPairId=1;lastBossKind=null;
+  chainZapCd=0;burnDropT=0;satAngle=0;sparkDropT=0;pulseClock=0;cueCd=0;
+  nextPairId=1;lastBossKind=null;
   towerPulses=[];
   for(const tw of SPHERE_TOWERS){tw.flash=0;tw.bounceCd=0;tw.pulseCd=4.2+tw.idx*0.9;tw.charge=0;tw.disabledT=0;}
   atmosTier=0;odBlend=0;bossPresence=0;atmosShiftPulse=0;
   snapAtmosphere(0);
   gameOver=false;started=false;paused=false;guideOpen=false;careerOpen=false;holding=false;pointer=null;gameOverUnlockAt=0;
   revivedThisRun=false;preReviveCareer=null;
-  spawnT=1.6;mineT=11.0;pickupT=9.5;bossNextT=50.0;
+  spawnT=0.85;mineT=8.5;pickupT=6.2;bossNextT=32.0;
   shake=0;slow=0;hitstop=0;blastFreeze=null;flash=0;chromaFlash=0;hurtFlash=0;camZoom=1;
   joy={active:false,ox:0,oy:0,cx:0,cy:0,dx:0,dy:0};
   worldBasis={x:{x:1,y:0,z:0},y:{x:0,y:1,z:0},z:{x:0,y:0,z:1}};
@@ -3024,14 +3006,16 @@ function reset(){
   core={rx:125,ry:0,vx:0,vy:0,u:expMap(125,0),r:13,mass:1,angle:0,hot:0};
   camLead={x:0,y:0};
   for(const cell of GOLDBERG_CELLS){cell.heat=0;cell.heatType=0;}
-  enemies=[];mines=[];bullets=[];pickups=[];burnZones=[];decals=[];lightningArcs=[];sonicArcs=[];planetaryWaves=[];particles=[];texts=[];trail=[];playerTrail=[];shockwaves=[];
-  for(let i=0;i<3;i++)spawnEnemy(true);
+  enemies=[];mines=[];bullets=[];pickups=[];burnZones=[];decals=[];lightningArcs=[];planetaryWaves=[];particles=[];texts=[];trail=[];playerTrail=[];shockwaves=[];
+  for(let i=0;i<4;i++)spawnEnemy(true);
   $('score').textContent='0';
   $('toast').classList.remove('show');
   $('titleOverlay').classList.remove('hide');
   $('hint').style.opacity='0';
   $('btnPause').classList.add('hidden');
   $('btnPause').innerHTML=SVG_UI.pause;
+  if($('massDock'))$('massDock').classList.add('hidden');
+  if($('metaHud'))$('metaHud').classList.add('hidden');
   $('pauseOverlay').classList.remove('open');
   $('guideOverlay').classList.remove('open');
   $('careerOverlay').classList.remove('open');
@@ -3055,35 +3039,13 @@ function beginRun(){
   $('titleOverlay').classList.add('hide');
   $('hint').style.opacity='1';
   $('btnPause').classList.remove('hidden');
+  if($('massDock'))$('massDock').classList.remove('hidden');
+  if($('metaHud'))$('metaHud').classList.remove('hidden');
   syncAtmosChrome();
 }
 
 function countType(type){
   let c=0;for(const e of enemies)if(e.type===type)c++;return c;
-}
-
-function getActiveNodeCamU(){
-  if(activeNode.idx<0)return null;
-  const lm=LANDMARKS[activeNode.idx];
-  return worldToCam(lm.u.x,lm.u.y,lm.u.z);
-}
-
-function activateGoldenNode(){
-  // Oyuncudan biraz uzaktaki (tercihen ufuk ötesi / arka yüz) kulesiz bir sektörü seçerek gezegen turunu teşvik et
-  const cands=[];
-  const fallback=[];
-  const minDist=340/VIEW_SCALE;
-  for(let i=0;i<LANDMARKS.length;i++){
-    if(TOWER_LM_SET.has(i))continue;
-    fallback.push(i);
-    const cu=worldToCam(LANDMARKS[i].u.x,LANDMARKS[i].u.y,LANDMARKS[i].u.z);
-    const d=geoDist(PLAYER_U,cu);
-    if(d>minDist)cands.push(i);
-  }
-  const pool=cands.length?cands:fallback;
-  activeNode.idx=pool[Math.floor(Math.random()*pool.length)];
-  activeNode.timer=28;
-  showToast(LANDMARKS[activeNode.idx].label+' '+T('nodeWake'),TH().txt.bonusNode);
 }
 
 function spawnTetherPair(centerU=null){
@@ -3121,25 +3083,25 @@ function spawnEnemy(initial=false,forcedType=null,forcedBossKind=null){
   const ph=getPhaseScale();
   if(!initial&&!forcedType){
     const r=Math.random();
-    const canPhalanx=(atmosTier>=2||elapsed>=115)&&countType('phalanx')<ph.phalanxMax;
-    const canVortex=(atmosTier>=1||elapsed>=70)&&countType('vortex')<ph.vortexMax;
-    const canSiphon=(atmosTier>=1||elapsed>=62)&&countType('siphon')<ph.siphonMax;
-    const canSpitter=(elapsed>=48||atmosTier>=1)&&countType('spitter')<(2+ph.eliteBonus);
-    const canSplitter=(elapsed>=35||atmosTier>=1)&&countType('splitter')<(2+ph.eliteBonus);
-    const canTether=(elapsed>=30||atmosTier>=1)&&countType('tether')<(ph.tetherMaxPairs*2);
-    const canDasher=(elapsed>=22||atmosTier>=1)&&countType('dasher')<(2+ph.eliteBonus);
-    const canAnchor=(elapsed>=18||atmosTier>=1)&&countType('anchor')<(2+ph.eliteBonus);
-    const canArmor=(elapsed>=14||atmosTier>=1)&&countType('armor')<(4+ph.eliteBonus);
+    const canPhalanx=(atmosTier>=2||elapsed>=78)&&countType('phalanx')<ph.phalanxMax;
+    const canVortex=(atmosTier>=1||elapsed>=48)&&countType('vortex')<ph.vortexMax;
+    const canSiphon=(atmosTier>=1||elapsed>=42)&&countType('siphon')<ph.siphonMax;
+    const canSpitter=(elapsed>=23||atmosTier>=1)&&countType('spitter')<(2+ph.eliteBonus);
+    const canSplitter=(elapsed>=19||atmosTier>=1)&&countType('splitter')<(2+ph.eliteBonus);
+    const canTether=(elapsed>=15||atmosTier>=1)&&countType('tether')<(ph.tetherMaxPairs*2);
+    const canDasher=(elapsed>=11||atmosTier>=1)&&countType('dasher')<(2+ph.eliteBonus);
+    const canAnchor=(elapsed>=8.5||atmosTier>=1)&&countType('anchor')<(2+ph.eliteBonus);
+    const canArmor=(elapsed>=5.5||atmosTier>=1)&&countType('armor')<(4+ph.eliteBonus);
     const pool=[];
     if(canPhalanx)pool.push(['phalanx',0.085]);
     if(canVortex)pool.push(['vortex',0.085]);
     if(canSiphon)pool.push(['siphon',0.085]);
-    if(canTether)pool.push(['tether',0.095]);
-    if(canSpitter)pool.push(['spitter',0.095]);
-    if(canSplitter)pool.push(['splitter',0.095]);
-    if(canDasher)pool.push(['dasher',0.105]);
-    if(canAnchor)pool.push(['anchor',0.105]);
-    if(canArmor)pool.push(['armor',0.115]);
+    if(canTether)pool.push(['tether',0.10]);
+    if(canSpitter)pool.push(['spitter',0.10]);
+    if(canSplitter)pool.push(['splitter',0.10]);
+    if(canDasher)pool.push(['dasher',0.115]);
+    if(canAnchor)pool.push(['anchor',0.115]);
+    if(canArmor)pool.push(['armor',0.13]);
     let acc=0;
     for(let i=0;i<pool.length;i++){
       acc+=pool[i][1];
@@ -3384,78 +3346,6 @@ function flingLatchedAnchors(){
   return flungCount;
 }
 
-function triggerWhipCrack(){
-  const th=TH();
-  whipCrackCd=1.6;
-  whipHotTimer=0.65;
-  audio.whipCrack();
-  haptic(18);
-  shake=Math.max(shake,8);
-  camZoom=Math.max(camZoom,1.022);
-  const spd=Math.hypot(core.vx,core.vy)||1;
-  const dirX=core.vx/spd,dirY=core.vy/spd;
-  const ang=Math.atan2(dirY,dirX);
-  sonicArcs.push({u:{...core.u},ang,life:.24,max:.24});
-  exciteCellsAt(core.u,95,0.88,2);
-  burst(core.u,th.sonicOuter,16,220,{x:dirX*260,y:dirY*260},true);
-  floatText(core.u,T('sonicWhip'),th.txt.whip,13,16);
-
-  flingLatchedAnchors();
-
-  for(let i=bullets.length-1;i>=0;i--){
-    if(geoDist(bullets[i].u,core.u)<115){
-      burst(bullets[i].u,th.sonicOuter,8,140);
-      bullets.splice(i,1);
-      score+=Math.round(5*getComboMult()*getPhaseScale().scoreMult);saveBest();$('score').textContent=score;
-    }
-  }
-
-  for(const e of [...enemies]){
-    if(e.type==='anchor'&&e.flung)continue;
-    const d=geoDist(e.u,core.u);
-    if(d<92+e.r){
-      const toE=tangentDirToward(core.u,e.u);
-      if(toE.x*dirX+toE.y*dirY>0.15||d<core.r+e.r+22){
-        if(e.type==='boss'){
-          damageBoss(e,1,{hot:true});
-        } else {
-          killEnemy(e,{hot:true,whipCrack:true});
-        }
-      }
-    }
-  }
-  for(const tw of SPHERE_TOWERS){
-    if(tw.kind==='spire'&&tw.disabledT<=0&&atmosTier>=1){
-      const tcu=worldToCam(tw.u.x,tw.u.y,tw.u.z);
-      if(geoDist(tcu,core.u)<95+tw.r)disableSpire(tw,tcu);
-    }
-  }
-}
-
-function triggerOrbitalLasso(){
-  const th=TH();
-  lassoCd=3.2;
-  orbitAccum=0;
-  const maxLen=getMaxChainLength();
-  audio.lasso();
-  haptic(12);
-  addShockwave(PLAYER_U,maxLen*1.12,34,th.lasso,.36,3.2);
-  floatText(PLAYER_U,T('lasso'),th.txt.lasso,13,22);
-
-  let pulled=0;
-  for(const e of enemies){
-    if(e.type==='boss'||(e.type==='anchor'&&e.latched))continue;
-    const d=geoDist(PLAYER_U,e.u);
-    if(d<maxLen*1.48&&d>45){
-      const toCore=tangentDirToward(e.u,core.u);
-      const pull=(e.type==='armor'||e.type==='vortex'||e.type==='phalanx')?105:195;
-      e.v.x+=toCore.x*pull;e.v.y+=toCore.y*pull;e.v.z+=toCore.z*pull;
-      pulled++;
-    }
-  }
-  if(pulled>0)burst(core.u,th.lasso,12,140);
-}
-
 function killEnemy(e,opts={}){
   const i=enemies.indexOf(e);if(i<0)return;
   enemies.splice(i,1);
@@ -3474,6 +3364,7 @@ function killEnemy(e,opts={}){
   const cleanSplit=t==='splitter'&&(opts.hot||opts.explosion||opts.electric);
   if(t==='splitter'&&!cleanSplit){
     spawnSplitMinis(e.u);
+    showCombatCue(e.u,T('cueBurnClean'),TH().txt.splitter);
   }
 
   runStats.kills++;
@@ -3492,6 +3383,7 @@ function killEnemy(e,opts={}){
 
   if(!opts.explosion){
     core.mass=Math.min(70,core.mass+gain);
+    if(core.mass>runStats.peakMass)runStats.peakMass=core.mass;
     core.r=Math.min(36,13+Math.sqrt(core.mass)*3.0);
   }
   score+=pts;
@@ -3645,6 +3537,63 @@ function takeDamage(srcU){
   player.vy=(-srcU.y/awayLen)*180;
 }
 
+function showCombatCue(u,text,color){
+  if(cueCd>0)return;
+  cueCd=0.55;
+  floatText(u,text,color,13,22);
+}
+
+function buildRunSummaryHook(){
+  const tr=lang==='tr';
+  const prevBest=runStats.prevBest||0;
+  if(isNewBest&&prevBest>0&&score>prevBest){
+    const diff=score-prevBest;
+    return {text:tr?`Rekorunu +${diff} puan ileri taşıdın!`:`New best by +${diff} pts!`,record:true};
+  }
+  if(!isNewBest&&best>0&&score>0&&best>score&&(best-score<=650||score>=best*0.72)){
+    const gap=best-score;
+    return {text:tr?`Rekora yalnızca ${gap} puan kalmıştı`:`Only ${gap} pts from your best`,record:false};
+  }
+  const activeBoss=enemies.find(e=>e.type==='boss');
+  if(activeBoss){
+    const bName=T('bossName_'+(activeBoss.bossKind||'warden'));
+    return {text:tr?`${bName} yalnızca ${activeBoss.hp} darbe uzaktaydı`:`${bName} had only ${activeBoss.hp} HP left`,record:false};
+  }
+  const peak=runStats.peakMass||1;
+  if(peak>=9&&peak<12&&(bossNextT-elapsed>10)){
+    const need=Math.max(1,Math.ceil(12-peak));
+    return {text:tr?`12× Gezegen Patlaması'na ${need} kütle kalmıştı`:`${need} mass short of 12× Planetary Blast`,record:false};
+  }
+  if((runStats.bosses||0)===0&&elapsed<bossNextT){
+    const sec=Math.max(1,Math.ceil(bossNextT-elapsed));
+    return {text:tr?`İlk Boss'a yalnızca ${sec} sn kalmıştı`:`First Boss was only ${sec}s away`,record:false};
+  }
+  if(peak>=6&&peak<12){
+    const need=Math.max(1,Math.ceil(12-peak));
+    return {text:tr?`12× Gezegen Patlaması'na ${need} kütle kalmıştı`:`${need} mass short of 12× Planetary Blast`,record:false};
+  }
+  if(elapsed<bossNextT){
+    const sec=Math.max(1,Math.ceil(bossNextT-elapsed));
+    const nextPh=romanTier(atmosTier+2);
+    return {text:tr?`Faz ${nextPh} Boss'una ${sec} sn kalmıştı`:`Phase ${nextPh} Boss was ${sec}s away`,record:false};
+  }
+  if(peak<4){
+    const need4=Math.max(1,Math.ceil(4-peak));
+    return {text:tr?`İlk patlamaya ${need4} kütle kalmıştı — bırakınca patlat!`:`${need4} mass to first blast — release to detonate!`,record:false};
+  }
+  return null;
+}
+
+function updateGoHookUI(){
+  const box=$('goHook'),txt=$('goHookTxt');
+  if(!box||!txt)return;
+  const h=buildRunSummaryHook();
+  if(!h){box.classList.add('hidden');return;}
+  txt.textContent=h.text;
+  box.classList.toggle('record',!!h.record);
+  box.classList.remove('hidden');
+}
+
 function die(){
   if(gameOver)return;
   const th=TH();
@@ -3695,6 +3644,7 @@ function die(){
     const ratio=rec?1:best>0?clamp(score/best,0.08,0.98):score>0?1:0.06;
     arc.style.strokeDashoffset=(389.56*(1-ratio)).toFixed(2);
   }
+  updateGoHookUI();
   syncMonetizationUI();
   $('gameOverOverlay').classList.add('open');
   $('gameOverOverlay').setAttribute('aria-hidden','false');
@@ -3769,19 +3719,8 @@ function explode(){
   const superBlast=blazeTimer>0;
   const planetary=core.mass>=12;
 
-  let nodeHit=false;
-  const nodeU=getActiveNodeCamU();
-  if(nodeU&&geoDist(core.u,nodeU)<88+core.r){
-    nodeHit=true;
-    const lbl=LANDMARKS[activeNode.idx].label;
-    activeNode.idx=-1;
-    activeNode.timer=0;
-    activeNode.cooldown=9.5;
-    spawnPickup(nodeU);
-    addShockwave(nodeU,18,220,th.nodeBright,.55,5);
-    audio.nodeCapture();
-    showToast(lbl+' '+T('nodeCapture'),th.txt.bonusNode);
-  }
+  // Bırak-patlat sonrası 0.35 sn kısa oyuncu koruması (savunmasız yakalanmayı önler)
+  player.invuln=Math.max(player.invuln,0.35);
 
   const detStop=planetary?.058:superBlast?.050:.044;
   hitstop=Math.max(hitstop,detStop);
@@ -3795,7 +3734,7 @@ function explode(){
     planetaryWaves.push({
       u:{...core.u},r:core.r,prevR:0,maxR:Math.PI*SPHERE_R,
       speed:(Math.PI*SPHERE_R)/1.05,
-      mult:getComboMult()*(nodeHit?2:1)*getPhaseScale().scoreMult,
+      mult:getComboMult()*getPhaseScale().scoreMult,
       blastScoreTotal:0,
       hitBosses:new Set()
     });
@@ -3818,7 +3757,7 @@ function explode(){
   for(const e of [...enemies]){
     if(geoDist(e.u,core.u)<radius+e.r){
       if(e.type==='boss'){
-        const bossDmg=(core.mass>=16?3:core.mass>=8?2:1)+(superBlast?1:0)+(nodeHit?1:0);
+        const bossDmg=(core.mass>=16?3:core.mass>=8?2:1)+(superBlast?1:0);
         const before=enemies.length;
         damageBoss(e,bossDmg,{explosion:true,hot:true});
         if(enemies.length<before)killed++;
@@ -3856,25 +3795,43 @@ function explode(){
     }
   }
 
+  // Oyuncu etrafındaki çok yakın tehditlere ufak koruyucu geri itme + dibindeki mermileri temizle
+  for(const e of enemies){
+    if(e.type==='anchor'&&e.latched)continue;
+    const dp=geoDist(PLAYER_U,e.u);
+    if(dp>0.5&&dp<96){
+      const away=tangentDirToward(PLAYER_U,e.u);
+      const push=(1-dp/96)*185+105;
+      e.v.x+=away.x*push;e.v.y+=away.y*push;e.v.z+=away.z*push;
+    }
+  }
+  for(let bi=bullets.length-1;bi>=0;bi--){
+    if(geoDist(PLAYER_U,bullets[bi].u)<78){
+      burst(bullets[bi].u,th.shield,5,100);
+      bullets.splice(bi,1);
+    }
+  }
+
   if(killed>0){
     combo+=killed;
     if(combo>runStats.maxCombo)runStats.maxCombo=combo;
     comboTimer=COMBO_DURATION;
     overdrive=combo>=8;
+  } else if(planetary&&combo>0){
+    comboTimer=Math.max(comboTimer,COMBO_DURATION);
   }
   const mult=getComboMult();
   if(mult>runStats.maxMult)runStats.maxMult=mult;
-  const nodeMult=nodeHit?2:1;
   const phaseMult=getPhaseScale().scoreMult;
-  const bonus=Math.round((core.mass*core.mass*10+killed*35+siphonBonus)*mult*nodeMult*phaseMult);
+  const bonus=Math.round((core.mass*core.mass*10+killed*35+siphonBonus)*mult*phaseMult);
   if(planetary&&planetaryWaves.length>0){
     planetaryWaves[planetaryWaves.length-1].blastScoreTotal=bonus;
   }
   if(bonus>runStats.bestBlast)runStats.bestBlast=bonus;
   score+=bonus;
   saveBest();
-  const multTag=(mult*nodeMult)>1?` ×${mult*nodeMult}`:'';
-  floatText(core.u,`+${bonus}${killed?' ('+killed+')':''}${multTag}`,planetary?th.txt.bonusPlanet:nodeHit?th.txt.bonusNode:th.txt.bonus,planetary?24:22,radius*.22);
+  const multTag=mult>1?` ×${mult}`:'';
+  floatText(core.u,`+${bonus}${killed?' ('+killed+')':''}${multTag}`,planetary?th.txt.bonusPlanet:th.txt.bonus,planetary?24:22,radius*.22);
   $('score').textContent=score;
 
   core.mass=1;core.r=13;core.vx*=.25;core.vy*=.25;
@@ -3888,9 +3845,18 @@ function getLocalPos(e){
   return{x:(e.clientX-r.left)*inv,y:(e.clientY-r.top)*inv};
 }
 
+function clampJoyOrigin(x,y){
+  const m=JOY_RADIUS+8;
+  return{
+    x:clamp(x,m,Math.max(m,W-m)),
+    y:clamp(y,m+24,Math.max(m+24,H-m))
+  };
+}
+
 function startJoystick(pos){
+  const o=clampJoyOrigin(pos.x,pos.y);
   joy.active=true;
-  joy.ox=pos.x;joy.oy=pos.y;
+  joy.ox=o.x;joy.oy=o.y;
   joy.cx=pos.x;joy.cy=pos.y;
   joy.dx=0;joy.dy=0;
 }
@@ -3899,12 +3865,14 @@ function updateJoystick(pos){
   joy.cx=pos.x;joy.cy=pos.y;
   let vx=joy.cx-joy.ox,vy=joy.cy-joy.oy;
   let d=Math.hypot(vx,vy);
-  if(d>JOY_RADIUS){
-    const pull=d-JOY_RADIUS;
-    joy.ox+=(vx/d)*pull;
-    joy.oy+=(vy/d)*pull;
+  // Dinamik takip: tam hızda küçük dairelerde sabit kalır, uzun kaydırmada güvenli kenar içi takip eder
+  const leash=JOY_RADIUS*1.35;
+  if(d>leash){
+    const pull=d-leash;
+    const o=clampJoyOrigin(joy.ox+(vx/d)*pull,joy.oy+(vy/d)*pull);
+    joy.ox=o.x;joy.oy=o.y;
     vx=joy.cx-joy.ox;vy=joy.cy-joy.oy;
-    d=JOY_RADIUS;
+    d=Math.hypot(vx,vy);
   }
   if(d<3){joy.dx=0;joy.dy=0}
   else {
@@ -3939,10 +3907,17 @@ function pointerUp(e){
   if(!gameOver&&!paused)explode();
 }
 
+function pointerCancel(e){
+  if(!holding||e.pointerId!==pointer)return;
+  // OS kenar hareketi / avuç iptalinde 10× yükü yanlışlıkla patlatma!
+  holding=false;pointer=null;
+  joy.active=false;joy.dx=0;joy.dy=0;
+}
+
 canvas.addEventListener('pointerdown',pointerDown);
 canvas.addEventListener('pointermove',pointerMove);
 canvas.addEventListener('pointerup',pointerUp);
-canvas.addEventListener('pointercancel',pointerUp);
+canvas.addEventListener('pointercancel',pointerCancel);
 
 // UI Butonları
 $('btnMute').addEventListener('pointerdown',e=>e.stopPropagation());
@@ -4086,22 +4061,16 @@ function update(dt){
   if(blazeTimer>0)blazeTimer=Math.max(0,blazeTimer-dt);
   if(satTimer>0)satTimer=Math.max(0,satTimer-dt);
   if(chainZapCd>0)chainZapCd=Math.max(0,chainZapCd-dt);
-  if(whipCrackCd>0)whipCrackCd=Math.max(0,whipCrackCd-dt);
-  if(whipHotTimer>0)whipHotTimer=Math.max(0,whipHotTimer-dt);
-  if(lassoCd>0)lassoCd=Math.max(0,lassoCd-dt);
-
-  // Aktif Altın Sektör döngüsü
-  if(activeNode.idx>=0){
-    activeNode.timer-=dt;
-    if(activeNode.timer<=0){activeNode.idx=-1;activeNode.cooldown=7.5;}
-  } else {
-    activeNode.cooldown-=dt;
-    if(activeNode.cooldown<=0)activateGoldenNode();
-  }
+  if(cueCd>0)cueCd=Math.max(0,cueCd-dt);
 
   if(comboTimer>0){
-    comboTimer=Math.max(0,comboTimer-dt);
-    if(comboTimer<=0){combo=0;overdrive=false;}
+    // 12× Gezegen Patlaması süpürürken kombo sayacı donar/taze kalır — en büyük ödül komboyu sıfırlamaz!
+    if(planetaryWaves.length>0){
+      comboTimer=Math.max(comboTimer,COMBO_DURATION*0.9);
+    } else {
+      comboTimer=Math.max(0,comboTimer-dt);
+      if(comboTimer<=0){combo=0;overdrive=false;}
+    }
     updateComboUI();
   }
   updateBuffUI();
@@ -4237,7 +4206,7 @@ function update(dt){
   const cs=Math.hypot(core.vx,core.vy);
   const heatBase=overdrive?200:290;
   const speedHot=clamp((cs-heatBase)/230,0,1);
-  core.hot=(blazeTimer>0||whipHotTimer>0)?1:speedHot;
+  core.hot=blazeTimer>0?1:speedHot;
   core.angle+=(cs*0.025+1.2)*dt;
   audio.updateWhoosh(core.hot,true);
   audio.updateAmbience(dt,'play',{
@@ -4261,27 +4230,9 @@ function update(dt){
   player.angVel=clamp(player.angVel,-15,15);
   player.facing+=player.angVel*dt;
 
-  // 4) Sonik Kamçı Patlaması (keskin ters yön kırbacı) & Ağırlık Kenesi silkeleme
-  if(tautThisFrame&&peakSnap>1200&&cs>285&&whipCrackCd<=0){
-    triggerWhipCrack();
-  } else if(latchedAnchors>0&&(peakSnap>950||core.hot>0.72)){
+  // 4) Ağırlık Kenesi silkeleme (keskin ters savuruş veya sıcak çekirdekle fırlat!)
+  if(latchedAnchors>0&&(peakSnap>950||core.hot>0.72)){
     flingLatchedAnchors();
-  }
-
-  // 5) 360° Yörünge Kementi (kesintisiz hızlı dairesel tur)
-  const curCoreAng=Math.atan2(core.ry,core.rx);
-  const dCoreAng=Math.atan2(Math.sin(curCoreAng-prevCoreAng),Math.cos(curCoreAng-prevCoreAng));
-  prevCoreAng=curCoreAng;
-  if(cs>240){
-    if(orbitAccum!==0&&Math.sign(dCoreAng)!==Math.sign(orbitAccum)){
-      orbitAccum*=0.4;
-    }
-    orbitAccum+=dCoreAng;
-    if(Math.abs(orbitAccum)>=Math.PI*2&&lassoCd<=0){
-      triggerOrbitalLasso();
-    }
-  } else {
-    orbitAccum*=Math.pow(0.15,dt);
   }
 
   // Termal / Kinetik Karo Hafızası soğuması + hızlı/sıcak çekirdeğin geçtiği karoları ısıtması
@@ -4323,6 +4274,10 @@ function update(dt){
           if(ei<0)continue;
           enemies.splice(ei,1);
           runStats.kills++;
+          combo++;
+          if(combo>runStats.maxCombo)runStats.maxCombo=combo;
+          comboTimer=COMBO_DURATION;
+          overdrive=combo>=8;
           const add=Math.round(35*pw.mult);
           score+=add;pw.blastScoreTotal+=add;
           if(pw.blastScoreTotal>runStats.bestBlast)runStats.bestBlast=pw.blastScoreTotal;
@@ -4348,7 +4303,14 @@ function update(dt){
         if(td<=pw.r+tw.r&&td>=pw.prevR-40)disableSpire(tw,tcu);
       }
     }
-    if(pw.r>=pw.maxR)planetaryWaves.splice(wi,1);
+    if(pw.r>=pw.maxR){
+      planetaryWaves.splice(wi,1);
+      // 12× dalga küreyi temizledikten sonra komboyu tazele & tempolu yeni bir dalga indir!
+      if(combo>0){comboTimer=COMBO_DURATION;updateComboUI();}
+      const needWave=Math.max(0,5-enemies.length);
+      for(let nw=0;nw<needWave;nw++)spawnEnemy();
+      spawnT=Math.min(spawnT,0.55);
+    }
   }
 
   // 1b) Sabit 3B Küre Yapıları (Kinetik Pilon sekme/siper & Nabız Kulesi şok halkası)
@@ -4494,13 +4456,13 @@ function update(dt){
 
   // Düşman, mayın, avantaj küresi ve boss üretimi (süre + faz ölçekli!)
   const ph=getPhaseScale();
-  const diff=clamp(elapsed/95,0,1);
-  const maxEnemies=Math.min(24+ph.maxEnemiesBonus,Math.floor(10+elapsed*0.15)+ph.maxEnemiesBonus);
+  const diff=clamp(elapsed/90,0,1);
+  const maxEnemies=Math.min(24+ph.maxEnemiesBonus,Math.floor(11+elapsed*0.17)+ph.maxEnemiesBonus);
   spawnT-=dt;
   if(spawnT<=0&&enemies.length<maxEnemies){
     spawnEnemy();
-    const minT=(1.6-diff*0.92)/ph.spawnRateMult;
-    const maxT=(2.2-diff*1.10)/ph.spawnRateMult;
+    const minT=(1.18-diff*0.56)/ph.spawnRateMult;
+    const maxT=(1.68-diff*0.68)/ph.spawnRateMult;
     spawnT=rand(minT,maxT);
   }
   if(elapsed>=bossNextT&&countType('boss')===0){
@@ -4996,7 +4958,7 @@ function update(dt){
             core.vx=(imp.x/bl)*330;core.vy=(imp.y/bl)*330;
             audio.shieldBlock();
             burst(core.u,'#6ceeff',12,155);
-            floatText(e.u,T('blocked'),'#7ff2ff',12);
+            showCombatCue(e.u,T('cueHitGap'),'#7ff2ff');
             shake=Math.max(shake,6);
             continue;
           }
@@ -5007,7 +4969,9 @@ function update(dt){
           const bn=tangentDirToward(e.u,core.u);
           const bl=Math.hypot(bn.x,bn.y)||1;
           core.vx=(bn.x/bl)*290;core.vy=(bn.y/bl)*290;
-          audio.metal();burst(core.u,TH().pinCool,10,115);shake=Math.max(shake,6);
+          audio.metal();burst(core.u,TH().pinCool,10,115);
+          showCombatCue(e.u,T('cueHitHot'),TH().txt.boss);
+          shake=Math.max(shake,6);
         }
       } else if(e.type==='phalanx'){
         const imp=tangentDirToward(e.u,core.u);
@@ -5021,7 +4985,7 @@ function update(dt){
           e.v.x-=imp.x*95;e.v.y-=imp.y*95;e.v.z-=imp.z*95;
           audio.shieldBlock();
           burst(core.u,TH().enemy.phalanxShield,12,155);
-          floatText(e.u,T('blocked'),TH().txt.phalanx,12);
+          showCombatCue(e.u,T('cueHitBehind'),TH().txt.phalanx);
           shake=Math.max(shake,6);
         } else {
           // Arka açık çekirdeğe yandan/arkadan vuruş → anında parçalanır!
@@ -5042,6 +5006,7 @@ function update(dt){
           core.vy=(ry*0.65+rx*0.76)*310;
           audio.gravityPulse();
           burst(core.u,TH().enemy.vortexRim,10,130);
+          showCombatCue(e.u,T('cueHitHot'),TH().txt.vortex);
           shake=Math.max(shake,5);
         }
       } else if(e.type!=='armor'||isHot){
@@ -5055,6 +5020,7 @@ function update(dt){
         e.v.x-=bn.x*90;e.v.y-=bn.y*90;e.v.z-=bn.z*90;
         audio.metal();
         burst(core.u,TH().pinCool,10,115);
+        showCombatCue(e.u,T('cueHitHot'),TH().txt.armor);
         shake=Math.max(shake,5);
       }
     }
@@ -5196,9 +5162,6 @@ function update(dt){
   for(const la of lightningArcs)la.life-=dt;
   lightningArcs=lightningArcs.filter(la=>la.life>0);
 
-  for(const sa of sonicArcs)sa.life-=dt;
-  sonicArcs=sonicArcs.filter(sa=>sa.life>0);
-
   const pDrag=Math.pow(.08,dt);
   for(const p of particles){
     advanceOnSphere(p.u,p.v,dt);
@@ -5328,7 +5291,6 @@ function drawSphereSurface(){
   for(let ci=0;ci<GOLDBERG_CELLS.length;ci++){
     const cell=GOLDBERG_CELLS[ci];
     const isPent=cell.isPent;
-    const isGold=ci===activeNode.idx;
     if(!isPent&&cell.heat<=0.02)continue;
 
     const cu=worldToCam(cell.center.x,cell.center.y,cell.center.z);
@@ -5366,14 +5328,7 @@ function drawSphereSurface(){
       }
     }
 
-    if(isGold){
-      const pulse=0.76+0.24*Math.sin(idleT*7);
-      ctx.fillStyle=`rgba(255,214,104,${(0.26*limb*pulse).toFixed(3)})`;
-      ctx.fill();
-      ctx.strokeStyle=`rgba(255,232,148,${(0.94*limb*pulse).toFixed(3)})`;
-      ctx.lineWidth=2.2;
-      ctx.stroke();
-    } else if(isPent){
+    if(isPent){
       const pAlpha=(0.038+atmosShiftPulse*0.09)*limb;
       ctx.fillStyle=rgbaCss(atmosCur.pentFill,pAlpha);
       ctx.fill();
@@ -5465,55 +5420,7 @@ function drawSphereSurface(){
     ctx.beginPath();ctx.arc(pr.x,pr.y,sp.r*pr.scale,0,Math.PI*2);ctx.fill();
   }
 
-  // 6) 12 Beşgen Sektör İşareti (S-01..S-12 — kulesiz sektörlerde etiket, Aktif Altın Sektör özel parlar!)
-  for(let idx=0;idx<LANDMARKS.length;idx++){
-    if(TOWER_LM_SET.has(idx))continue;
-    const lm=LANDMARKS[idx];
-    const isGold=idx===activeNode.idx;
-    const cu=worldToCam(lm.u.x,lm.u.y,lm.u.z);
-    if(cu.z<=HORIZON_Z+0.06)continue;
-    const pr=project(cu);
-    if(pr.x<-110||pr.x>W+110||pr.y<-110||pr.y>H+110)continue;
-    const limb=Math.pow(clamp((cu.z-HORIZON_Z)*invZRange,0,1),1.35);
-    ctx.save();
-    if(isGold){
-      const pulse=0.74+0.26*Math.sin(idleT*7);
-      drawGlow(pr.x,pr.y,90*pr.scale,th.node,0.32*limb*pulse);
-      strokeSphereCircle(cu,72,36,idleT*.6);
-      ctx.strokeStyle=`rgba(255,224,132,${(0.86*limb*pulse).toFixed(3)})`;
-      ctx.lineWidth=2.2;
-      ctx.setLineDash([7,6]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      strokeSphereCircle(cu,42,28,0);
-      ctx.strokeStyle=`rgba(255,240,185,${(0.50*limb).toFixed(3)})`;
-      ctx.lineWidth=1.35;
-      ctx.stroke();
-      ctx.fillStyle=th.nodeBright;
-      ctx.globalAlpha=0.96*limb;
-      ctx.font=`900 ${Math.max(9,Math.round(11.5*pr.scale))}px system-ui`;
-      ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.fillText(lm.label+' · '+T('nodePad'),pr.x,pr.y);
-      ctx.font=`800 ${Math.max(8,Math.round(9.5*pr.scale))}px system-ui`;
-      ctx.globalAlpha=0.80*limb;
-      ctx.fillText(Math.ceil(activeNode.timer)+'s',pr.x,pr.y+12*pr.scale);
-    } else {
-      ctx.strokeStyle=bossPulse>0.06
-        ?`rgba(255,112,144,${((0.12+bossPulse*0.14)*limb).toFixed(3)})`
-        :rgbaCss(atmosCur.lmRing,(0.11+atmosShiftPulse*0.16)*limb);
-      ctx.lineWidth=1.0;
-      strokeSphereCircle(cu,34,24,0);
-      ctx.stroke();
-      ctx.fillStyle=rgbaCss(atmosCur.lmTxt,(0.24+atmosShiftPulse*0.20)*limb);
-      ctx.font=`800 ${Math.max(8,Math.round(10*pr.scale))}px system-ui`;
-      ctx.textAlign='center';
-      ctx.textBaseline='middle';
-      ctx.fillText(lm.label,pr.x,pr.y);
-    }
-    ctx.restore();
-  }
-
-  // 7) Küre üzerindeki çarpma/patlama izleri (decals)
+  // 6) Küre üzerindeki çarpma/patlama izleri (decals)
   for(const dc of decals){
     const pr=project(dc.u);
     if(!pr.vis)continue;
@@ -5691,7 +5598,7 @@ function drawJoystick(){
 function drawOffscreenIndicators(){
   if(!started||gameOver)return;
   const th=TH();
-  const margin=14,topSafe=74,botSafe=48;
+  const margin=14,topSafe=108,botSafe=48;
   const threats=[];
   for(const e of enemies){
     const pr=project(e.u);
@@ -5703,13 +5610,6 @@ function drawOffscreenIndicators(){
       const color=e.type==='boss'?th.enemy.bossRim:e.type==='armor'?th.enemy.armorRim:e.type==='vortex'?th.enemy.vortexRim:e.type==='phalanx'?th.enemy.phalanxShield:e.type==='siphon'?th.enemy.siphonRim:e.type==='dasher'?th.enemy.dasher:e.type==='spitter'?th.enemy.spitter:th.enemy.swarm;
       const prio=e.type==='boss'?d*0.25:isHigh?d*0.55:d;
       threats.push({u:e.u,d,color,priority:prio,size:e.type==='boss'?8:isHigh?6.2:4.5});
-    }
-  }
-  const nodeU=getActiveNodeCamU();
-  if(nodeU){
-    const npr=project(nodeU);
-    if(!(npr.vis&&npr.x>=12&&npr.x<=W-12&&npr.y>=68&&npr.y<=H-44)){
-      threats.push({u:nodeU,d:geoDist(PLAYER_U,nodeU),color:th.node,priority:-100,size:7.2,goldNode:true});
     }
   }
   threats.sort((a,b)=>a.priority-b.priority);
@@ -5746,25 +5646,41 @@ function drawOffscreenIndicators(){
 function drawGlobeRadar(){
   if(!started&&!gameOver)return;
   const th=TH();
-  const R=33;
-  const cx=W-R-14;
-  const cy=H-R-50;
+  // Sağ üst köşede (eski Kütle Kadranı yerinde, altında REKOR satırı — üst-sağ oyun alanını tamamen açar!)
+  let topBase=14;
+  try{
+    const mh=$('metaHud');
+    if(mh&&typeof mh.getBoundingClientRect==='function'){
+      const cr=canvas.getBoundingClientRect(),mr=mh.getBoundingClientRect();
+      if(mr&&mr.top>=cr.top&&uiScale>0)topBase=Math.max(12,(mr.top-cr.top)/uiScale);
+    }
+  }catch(_){}
+  const R=42;
+  const cx=W-R-15;
+  const cy=topBase+R;
 
   ctx.save();
   ctx.fillStyle=th.radarBg;
-  ctx.strokeStyle=rgbaCss(atmosCur.lmRing,0.38);
+  ctx.strokeStyle=rgbaCss(atmosCur.lmRing,0.34);
   ctx.lineWidth=1.2;
   ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fill();ctx.stroke();
 
-  // 4 kardinal jeodezik radar çentiği
-  ctx.strokeStyle=rgbaCss(atmosCur.lmRing,0.52);
+  // 4 kardinal radar çentiği + hafif iç artı ekseni
+  ctx.strokeStyle=rgbaCss(atmosCur.lmRing,0.44);
   ctx.lineWidth=1.1;
   ctx.beginPath();
   for(let k=0;k<4;k++){
     const a=k*Math.PI*0.5;
-    ctx.moveTo(cx+Math.cos(a)*(R-2),cy+Math.sin(a)*(R-2));
+    ctx.moveTo(cx+Math.cos(a)*(R-3),cy+Math.sin(a)*(R-3));
     ctx.lineTo(cx+Math.cos(a)*(R+3),cy+Math.sin(a)*(R+3));
   }
+  ctx.stroke();
+
+  ctx.strokeStyle=rgbaCss(atmosCur.lmRing,0.11);
+  ctx.lineWidth=0.9;
+  ctx.beginPath();
+  ctx.moveTo(cx-R+5,cy);ctx.lineTo(cx+R-5,cy);
+  ctx.moveTo(cx,cy-R+5);ctx.lineTo(cx,cy+R-5);
   ctx.stroke();
 
   ctx.strokeStyle=rgbaCss(atmosCur.lmRing,0.16);
@@ -5772,7 +5688,7 @@ function drawGlobeRadar(){
   ctx.beginPath();ctx.arc(cx,cy,R*0.5,0,Math.PI*2);ctx.stroke();
 
   ctx.setLineDash([2,3]);
-  ctx.strokeStyle=rgbaCss(atmosCur.lmRing,0.36);
+  ctx.strokeStyle=rgbaCss(atmosCur.lmRing,0.30);
   ctx.beginPath();ctx.arc(cx,cy,R*0.24,0,Math.PI*2);ctx.stroke();
   ctx.setLineDash([]);
 
@@ -5782,7 +5698,7 @@ function drawGlobeRadar(){
     const xyL=Math.hypot(u.x,u.y);
     const px=xyL>1e-5?cx+(u.x/xyL)*rn*R:cx;
     const py=xyL>1e-5?cy+(u.y/xyL)*rn*R:cy;
-    ctx.globalAlpha=u.z>=0?0.95:0.42;
+    ctx.globalAlpha=u.z>=0?0.95:0.44;
     ctx.fillStyle=color;
     ctx.beginPath();ctx.arc(px,py,rad,0,Math.PI*2);ctx.fill();
   };
@@ -5790,25 +5706,13 @@ function drawGlobeRadar(){
   for(const tw of SPHERE_TOWERS){
     const tcu=tw.cu||worldToCam(tw.u.x,tw.u.y,tw.u.z);
     const tc=tw.kind==='pylon'?getAtmosPhase().accent:(atmosTier>=1&&tw.disabledT<=0?'#ff6b88':'#5c8fa6');
-    plot(tcu,tc,tw.kind==='spire'?2.3:2.0);
+    plot(tcu,tc,tw.kind==='spire'?2.6:2.2);
   }
-  for(const m of mines)plot(m.u,th.mineFill,1.5);
-  for(const pk of pickups)plot(pk.u,getPickupColor(pk.type),2.5);
+  for(const m of mines)plot(m.u,th.mineFill,1.8);
+  for(const pk of pickups)plot(pk.u,getPickupColor(pk.type),2.7);
   for(const e of enemies){
     const c=e.type==='boss'?th.enemy.bossRim:e.type==='armor'?th.enemy.armorRim:e.type==='vortex'?th.enemy.vortexRim:e.type==='phalanx'?th.enemy.phalanxShield:e.type==='siphon'?th.enemy.siphonRim:e.type==='anchor'?th.enemy.anchorLatch:e.type==='tether'?th.enemy.tether:e.type==='dasher'?th.enemy.dasher:e.type==='splitter'||e.type==='mini'?th.enemy.splitter:e.type==='spitter'?th.enemy.spitter:th.enemy.swarm;
-    plot(e.u,c,e.type==='boss'?3.2:(e.type==='armor'||e.type==='vortex'||e.type==='phalanx')?2.1:1.5);
-  }
-  const nodeU=getActiveNodeCamU();
-  if(nodeU){
-    const theta=Math.acos(clamp(nodeU.z,-1,1));
-    const rn=theta/Math.PI;
-    const xyL=Math.hypot(nodeU.x,nodeU.y);
-    const px=xyL>1e-5?cx+(nodeU.x/xyL)*rn*R:cx;
-    const py=xyL>1e-5?cy+(nodeU.y/xyL)*rn*R:cy;
-    ctx.globalAlpha=0.88+0.12*Math.sin(idleT*9);
-    ctx.strokeStyle=th.node;ctx.lineWidth=1.5;
-    ctx.beginPath();ctx.arc(px,py,3.8+Math.sin(idleT*8)*0.8,0,Math.PI*2);ctx.stroke();
-    ctx.fillStyle=th.nodeBright;ctx.beginPath();ctx.arc(px,py,1.8,0,Math.PI*2);ctx.fill();
+    plot(e.u,c,e.type==='boss'?3.6:(e.type==='armor'||e.type==='vortex'||e.type==='phalanx')?2.4:1.8);
   }
   for(const pw of planetaryWaves){
     const rn=clamp(pw.r/(Math.PI*SPHERE_R),0,1);
@@ -5816,11 +5720,11 @@ function drawGlobeRadar(){
     ctx.strokeStyle=th.wavePlanet;ctx.lineWidth=1.8;
     ctx.beginPath();ctx.arc(cx,cy,rn*R,0,Math.PI*2);ctx.stroke();
   }
-  plot(core.u,core.mass>=4?th.waveNormal:th.coreCool[1],2.2);
+  plot(core.u,core.mass>=4?th.waveNormal:th.coreCool[1],2.5);
 
   ctx.globalAlpha=1;
   ctx.fillStyle=th.radarPlayer;
-  ctx.beginPath();ctx.arc(cx,cy,2.4,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy,2.6,0,Math.PI*2);ctx.fill();
   ctx.restore();
 }
 
@@ -7259,30 +7163,7 @@ function draw(){
     ctx.globalAlpha=1;
   }
 
-  // Sonik Kamçı yayları (çift katman, sıfır shadowBlur)
-  for(const sa of sonicArcs){
-    const pr=project(sa.u);
-    if(!pr.vis)continue;
-    const p=1-clamp(sa.life/sa.max,0,1);
-    const r=(24+p*92)*pr.scale;
-    ctx.save();
-    ctx.translate(pr.x,pr.y);
-    ctx.rotate(sa.ang);
-    ctx.globalAlpha=(1-p)*0.32;
-    ctx.strokeStyle=th.sonicInner;
-    ctx.lineWidth=Math.max(3,10*(1-p));
-    ctx.beginPath();ctx.arc(0,0,r,-0.78,0.78);ctx.stroke();
-    ctx.globalAlpha=(1-p)*0.95;
-    ctx.strokeStyle=th.sonicOuter;
-    ctx.lineWidth=Math.max(1.5,5.2*(1-p));
-    ctx.beginPath();ctx.arc(0,0,r,-0.78,0.78);ctx.stroke();
-    ctx.strokeStyle=th.sonicInner;
-    ctx.lineWidth=Math.max(1,2.8*(1-p));
-    ctx.beginPath();ctx.arc(0,0,r*0.76,-0.62,0.62);ctx.stroke();
-    ctx.restore();
-  }
-
-  // Gezegen Şok Dalgaları (tüm 3B küreyi saran çift katmanlı halka!)
+  // Gezegen Şok Dalgaları (tüm küreyi saran çift katmanlı halka!)
   for(const pw of planetaryWaves){
     const prog=clamp(pw.r/pw.maxR,0,1);
     const fade=clamp((1-prog)*1.35,0,1);
