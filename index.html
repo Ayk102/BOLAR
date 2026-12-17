@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BOLAR">
-<meta name="description" content="BOLAR — Orbital Torq: 3D geodesic sphere arcade action. Sling your tethered core, ignite the chain, and release to unleash planetary shockwaves.">
+<meta name="description" content="BOLAR — Orbital Torq: Fast, pure score-attack arcade action on a boundless spherical arena (non-Euclidean 2D). Sling your tethered core, chain combos, and release to detonate.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BOLAR — Orbital Torq">
-<meta property="og:description" content="Sling across a 3D geodesic sphere, ignite the tethered core, and release to detonate planetary shockwaves.">
+<meta property="og:description" content="Pure score-attack arcade on a boundless spherical arena (non-Euclidean 2D). Sling your tethered core, chain combos, and release to chase high scores.">
 <meta property="og:url" content="https://ayk102.github.io/BOLAR/">
 <meta property="og:image" content="https://ayk102.github.io/BOLAR/og-cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BOLAR — Orbital Torq">
-<meta name="twitter:description" content="Sling across a 3D geodesic sphere, ignite the tethered core, and release to detonate planetary shockwaves.">
+<meta name="twitter:description" content="Pure score-attack arcade on a boundless spherical arena (non-Euclidean 2D). Sling your tethered core, chain combos, and release to chase high scores.">
 <meta name="twitter:image" content="https://ayk102.github.io/BOLAR/og-cover.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23041624'/%3E%3Cpolygon points='32,8 53,20 53,44 32,56 11,44 11,20' fill='%23092b3f' stroke='%2386e8ff' stroke-width='3'/%3E%3Cline x1='22' y1='32' x2='42' y2='32' stroke='%23cceff7' stroke-width='2.6' stroke-dasharray='4 3'/%3E%3Ccircle cx='21' cy='32' r='6.5' fill='%23e8fcff'/%3E%3Ccircle cx='44' cy='32' r='8.5' fill='%23ffae5c' stroke='%23fff2c8' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-512.png">
@@ -430,7 +430,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <div class="title-top">
     <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><circle cx="12" cy="12" r="2.8" fill="currentColor" stroke="none"/></svg>ORBITAL TORQ</div>
     <h1 class="hero-title" data-i18n-html="heroTitle">BOLAR</h1>
-    <p class="hero-sub" data-i18n-html="heroSub">Küre üzerinde savur, çekirdeği alevlendir.<br><strong>Bırakınca şok dalgasıyla patlat.</strong></p>
+    <p class="hero-sub" data-i18n-html="heroSub">Öklid dışı küresel arenada saf skor-odaklı arcade.<br><strong>Savur, kombo yap, bırakınca patlat.</strong></p>
     <div id="titleBestBadge" class="hidden"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12,2 14.9,8.7 22,9.5 16.6,14.2 18.2,21.2 12,17.5 5.8,21.2 7.4,14.2 2,9.5 9.1,8.7"/></svg><span data-i18n="bestLbl">REKOR</span> <span id="titleBestVal">0</span></div>
   </div>
   <div class="title-bottom">
@@ -485,11 +485,11 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       <div class="guide-row"><div class="g-dot gd-sat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="7.5" stroke-dasharray="3 2.5"/><circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/><circle cx="18.2" cy="7.2" r="2.1" fill="currentColor" stroke="none"/><circle cx="5.8" cy="16.8" r="2.1" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gSatN">İkiz Uydu</div><div class="g-sub" data-i18n="gSatS">Yörüngede döner ve mermileri keser</div></div><span class="g-chip">12s</span></div>
     </div>
     <div class="guide-pane" id="gPane1">
-      <div class="guide-row"><div class="g-dot gd-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke-dasharray="4 2.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gPlanN">Gezegen Patlaması</div><div class="g-sub" data-i18n="gPlanS">Tüm 3B küreyi karşı kutba dek süpürür</div></div><span class="g-chip">12×</span></div>
+      <div class="guide-row"><div class="g-dot gd-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke-dasharray="4 2.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gPlanN">Gezegen Patlaması</div><div class="g-sub" data-i18n="gPlanS">Tüm küresel arenayı karşı kutba dek süpürür</div></div><span class="g-chip">12×</span></div>
       <div class="guide-row"><div class="g-dot gd-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 20.5,9.2 17.2,19.5 6.8,19.5 3.5,9.2" fill="currentColor" fill-opacity=".22"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gNodeN">Altın Sektör</div><div class="g-sub" data-i18n="gNodeS">Parlayan beşgende patlat = 2× bonus</div></div><span class="g-chip">2×</span></div>
       <div class="guide-row"><div class="g-dot gd-whip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4.5 18.5C8 17.5 11.5 14 14 9"/><path d="M12.5 5a7 7 0 0 1 7.2 7.5"/><path d="M10.5 7.8a4.2 4.2 0 0 1 4.5 4.6"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gWhipN">Sonik Kamçı</div><div class="g-sub" data-i18n="gWhipS">Keskin ters savuruşta şok dalgası</div></div><span class="g-chip">SNAP</span></div>
       <div class="guide-row"><div class="g-dot gd-lasso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.2 12a7.2 7.2 0 1 1-2.1-5.1"/><polyline points="17.5,3.8 18.2,7.6 14.4,7.4"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gLassoN">Yörünge Kementi</div><div class="g-sub" data-i18n="gLassoS">Kesintisiz tam tur düşmanları çeker</div></div><span class="g-chip">360°</span></div>
-      <div class="guide-row"><div class="g-dot gd-pylon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 19,7 19,17 12,21 5,17 5,7" fill="currentColor" fill-opacity=".20"/><polygon points="12,7.5 15.5,9.5 15.5,14.5 12,16.5 8.5,14.5 8.5,9.5"/><line x1="12" y1="3" x2="12" y2="7.5"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gPylonN">Kinetik Pilon</div><div class="g-sub" data-i18n="gPylonS">Mermiye siper olur — gülleyi sapan gibi sektir</div></div><span class="g-chip">3D</span></div>
+      <div class="guide-row"><div class="g-dot gd-pylon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 19,7 19,17 12,21 5,17 5,7" fill="currentColor" fill-opacity=".20"/><polygon points="12,7.5 15.5,9.5 15.5,14.5 12,16.5 8.5,14.5 8.5,9.5"/><line x1="12" y1="3" x2="12" y2="7.5"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gPylonN">Kinetik Pilon</div><div class="g-sub" data-i18n="gPylonS">Mermiye siper olur — gülleyi sapan gibi sektir</div></div><span class="g-chip">BOUNCE</span></div>
     </div>
     <div class="guide-pane" id="gPane2">
       <div class="guide-row"><div class="g-dot gd-armor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 1 7.4 4.3"/><path d="M19.4 16.2a8.5 8.5 0 0 1-14.8 0"/><path d="M4.6 7.8A8.5 8.5 0 0 1 12 3.5" opacity=".75"/><polygon points="12,8 15.5,10 15.5,14 12,16 8.5,14 8.5,10" fill="currentColor" fill-opacity=".24" stroke-width="1.5"/></svg></div><div class="g-txt"><div class="g-name" data-i18n="gArmorN">Zırhlı</div><div class="g-sub" data-i18n="gArmorS">Soğuk vuruşu sektirir — alevle veya patlatarak kır</div></div><span class="g-chip">HOT</span></div>
@@ -661,7 +661,7 @@ function resize(){
 
 let player,core,enemies,mines,bullets,pickups,burnZones,decals,lightningArcs,sonicArcs,planetaryWaves,particles,texts,trail,playerTrail,shockwaves,joy,camLead,worldBasis;
 let score,best,isNewBest,gameOver,started,paused,guideOpen,careerOpen,holding,pointer,spawnT,mineT,pickupT,bossNextT,revivedThisRun,preReviveCareer;
-let shake,slow,hitstop,flash,chromaFlash,hurtFlash,camZoom,elapsed,idleT,tension,wasReady,wasCritical,toastTimer,gameOverUnlockAt;
+let shake,slow,hitstop,blastFreeze,flash,chromaFlash,hurtFlash,camZoom,elapsed,idleT,tension,wasReady,wasCritical,toastTimer,gameOverUnlockAt;
 let combo,comboTimer,overdrive,runStats;
 let shieldTimer,electricTimer,blazeTimer,satTimer,chainZapCd,burnDropT,satAngle,sparkDropT,pulseClock;
 // 5 İmza Mekanik durumları: Altın Sektör, Sonik Kamçı, 360° Kement, Bağlı İkiz sayacı
@@ -678,7 +678,7 @@ const I18N={
     docTitle:'BOLAR',
     bestLbl:'REKOR',massLbl:'KÜTLE',
     heroTitle:'BOLAR',
-    heroSub:'Küre üzerinde savur, çekirdeği alevlendir.<br><strong>Bırakınca şok dalgasıyla patlat.</strong>',
+    heroSub:'Öklid dışı küresel arenada saf skor-odaklı arcade.<br><strong>Savur, kombo yap, bırakınca patlat.</strong>',
     guideBtnTitle:'İKON REHBERİ',careerBtnTitle:'REKORLAR',careerBtnGo:'REKORLAR',
     btnShare:'PAYLAŞ',shareCopied:'KOPYALANDI!',shareLblScore:'Skor',shareLblTime:'Süre',shareLblCombo:'Kombo',shareLblWardens:'Muhafız',
     btnReviveAd:'DEVAM ET · REKLAM İZLE',btnReviveVip:'ÜCRETSİZ DEVAM ET (1×)',
@@ -702,7 +702,7 @@ const I18N={
     gElecN:'Elektrikli Zincir',gElecS:'Zincire değen düşmanları şoklar',
     gSuperN:'Süpernova',gSuperS:'Sürekli alev çekirdek & +%40 patlama',
     gSatN:'İkiz Uydu',gSatS:'Yörüngede döner ve mermileri keser',
-    gPlanN:'Gezegen Patlaması',gPlanS:'Tüm 3B küreyi karşı kutba dek süpürür',
+    gPlanN:'Gezegen Patlaması',gPlanS:'Tüm küresel arenayı karşı kutba dek süpürür',
     gNodeN:'Altın Sektör',gNodeS:'Parlayan beşgende patlat = 2× bonus',
     gWhipN:'Sonik Kamçı',gWhipS:'Keskin ters savuruşta şok dalgası',
     gLassoN:'Yörünge Kementi',gLassoS:'Kesintisiz tam tur düşmanları çeker',
@@ -754,7 +754,7 @@ const I18N={
     docTitle:'BOLAR',
     bestLbl:'BEST',massLbl:'MASS',
     heroTitle:'BOLAR',
-    heroSub:'Sling across the globe, ignite the core.<br><strong>Release to unleash the shockwave.</strong>',
+    heroSub:'Pure score-attack arcade on a boundless spherical arena.<br><strong>Sling, chain combos, release to detonate.</strong>',
     guideBtnTitle:'ICON GUIDE',careerBtnTitle:'RECORDS',careerBtnGo:'RECORDS',
     btnShare:'SHARE',shareCopied:'COPIED!',shareLblScore:'Score',shareLblTime:'Time',shareLblCombo:'Combo',shareLblWardens:'Wardens',
     btnReviveAd:'REVIVE · WATCH AD',btnReviveVip:'FREE REVIVE (1×)',
@@ -778,7 +778,7 @@ const I18N={
     gElecN:'Electric Chain',gElecS:'Zaps enemies touching the tether',
     gSuperN:'Supernova',gSuperS:'Permanent hot core & +40% blast',
     gSatN:'Twin Orbs',gSatS:'Orbiting satellites slice plasma',
-    gPlanN:'Planetary Blast',gPlanS:'Sweeps the entire 3D sphere clean',
+    gPlanN:'Planetary Blast',gPlanS:'Sweeps the entire spherical arena clean',
     gNodeN:'Golden Sector',gNodeS:'Detonate on active pentagon for 2×',
     gWhipN:'Sonic Whip',gWhipS:'Sharp reverse snap triggers shock',
     gLassoN:'Orbital Lasso',gLassoS:'Full 360° orbit pulls enemies in',
@@ -908,21 +908,21 @@ const THEME={
   nodeBright:'#fff2bd',
   nodeText:'#ffe79c',
   enemy:{
-    swarm:'#ff647c',swarmRim:'#ffd9df',swarmEye:'#4a0a18',
-    armor:'#3e2e54',armorRim:'#ffc178',armorInner:'rgba(255,193,120,0.52)',armorCore:'#ffe094',
-    anchor:'#9c70ff',anchorLatch:'#b48eff',anchorFlung:'#efe8ff',anchorRim:'#e6d9ff',anchorCore:'#220d52',
-    tether:'#ff59a5',tetherRim:'#ffd9ec',tetherBeam:'rgba(255,102,178,0.90)',tetherCore:'#fff2fa',
-    dasher:'#e661ff',dasherWind:'#ffc8ff',dasherRim:'#fce8ff',dasherLine:'rgba(238,115,255,0.78)',
-    splitter:'#ffd24c',splitterRim:'#fff8cc',splitterInk:'#422c00',
-    mini:'#ffb84d',miniRim:'#fff0c4',
-    spitter:'#ff6e48',spitterRim:'#ffdfd2',spitterInk:'#451205',
-    vortex:'#26124d',vortexRim:'#bfa4ff',vortexCore:'#080314',vortexField:'rgba(146,112,255,',
-    phalanx:'#173549',phalanxShield:'#56eeff',phalanxShieldRim:'#e2fdff',phalanxWeak:'#ff6f4c',phalanxWeakCore:'#ffe7a8',
-    siphon:'#124d36',siphonRim:'#64ffad',siphonBeam:'rgba(76,255,168,0.88)',siphonCore:'#d8ffea',
-    boss:'#38143a',bossRim:'#ff6b88',bossGold:'#ffd875',bossCharge:'#fff2be'
+    swarm:'#ff4d6d',swarmRim:'#ffebf0',swarmEye:'#420614',
+    armor:'#38274f',armorRim:'#ffd084',armorInner:'rgba(255,204,132,0.58)',armorCore:'#ffe8a4',
+    anchor:'#a878ff',anchorLatch:'#c09aff',anchorFlung:'#f4eeff',anchorRim:'#f2e8ff',anchorCore:'#1e0a48',
+    tether:'#ff4d9e',tetherRim:'#ffe6f3',tetherBeam:'rgba(255,92,174,0.94)',tetherCore:'#fff6fc',
+    dasher:'#f05aff',dasherWind:'#ffd4ff',dasherRim:'#fff2ff',dasherLine:'rgba(246,115,255,0.88)',
+    splitter:'#ffd63a',splitterRim:'#fffbe0',splitterInk:'#3d2700',
+    mini:'#ffbe3d',miniRim:'#fff4d2',
+    spitter:'#ff6238',spitterRim:'#ffece4',spitterInk:'#400e02',
+    vortex:'#220f48',vortexRim:'#ceb4ff',vortexCore:'#060212',vortexField:'rgba(162,126,255,',
+    phalanx:'#153247',phalanxShield:'#5cf2ff',phalanxShieldRim:'#ecfeff',phalanxWeak:'#ff643c',phalanxWeakCore:'#ffefba',
+    siphon:'#104d35',siphonRim:'#6cffb4',siphonBeam:'rgba(76,255,168,0.92)',siphonCore:'#e2fff0',
+    boss:'#38123c',bossRim:'#ff5c80',bossGold:'#ffdc7a',bossCharge:'#fff6cc'
   },
-  mineFill:'#ff4568',mineRim:'#ffc7d2',mineCore:'#420918',mineWarn:'#ff5978',
-  bulletFill:'#ffe8cc',bulletStroke:'#ff6845',bulletBossFill:'#fff4c4',bulletBossStroke:'#ff4f73',
+  mineFill:'#ff365e',mineRim:'#ffe0e8',mineCore:'#3b0514',mineWarn:'#ff4a6e',
+  bulletFill:'#fff4e0',bulletStroke:'#ff4420',bulletBossFill:'#fff7cf',bulletBossStroke:'#ff2b5e',
   txt:{
     swarm:'#ff9aab',armor:'#ffd08a',anchor:'#c7adff',tether:'#ff94cc',
     dasher:'#f2a6ff',splitter:'#ffe47a',spitter:'#ff9e82',vortex:'#cbb3ff',phalanx:'#7ff2ff',siphon:'#84ffbe',boss:'#ffdf85',
@@ -3020,7 +3020,7 @@ function reset(){
   gameOver=false;started=false;paused=false;guideOpen=false;careerOpen=false;holding=false;pointer=null;gameOverUnlockAt=0;
   revivedThisRun=false;preReviveCareer=null;
   spawnT=1.6;mineT=11.0;pickupT=9.5;bossNextT=50.0;
-  shake=0;slow=0;hitstop=0;flash=0;chromaFlash=0;hurtFlash=0;camZoom=1;
+  shake=0;slow=0;hitstop=0;blastFreeze=null;flash=0;chromaFlash=0;hurtFlash=0;camZoom=1;
   joy={active:false,ox:0,oy:0,cx:0,cy:0,dx:0,dy:0};
   worldBasis={x:{x:1,y:0,z:0},y:{x:0,y:1,z:0},z:{x:0,y:0,z:1}};
   player={vx:0,vy:0,prevVx:0,prevVy:0,r:12,hp:MAX_HP,invuln:0,facing:Math.PI,angVel:0};
@@ -3518,7 +3518,7 @@ function killEnemy(e,opts={}){
     addShockwave(e.u,e.r,e.apex?190:150,e.apex?'#fff0b0':th.enemy.bossGold,.46,e.apex?5.8:4.8);
     audio.boom(true);
     haptic([25,25,45]);
-    shake=Math.max(shake,e.apex?20:16);
+    shake=Math.max(shake,e.apex?13:10.5);
     spawnPickup(e.u);
     if(e.apex){
       const {b1}=makeTangentBasis(e.u);
@@ -3542,7 +3542,7 @@ function killEnemy(e,opts={}){
     }
     audio.vortexCollapse();
     haptic(16);
-    shake=Math.max(shake,10);
+    shake=Math.max(shake,7);
     if(Math.random()<0.25)spawnPickup(e.u);
   } else if(t==='armor'||t==='phalanx'){
     hitstop=Math.max(hitstop,.038);
@@ -3575,7 +3575,7 @@ function damageBoss(e,dmg,opts={}){
   }
   const th=TH();
   hitstop=Math.max(hitstop,.045);
-  shake=Math.max(shake,10);
+  shake=Math.max(shake,7);
   camZoom=Math.max(camZoom,1.022);
   audio.armorBreak(combo);
   haptic(16);
@@ -3598,7 +3598,7 @@ function takeDamage(srcU){
     updateHpUI();updateBuffUI();
     player.invuln=1.15;
     hitstop=.05;
-    shake=12;
+    shake=8.5;
     camZoom=Math.max(camZoom,1.025);
     audio.shieldBreak();
     haptic([15,25,18]);
@@ -3627,7 +3627,7 @@ function takeDamage(srcU){
   }
   player.invuln=1.3;
   hitstop=.055;
-  shake=14;
+  shake=9.5;
   hurtFlash=.45;
   audio.hurt();
   haptic(35);
@@ -3663,7 +3663,7 @@ function die(){
   burst(PLAYER_U,th.mineFill,38,270,null,true);
   burst(core.u,th.waveNormal,34,230,null,true);
   addShockwave(PLAYER_U,player.r,150,th.mineFill,.48,4);
-  shake=18;hurtFlash=.55;audio.boom(false);
+  shake=12;hurtFlash=.55;audio.boom(false);
   haptic([35,30,55]);
 
   $('btnPause').classList.add('hidden');
@@ -3736,7 +3736,7 @@ function reviveRun(){
   syncMonetizationUI();
   audio.nodeCapture();
   haptic([20,25,35]);
-  shake=12;flash=0.22;
+  shake=8.5;flash=0.22;
   addShockwave(PLAYER_U,player.r,230,'#8ef6ff',0.44,4.2);
   burst(PLAYER_U,'#ffe89c',32,260,null,true);
   floatText(PLAYER_U,T('revivedCallout'),'#fff2bd',18,22);
@@ -3786,9 +3786,11 @@ function explode(){
     showToast(lbl+' '+T('nodeCapture'),th.txt.bonusNode);
   }
 
-  slow=.15;flash=planetary?.30:.20;chromaFlash=planetary?.62:.32;
-  shake=planetary?28:superBlast?24:20;
-  camZoom=planetary?1.068:superBlast?1.052:1.038;
+  const detStop=planetary?.058:superBlast?.050:.044;
+  hitstop=Math.max(hitstop,detStop);
+  slow=.14;flash=planetary?.28:.18;chromaFlash=planetary?.56:.28;
+  shake=planetary?17.5:superBlast?15:12.5;
+  camZoom=planetary?1.048:superBlast?1.038:1.028;
   if(planetary){
     audio.planetaryBoom();
     haptic([30,22,40,22,60]);
@@ -3807,6 +3809,7 @@ function explode(){
 
   const radius=getBlastRadius();
   const mainCol=planetary?th.wavePlanet:superBlast?th.waveSuper:th.waveNormal;
+  blastFreeze={u:{...core.u},r:core.r,maxR:radius,col:mainCol,planetary};
   addShockwave(core.u,core.r,radius,mainCol,.44,planetary?6.5:superBlast?6.2:5);
   addShockwave(core.u,core.r*.6,radius*.82,th.waveInner,.26,2.5);
   addDecal(core.u,radius*0.46,mainCol,6.2);
@@ -5277,11 +5280,12 @@ function drawSphereSurface(){
   const bossDim=1-bossPresence*0.14;
   const bossPulse=bossPresence*(0.5+0.5*Math.sin(idleT*4.2));
 
-  // 1) Derin flOw koyuluğu + aşama bazlı evrilen, ufka doğru belirgin kararan yüksek kontrastlı 3B küre kubbesi
+  // 1) Geri plana çekilmiş koyu küresel arena kubbesi (düşman ve tehlikelerle yüksek ayrışma sağlar)
+  const floorDim=bossDim*0.80;
   const lx=cx-W*0.08,ly=cy-H*0.10;
   const dome=ctx.createRadialGradient(lx,ly,16,cx,cy,Math.max(W,H)*0.78);
-  dome.addColorStop(0,blendRgbCss(atmosCur.dome[0],atmosCur.od[0],odBlend,bossDim));
-  dome.addColorStop(.38,blendRgbCss(atmosCur.dome[1],atmosCur.od[1],odBlend,bossDim));
+  dome.addColorStop(0,blendRgbCss(atmosCur.dome[0],atmosCur.od[0],odBlend,floorDim));
+  dome.addColorStop(.38,blendRgbCss(atmosCur.dome[1],atmosCur.od[1],odBlend,floorDim*0.95));
   dome.addColorStop(.68,rgbCss(atmosCur.dome[2]));
   dome.addColorStop(.90,rgbCss(atmosCur.dome[3]));
   dome.addColorStop(1,rgbCss(atmosCur.dome[4]));
@@ -5344,40 +5348,40 @@ function drawSphereSurface(){
     }
     ctx.closePath();
 
-    // Termal / Kinetik Karo Hafızası dolgusu (savaş & hız izi bırakan karolar!)
+    // Termal / Kinetik Karo Hafızası dolgusu (güvenli soğuk izler sakin, sıcak/tehlike karoları net)
     if(cell.heat>0.02){
       const h=cell.heat*limb;
       if(cell.heatType===1){
-        ctx.fillStyle=`rgba(255,134,64,${(0.24*h).toFixed(3)})`;
+        ctx.fillStyle=`rgba(255,124,54,${(0.26*h).toFixed(3)})`;
         ctx.fill();
-        ctx.strokeStyle=`rgba(255,196,120,${(0.46*h).toFixed(3)})`;
-        ctx.lineWidth=1.35;
+        ctx.strokeStyle=`rgba(255,204,124,${(0.52*h).toFixed(3)})`;
+        ctx.lineWidth=1.4;
         ctx.stroke();
       } else if(cell.heatType===2){
-        ctx.fillStyle=`rgba(130,244,255,${(0.24*h).toFixed(3)})`;
+        ctx.fillStyle=`rgba(130,244,255,${(0.22*h).toFixed(3)})`;
         ctx.fill();
-        ctx.strokeStyle=`rgba(195,252,255,${(0.52*h).toFixed(3)})`;
-        ctx.lineWidth=1.45;
+        ctx.strokeStyle=`rgba(195,252,255,${(0.46*h).toFixed(3)})`;
+        ctx.lineWidth=1.35;
         ctx.stroke();
       } else {
-        ctx.fillStyle=rgbaCss(atmosCur.heatCool,0.16*h);
+        ctx.fillStyle=rgbaCss(atmosCur.heatCool,0.095*h);
         ctx.fill();
       }
     }
 
     if(isGold){
-      const pulse=0.74+0.26*Math.sin(idleT*7);
-      ctx.fillStyle=`rgba(255,212,108,${(0.22*limb*pulse).toFixed(3)})`;
+      const pulse=0.76+0.24*Math.sin(idleT*7);
+      ctx.fillStyle=`rgba(255,214,104,${(0.26*limb*pulse).toFixed(3)})`;
       ctx.fill();
-      ctx.strokeStyle=`rgba(255,228,142,${(0.90*limb*pulse).toFixed(3)})`;
-      ctx.lineWidth=2.1;
+      ctx.strokeStyle=`rgba(255,232,148,${(0.94*limb*pulse).toFixed(3)})`;
+      ctx.lineWidth=2.2;
       ctx.stroke();
     } else if(isPent){
-      const pAlpha=(0.068+atmosShiftPulse*0.11)*limb;
+      const pAlpha=(0.038+atmosShiftPulse*0.09)*limb;
       ctx.fillStyle=rgbaCss(atmosCur.pentFill,pAlpha);
       ctx.fill();
       if(bossPulse>0.04){
-        ctx.fillStyle=`rgba(255,107,136,${(0.055*bossPulse*limb).toFixed(3)})`;
+        ctx.fillStyle=`rgba(255,88,122,${(0.065*bossPulse*limb).toFixed(3)})`;
         ctx.fill();
       }
     }
@@ -5433,21 +5437,21 @@ function drawSphereSurface(){
     }
     ctx.stroke();
   };
-  strokeBatch(hexFar,rgbaCss(atmosCur.hexFar,0.042),0.9);
-  strokeBatch(hexMid,rgbaCss(atmosCur.hexMid,0.110),1.0);
-  strokeBatch(hexNear,rgbaCss(atmosCur.hexNear,0.205+atmosShiftPulse*0.09),1.1);
-  strokeBatch(pentMid,rgbaCss(atmosCur.pentMid,0.21+atmosShiftPulse*0.14),1.2);
-  strokeBatch(pentNear,rgbaCss(atmosCur.pentNear,0.36+atmosShiftPulse*0.26),1.4+atmosShiftPulse*0.5);
+  strokeBatch(hexFar,rgbaCss(atmosCur.hexFar,0.024),0.8);
+  strokeBatch(hexMid,rgbaCss(atmosCur.hexMid,0.064),0.88);
+  strokeBatch(hexNear,rgbaCss(atmosCur.hexNear,0.122+atmosShiftPulse*0.07),0.95);
+  strokeBatch(pentMid,rgbaCss(atmosCur.pentMid,0.125+atmosShiftPulse*0.11),1.05);
+  strokeBatch(pentNear,rgbaCss(atmosCur.pentNear,0.215+atmosShiftPulse*0.20),1.2+atmosShiftPulse*0.45);
 
-  // Çekirdek ışığı veya Gezegen Şok Dalgası ile parlayan keskin Goldberg kenarları
+  // Çekirdek ışığı veya Gezegen Şok Dalgası ile parlayan keskin Goldberg kenarları (sakinleştirilmiş zemin kontrastı)
   for(let i=0;i<litEdges.length;i+=4){
     const pa=litEdges[i],pb=litEdges[i+1],inten=litEdges[i+2],wLit=litEdges[i+3];
     ctx.strokeStyle=wLit
-      ?`rgba(155,250,255,${(0.68*inten).toFixed(3)})`
+      ?`rgba(155,250,255,${(0.56*inten).toFixed(3)})`
       :coreWarm
-        ?`rgba(255,176,98,${(0.56*inten).toFixed(3)})`
-        :rgbaCss(atmosCur.edgeGlow,0.42*inten);
-    ctx.lineWidth=1.2+inten*1.4;
+        ?`rgba(255,176,98,${(0.38*inten).toFixed(3)})`
+        :rgbaCss(atmosCur.edgeGlow,0.26*inten);
+    ctx.lineWidth=1.05+inten*1.1;
     ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
   }
 
@@ -5459,8 +5463,8 @@ function drawSphereSurface(){
     if(pr.x<-20||pr.x>W+20||pr.y<-20||pr.y>H+20)continue;
     const limb=Math.pow(clamp((cu.z-HORIZON_Z)*invZRange,0,1),1.6);
     ctx.fillStyle=sp.bright
-      ?rgbaCss(atmosCur.speckB,0.28*limb)
-      :rgbaCss(atmosCur.speckD,0.14*limb);
+      ?rgbaCss(atmosCur.speckB,0.15*limb)
+      :rgbaCss(atmosCur.speckD,0.075*limb);
     ctx.beginPath();ctx.arc(pr.x,pr.y,sp.r*pr.scale,0,Math.PI*2);ctx.fill();
   }
 
@@ -5498,12 +5502,12 @@ function drawSphereSurface(){
       ctx.fillText(Math.ceil(activeNode.timer)+'s',pr.x,pr.y+12*pr.scale);
     } else {
       ctx.strokeStyle=bossPulse>0.06
-        ?`rgba(255,126,154,${((0.18+bossPulse*0.14)*limb).toFixed(3)})`
-        :rgbaCss(atmosCur.lmRing,(0.18+atmosShiftPulse*0.20)*limb);
-      ctx.lineWidth=1.1;
+        ?`rgba(255,112,144,${((0.12+bossPulse*0.14)*limb).toFixed(3)})`
+        :rgbaCss(atmosCur.lmRing,(0.11+atmosShiftPulse*0.16)*limb);
+      ctx.lineWidth=1.0;
       strokeSphereCircle(cu,34,24,0);
       ctx.stroke();
-      ctx.fillStyle=rgbaCss(atmosCur.lmTxt,(0.38+atmosShiftPulse*0.24)*limb);
+      ctx.fillStyle=rgbaCss(atmosCur.lmTxt,(0.24+atmosShiftPulse*0.20)*limb);
       ctx.font=`800 ${Math.max(8,Math.round(10*pr.scale))}px system-ui`;
       ctx.textAlign='center';
       ctx.textBaseline='middle';
@@ -5892,7 +5896,8 @@ function draw(){
     ctx.scale(camZoom,camZoom);
     ctx.translate(-W*0.5,-H*0.5);
   }
-  if(shake>0)ctx.translate(rand(-shake,shake),rand(-shake,shake));
+  const shAmp=hitstop>0?shake*0.32:shake;
+  if(shAmp>0)ctx.translate(rand(-shAmp,shAmp),rand(-shAmp,shAmp));
 
   drawSphereSurface();
 
@@ -5971,17 +5976,23 @@ function draw(){
     const warn=m.warning>0;
     const s=pr.scale*(0.86+0.14*m.u.z);
     if(!warn){
-      drawShadowEllipse(pr.x,pr.y,m.r*s*0.92,m.r*s*0.8,3.6,0.28);
-      drawGlow(pr.x,pr.y,(m.r+10)*s,th.mineFill,0.38);
+      drawShadowEllipse(pr.x,pr.y,m.r*s*1.02,m.r*s*0.88,3.6,0.44);
+      drawGlow(pr.x,pr.y,(m.r+14)*s,th.mineFill,0.48);
     }
     ctx.save();ctx.translate(pr.x,pr.y);ctx.scale(s,s);
+    // Tehlikeli karo/bölge zemin halkası (güvenli zeminden anında ayrışır)
+    ctx.fillStyle=warn?'rgba(255,54,92,0.16)':'rgba(255,38,78,0.14)';
+    ctx.beginPath();ctx.arc(0,0,m.r+7.5,0,Math.PI*2);ctx.fill();
     if(warn){
-      ctx.globalAlpha=.38+.25*Math.sin(m.age*16);
-      ctx.strokeStyle=th.mineWarn;ctx.lineWidth=2;
+      ctx.globalAlpha=.46+.30*Math.sin(m.age*16);
+      ctx.strokeStyle=th.mineWarn;ctx.lineWidth=2.3;
       ctx.setLineDash([4,4]);
       ctx.beginPath();ctx.arc(0,0,m.r+12+Math.sin(m.age*12)*3,0,Math.PI*2);ctx.stroke();
       ctx.setLineDash([]);
-      ctx.globalAlpha=.52;
+      ctx.globalAlpha=.62;
+    } else {
+      ctx.strokeStyle='rgba(255,74,114,0.46)';ctx.lineWidth=1.25;
+      ctx.beginPath();ctx.arc(0,0,m.r+7.5,0,Math.PI*2);ctx.stroke();
     }
     ctx.rotate(m.phase+(warn?0:m.age*1.15));
     // 6 keskin temas boynuzu
@@ -6063,17 +6074,19 @@ function draw(){
       const activeSpire=isSpire&&atmosTier>=1&&tw.disabledT<=0;
       const disabledSpire=isSpire&&tw.disabledT>0;
 
-      // Nabız Kulesi şarj olurken yerde tehlikeli menzil halkası (168px)
+      // Nabız Kulesi şarj olurken yerde tehlikeli kırmızı bölge dolgusu + uyarı halkası (168px)
       if(activeSpire&&tw.charge>0.01){
         ctx.save();
-        ctx.strokeStyle=`rgba(255,104,128,${(0.24+tw.charge*0.58).toFixed(3)})`;
-        ctx.lineWidth=1.8+tw.charge*1.2;
-        ctx.setLineDash([6,5]);
         strokeSphereCircle(cu,168,40,idleT*0.5);
+        ctx.fillStyle=`rgba(255,40,80,${(0.06+tw.charge*0.13).toFixed(3)})`;
+        ctx.fill();
+        ctx.strokeStyle=`rgba(255,86,118,${(0.40+tw.charge*0.52).toFixed(3)})`;
+        ctx.lineWidth=2.0+tw.charge*1.2;
+        ctx.setLineDash([6,5]);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.strokeStyle=`rgba(255,196,130,${(0.45*tw.charge).toFixed(3)})`;
-        ctx.lineWidth=2.0;
+        ctx.strokeStyle=`rgba(255,204,136,${(0.58*tw.charge).toFixed(3)})`;
+        ctx.lineWidth=2.3;
         strokeSphereCircle(cu,tw.r+(168-tw.r)*tw.charge,36,0);
         ctx.stroke();
         ctx.restore();
@@ -6341,10 +6354,10 @@ function draw(){
     }
 
     const shLift=e.type==='boss'?6.5:(e.type==='armor'||e.type==='vortex'||e.type==='phalanx')?4.8:3.6;
-    drawShadowEllipse(pr.x,pr.y,e.r*s*0.92,e.r*s*0.80,shLift,0.30*spawnScale*rimFade);
+    drawShadowEllipse(pr.x,pr.y,e.r*s*1.02,e.r*s*0.88,shLift,0.46*spawnScale*rimFade);
 
     const glowCol=e.type==='boss'?(e.chargeT>0?th.enemy.bossGold:th.enemy.bossRim):e.type==='armor'?th.enemy.armorRim:e.type==='vortex'?th.enemy.vortexRim:e.type==='phalanx'?(e.shieldFlash>0?'#ffffff':th.enemy.phalanxShield):e.type==='siphon'?th.enemy.siphonRim:e.type==='anchor'?th.enemy.anchorLatch:e.type==='tether'?th.enemy.tether:e.type==='dasher'?th.enemy.dasher:e.type==='splitter'||e.type==='mini'?th.enemy.splitter:e.type==='spitter'?th.enemy.spitter:th.enemy.swarm;
-    drawGlow(pr.x,pr.y,(e.r+(e.type==='boss'?20:e.type==='vortex'?16:10))*s,glowCol,(e.type==='boss'?0.48:e.type==='vortex'?0.44:0.34)*spawnScale*rimFade);
+    drawGlow(pr.x,pr.y,(e.r+(e.type==='boss'?22:e.type==='vortex'?18:12))*s,glowCol,(e.type==='boss'?0.54:e.type==='vortex'?0.48:0.42)*spawnScale*rimFade);
 
     ctx.save();ctx.translate(pr.x,pr.y);ctx.scale(s,s);
     ctx.globalAlpha=spawnScale*rimFade;
@@ -6826,7 +6839,7 @@ function draw(){
       ctx.rotate(Math.atan2(dir.y,dir.x));
       const r=e.r;
       ctx.fillStyle=en.swarm;
-      ctx.strokeStyle=en.swarmRim;ctx.lineWidth=1.55;
+      ctx.strokeStyle=en.swarmRim;ctx.lineWidth=1.85;
       ctx.beginPath();
       ctx.moveTo(r*1.12,0);
       ctx.quadraticCurveTo(r*0.42,-r*1.04,-r*0.76,-r*0.78);
@@ -6851,8 +6864,8 @@ function draw(){
     if(!pr.vis)continue;
     const r=b.r*pr.scale*(b.boss?(1+Math.sin(idleT*16)*0.08):1);
     const bAng=Math.atan2(b.v.y,b.v.x);
-    drawShadowEllipse(pr.x,pr.y,r*0.85,r*0.72,3.2,0.26);
-    drawGlow(pr.x,pr.y,r*2.4,b.boss?th.bulletBossStroke:th.bulletStroke,0.46);
+    drawShadowEllipse(pr.x,pr.y,r*0.92,r*0.78,3.2,0.42);
+    drawGlow(pr.x,pr.y,r*2.6,b.boss?th.bulletBossStroke:th.bulletStroke,0.56);
     ctx.save();
     ctx.translate(pr.x,pr.y);
     ctx.rotate(bAng);
@@ -7102,6 +7115,91 @@ function draw(){
   }
   ctx.restore();
 
+  // Çekirdek Yörünge İpucu: Fiziksel zincir eğriliğini izleyen kısa, silik ileri yön yayı
+  if(started&&!gameOver){
+    const cSpd=Math.hypot(core.vx,core.vy);
+    if(cSpd>65){
+      const spdFade=clamp((cSpd-65)/260,0,1);
+      const maxLen=getMaxChainLength();
+      const dtStep=0.023;
+      const steps=8;
+      let rx=core.rx,ry=core.ry,vx=core.vx,vy=core.vy,px=0,py=0;
+      const pts=[];
+      const cPr0=project(core.u);
+      const warmCue=core.hot>0.22||blazeTimer>0||blastReady;
+      const rgbCue=warmCue?'255,206,128':'172,244,255';
+      for(let k=1;k<=steps;k++){
+        px+=player.vx*dtStep*0.85;
+        py+=player.vy*dtStep*0.85;
+        rx+=vx*dtStep;
+        ry+=vy*dtStep;
+        const dx=rx-px,dy=ry-py;
+        const L=Math.hypot(dx,dy)||0.001;
+        if(L>maxLen){
+          const nx=dx/L,ny=dy/L;
+          rx=px+nx*maxLen;
+          ry=py+ny*maxLen;
+          const radV=(vx-player.vx)*nx+(vy-player.vy)*ny;
+          if(radV>0){vx-=nx*radV;vy-=ny*radV;}
+        }
+        const pr=project(expMap(rx,ry));
+        if(!pr.vis)break;
+        pts.push(pr);
+      }
+      if(pts.length>=2&&cPr0.vis){
+        ctx.save();
+        ctx.lineCap='round';
+        // Çekirdeğin ön kenarından başlayan, uçta yumuşakça eriyen kavisli rehber segmentleri
+        let prevX=cPr0.x,prevY=cPr0.y;
+        const startOffset=core.r*cPr0.scale+5;
+        const dx0=pts[0].x-cPr0.x,dy0=pts[0].y-cPr0.y;
+        const d0=Math.hypot(dx0,dy0)||1;
+        if(d0>startOffset){
+          prevX=cPr0.x+(dx0/d0)*startOffset;
+          prevY=cPr0.y+(dy0/d0)*startOffset;
+        } else {
+          prevX=pts[0].x;prevY=pts[0].y;
+        }
+        for(let i=0;i<pts.length;i++){
+          const pt=pts[i];
+          const frac=1-(i/(pts.length+0.5));
+          const segA=(0.34*spdFade*frac*frac);
+          if(segA>0.015){
+            ctx.strokeStyle=`rgba(${rgbCue},${segA.toFixed(3)})`;
+            ctx.lineWidth=(1.1+1.15*frac)*VIEW_SCALE;
+            if(i%2===0){
+              ctx.beginPath();
+              ctx.moveTo(prevX,prevY);
+              ctx.lineTo(pt.x,pt.y);
+              ctx.stroke();
+            } else {
+              // Kesikli yay hissi için yarım segment
+              ctx.beginPath();
+              ctx.moveTo(prevX,prevY);
+              ctx.lineTo(prevX+(pt.x-prevX)*0.68,prevY+(pt.y-prevY)*0.68);
+              ctx.stroke();
+            }
+          }
+          prevX=pt.x;prevY=pt.y;
+        }
+        // Yay ucunda yönü netleştiren zarif mikro-ok
+        const tip=pts[pts.length-1],pre=pts[pts.length-2];
+        const tipAng=Math.atan2(tip.y-pre.y,tip.x-pre.x);
+        const tipA=0.28*spdFade;
+        ctx.translate(tip.x,tip.y);
+        ctx.rotate(tipAng);
+        ctx.strokeStyle=`rgba(${rgbCue},${tipA.toFixed(3)})`;
+        ctx.lineWidth=1.45*VIEW_SCALE;
+        ctx.beginPath();
+        ctx.moveTo(-4.2*VIEW_SCALE,-3.0*VIEW_SCALE);
+        ctx.lineTo(1.2*VIEW_SCALE,0);
+        ctx.lineTo(-4.2*VIEW_SCALE,3.0*VIEW_SCALE);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+
   // Detaylı Çekirdek (Zemin gölgesi + offscreen parıltı + dönen iç halkalar + enerji çatlakları)
   const cProj=project(core.u);
   const cR=core.r*cProj.scale;
@@ -7209,6 +7307,23 @@ function draw(){
     ctx.restore();
   }
 
+  // Patlama Hit-Stop Ateşleme Parlaması (şok dalgası yayılmadan önceki 44-58 ms sıkışma anı!)
+  if(hitstop>0&&blastFreeze){
+    const bfPr=project(blastFreeze.u);
+    if(bfPr.vis){
+      const bfR=blastFreeze.r*bfPr.scale;
+      drawGlow(bfPr.x,bfPr.y,bfR*(blastFreeze.planetary?4.6:3.6),blastFreeze.col,0.72);
+      drawGlow(bfPr.x,bfPr.y,bfR*2.2,'#ffffff',0.62);
+      ctx.save();
+      ctx.strokeStyle='#ffffff';
+      ctx.globalAlpha=0.88;
+      ctx.lineWidth=(blastFreeze.planetary?3.4:2.6)*bfPr.scale;
+      strokeSphereCircle(blastFreeze.u,blastFreeze.r*1.55,36,0);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
   // Şok dalgaları
   for(const sw of shockwaves){
     const p=1-clamp(sw.life/sw.max,0,1);
@@ -7313,6 +7428,7 @@ function frame(t){
     pollGamepad();
     if(hitstop>0){
       hitstop=Math.max(0,hitstop-dt);
+      if(hitstop<=0)blastFreeze=null;
       draw();
       return;
     }

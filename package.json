@@ -2,7 +2,7 @@
   "name": "bolar-orbital-torq",
   "version": "1.0.0",
   "private": true,
-  "description": "BOLAR — Orbital Torq (3D Geodesic Sphere Arcade) Android & Web package",
+  "description": "BOLAR — Orbital Torq (Non-Euclidean 2D Spherical Arena Score-Attack Arcade) Android & Web package",
   "scripts": {
     "web:stage": "node scripts/sync-web.mjs",
     "cap:sync": "node scripts/sync-web.mjs && npx cap sync android",

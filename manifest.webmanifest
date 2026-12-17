@@ -1,7 +1,7 @@
 {
   "name": "BOLAR — Orbital Torq",
   "short_name": "BOLAR",
-  "description": "Sling across a 3D geodesic sphere, ignite the tethered core, and release to unleash planetary shockwaves.",
+  "description": "Fast, pure score-attack arcade on a boundless spherical arena (non-Euclidean 2D). Sling your tethered core, chain combos, and release to unleash planetary shockwaves.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
