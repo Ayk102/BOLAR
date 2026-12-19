@@ -614,6 +614,9 @@ const $=id=>document.getElementById(id);
 
 const rand=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// Üçüncü parti iframe'lerde (itch.io / Newgrounds / Safari / Brave) engelli localStorage çökmesini önler
+const safeGet=k=>{try{return localStorage.getItem(k);}catch(_){return null;}};
+const safeSet=(k,v)=>{try{localStorage.setItem(k,String(v));}catch(_){}};
 
 // 3B Küre (S^2) parametreleri: Tüm telefon, tablet ve masaüstü ekranlarda sabit 450px referans ölçek
 const VIEW_SCALE=0.78;
@@ -1210,7 +1213,7 @@ window.addEventListener('resize',resize);
 window.addEventListener('orientationchange',()=>setTimeout(resize,120));
 if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);
 
-best=+(localStorage.getItem('chainedCoreBest')||0);
+best=+(safeGet('chainedCoreBest')||0);
 $('best').textContent=best;
 
 function getActiveGamepad(){
@@ -1753,7 +1756,7 @@ const audio={
   stepIdx:0,
   voiceEnds:[],
   lastAt:{},
-  muted:localStorage.getItem('chainedCoreMuted')==='1',
+  muted:safeGet('chainedCoreMuted')==='1',
   adMuted:false,
   isSilent(){return this.muted||this.adMuted;},
   getScale(){return PHASE_MUSIC[atmosTier%PHASE_MUSIC.length];},
@@ -2293,7 +2296,7 @@ const monetization=(()=>{
     isNative,
     isTestSim,
     enabled:isNative||isTestSim,
-    adsRemoved:localStorage.getItem('bolarAdsRemovedV1')==='1',
+    adsRemoved:safeGet('bolarAdsRemovedV1')==='1',
     priceLabel:'',
     adShowing:false,
     runsCompleted:0,
@@ -3972,6 +3975,9 @@ window.bolarHandleBack=()=>{
 };
 
 window.addEventListener('keydown',e=>{
+  if(e.code==='Space'||e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='ArrowLeft'||e.code==='ArrowRight'){
+    e.preventDefault();
+  }
   if(monetization.adShowing)return;
   if(e.code==='KeyM'){audio.init();audio.setMuted(!audio.muted);return;}
   if(e.code==='Escape'||e.code==='KeyP'){

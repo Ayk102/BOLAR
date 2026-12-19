@@ -5,6 +5,7 @@
   "description": "BOLAR — Orbital Torq (Non-Euclidean 2D Spherical Arena Score-Attack Arcade) Android & Web package",
   "scripts": {
     "web:stage": "node scripts/sync-web.mjs",
+    "web:zip": "node scripts/pack-web.mjs",
     "cap:sync": "node scripts/sync-web.mjs && npx cap sync android",
     "cap:open": "npx cap open android"
   },

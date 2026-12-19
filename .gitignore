@@ -1,6 +1,7 @@
 # Dependencies & staged web bundle (root index.html is source of truth for GitHub Pages)
 node_modules/
 www/
+dist/
 
 # Android build artifacts & secrets (never commit keystores!)
 android/.gradle/
